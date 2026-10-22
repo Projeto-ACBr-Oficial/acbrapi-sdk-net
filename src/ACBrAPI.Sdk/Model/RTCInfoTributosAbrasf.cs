@@ -31,17 +31,26 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RTCInfoTributosAbrasf" /> class.
         /// </summary>
+        /// <param name="cLocIncidIBSCBS">Código do município de incidência do IBS/CBS (tabela do IBGE).    Caso não seja informado, é determinado pelo local da operação (LC 214/25, art. 11), conforme o indicador da operação (&#x60;cIndOp&#x60;). Não confundir com o município de incidência do ISSQN (&#x60;tribMun.cLocIncid&#x60;)..</param>
         /// <param name="vBC">Valor da base de cálculo (BC) do IBS/CBS (R$)..</param>
         /// <param name="fed">fed.</param>
         /// <param name="uf">uf.</param>
         /// <param name="mun">mun.</param>
-        public RTCInfoTributosAbrasf(decimal? vBC = default(decimal?), RTCInfoTributosAbrasfFed fed = default(RTCInfoTributosAbrasfFed), RTCInfoTributosAbrasfUF uf = default(RTCInfoTributosAbrasfUF), RTCInfoTributosAbrasfMun mun = default(RTCInfoTributosAbrasfMun))
+        public RTCInfoTributosAbrasf(string cLocIncidIBSCBS = default(string), decimal? vBC = default(decimal?), RTCInfoTributosAbrasfFed fed = default(RTCInfoTributosAbrasfFed), RTCInfoTributosAbrasfUF uf = default(RTCInfoTributosAbrasfUF), RTCInfoTributosAbrasfMun mun = default(RTCInfoTributosAbrasfMun))
         {
+            this.cLocIncidIBSCBS = cLocIncidIBSCBS;
             this.vBC = vBC;
             this.fed = fed;
             this.uf = uf;
             this.mun = mun;
         }
+
+        /// <summary>
+        /// Código do município de incidência do IBS/CBS (tabela do IBGE).    Caso não seja informado, é determinado pelo local da operação (LC 214/25, art. 11), conforme o indicador da operação (&#x60;cIndOp&#x60;). Não confundir com o município de incidência do ISSQN (&#x60;tribMun.cLocIncid&#x60;).
+        /// </summary>
+        /// <value>Código do município de incidência do IBS/CBS (tabela do IBGE).    Caso não seja informado, é determinado pelo local da operação (LC 214/25, art. 11), conforme o indicador da operação (&#x60;cIndOp&#x60;). Não confundir com o município de incidência do ISSQN (&#x60;tribMun.cLocIncid&#x60;).</value>
+        [DataMember(Name = "cLocIncidIBSCBS", EmitDefaultValue = true)]
+        public string cLocIncidIBSCBS { get; set; }
 
         /// <summary>
         /// Valor da base de cálculo (BC) do IBS/CBS (R$).
@@ -76,6 +85,7 @@ namespace ACBrAPI.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class RTCInfoTributosAbrasf {\n");
+            sb.Append("  cLocIncidIBSCBS: ").Append(cLocIncidIBSCBS).Append("\n");
             sb.Append("  vBC: ").Append(vBC).Append("\n");
             sb.Append("  fed: ").Append(fed).Append("\n");
             sb.Append("  uf: ").Append(uf).Append("\n");
@@ -116,6 +126,11 @@ namespace ACBrAPI.Sdk.Model
             }
             return 
                 (
+                    this.cLocIncidIBSCBS == input.cLocIncidIBSCBS ||
+                    (this.cLocIncidIBSCBS != null &&
+                    this.cLocIncidIBSCBS.Equals(input.cLocIncidIBSCBS))
+                ) && 
+                (
                     this.vBC == input.vBC ||
                     (this.vBC != null &&
                     this.vBC.Equals(input.vBC))
@@ -146,6 +161,10 @@ namespace ACBrAPI.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.cLocIncidIBSCBS != null)
+                {
+                    hashCode = (hashCode * 59) + this.cLocIncidIBSCBS.GetHashCode();
+                }
                 if (this.vBC != null)
                 {
                     hashCode = (hashCode * 59) + this.vBC.GetHashCode();
