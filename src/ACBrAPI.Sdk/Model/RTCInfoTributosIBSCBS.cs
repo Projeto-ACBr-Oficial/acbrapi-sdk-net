@@ -31,26 +31,34 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RTCInfoTributosIBSCBS" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected RTCInfoTributosIBSCBS() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="RTCInfoTributosIBSCBS" /> class.
-        /// </summary>
-        /// <param name="gIBSCBS">gIBSCBS (required).</param>
-        public RTCInfoTributosIBSCBS(RTCInfoTributosSitClas gIBSCBS = default(RTCInfoTributosSitClas))
+        /// <param name="cST">Código de Situação Tributária do IBS e da CBS.  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="cClassTrib">Código de Classificação Tributária do IBS e da CBS.  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="gIBSCBS">gIBSCBS.</param>
+        public RTCInfoTributosIBSCBS(string cST = default(string), string cClassTrib = default(string), RTCInfoTributosSitClas gIBSCBS = default(RTCInfoTributosSitClas))
         {
-            // to ensure "gIBSCBS" is required (not null)
-            if (gIBSCBS == null)
-            {
-                throw new ArgumentNullException("gIBSCBS is a required property for RTCInfoTributosIBSCBS and cannot be null");
-            }
+            this.CST = cST;
+            this.cClassTrib = cClassTrib;
             this.gIBSCBS = gIBSCBS;
         }
 
         /// <summary>
+        /// Código de Situação Tributária do IBS e da CBS.  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>Código de Situação Tributária do IBS e da CBS.  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "CST", EmitDefaultValue = true)]
+        public string CST { get; set; }
+
+        /// <summary>
+        /// Código de Classificação Tributária do IBS e da CBS.  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>Código de Classificação Tributária do IBS e da CBS.  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "cClassTrib", EmitDefaultValue = true)]
+        public string cClassTrib { get; set; }
+
+        /// <summary>
         /// Gets or Sets gIBSCBS
         /// </summary>
-        [DataMember(Name = "gIBSCBS", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "gIBSCBS", EmitDefaultValue = false)]
         public RTCInfoTributosSitClas gIBSCBS { get; set; }
 
         /// <summary>
@@ -61,6 +69,8 @@ namespace ACBrAPI.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class RTCInfoTributosIBSCBS {\n");
+            sb.Append("  CST: ").Append(CST).Append("\n");
+            sb.Append("  cClassTrib: ").Append(cClassTrib).Append("\n");
             sb.Append("  gIBSCBS: ").Append(gIBSCBS).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -98,6 +108,16 @@ namespace ACBrAPI.Sdk.Model
             }
             return 
                 (
+                    this.CST == input.CST ||
+                    (this.CST != null &&
+                    this.CST.Equals(input.CST))
+                ) && 
+                (
+                    this.cClassTrib == input.cClassTrib ||
+                    (this.cClassTrib != null &&
+                    this.cClassTrib.Equals(input.cClassTrib))
+                ) && 
+                (
                     this.gIBSCBS == input.gIBSCBS ||
                     (this.gIBSCBS != null &&
                     this.gIBSCBS.Equals(input.gIBSCBS))
@@ -113,6 +133,14 @@ namespace ACBrAPI.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.CST != null)
+                {
+                    hashCode = (hashCode * 59) + this.CST.GetHashCode();
+                }
+                if (this.cClassTrib != null)
+                {
+                    hashCode = (hashCode * 59) + this.cClassTrib.GetHashCode();
+                }
                 if (this.gIBSCBS != null)
                 {
                     hashCode = (hashCode * 59) + this.gIBSCBS.GetHashCode();

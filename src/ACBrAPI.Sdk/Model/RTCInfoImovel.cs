@@ -31,27 +31,52 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RTCInfoImovel" /> class.
         /// </summary>
-        /// <param name="inscImobFisc">Inscrição imobiliária fiscal (código fornecido pela Prefeitura Municipal para a identificação da obra ou para fins de recolhimento do IPTU)..</param>
-        /// <param name="cCIB">Código do Cadastro Imobiliário Brasileiro - CIB..</param>
+        /// <param name="cMun">Código do município do endereço do imóvel (Tabela do IBGE).  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="gLocacao">gLocacao.</param>
+        /// <param name="gUnidImob">gUnidImob.</param>
+        /// <param name="inscImobFisc">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.imovel.gUnidImob[].inscImobFisc&#x60;*.  Inscrição imobiliária fiscal (código fornecido pela Prefeitura Municipal para a identificação da obra ou para fins de recolhimento do IPTU)..</param>
+        /// <param name="cCIB">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.imovel.gUnidImob[].cCIB&#x60;*.  Código do Cadastro Imobiliário Brasileiro - CIB..</param>
         /// <param name="end">end.</param>
-        public RTCInfoImovel(string inscImobFisc = default(string), string cCIB = default(string), EnderObraEvento end = default(EnderObraEvento))
+        public RTCInfoImovel(string cMun = default(string), RTCLocacaoImovel gLocacao = default(RTCLocacaoImovel), List<RTCUnidadesImobiliarias> gUnidImob = default(List<RTCUnidadesImobiliarias>), string inscImobFisc = default(string), string cCIB = default(string), EnderObraEvento end = default(EnderObraEvento))
         {
+            this.cMun = cMun;
+            this.gLocacao = gLocacao;
+            this.gUnidImob = gUnidImob;
             this.inscImobFisc = inscImobFisc;
             this.cCIB = cCIB;
             this.end = end;
         }
 
         /// <summary>
-        /// Inscrição imobiliária fiscal (código fornecido pela Prefeitura Municipal para a identificação da obra ou para fins de recolhimento do IPTU).
+        /// Código do município do endereço do imóvel (Tabela do IBGE).  *Disponível a partir da NT 009 (leiaute 009.1.01).*
         /// </summary>
-        /// <value>Inscrição imobiliária fiscal (código fornecido pela Prefeitura Municipal para a identificação da obra ou para fins de recolhimento do IPTU).</value>
+        /// <value>Código do município do endereço do imóvel (Tabela do IBGE).  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "cMun", EmitDefaultValue = true)]
+        public string cMun { get; set; }
+
+        /// <summary>
+        /// Gets or Sets gLocacao
+        /// </summary>
+        [DataMember(Name = "gLocacao", EmitDefaultValue = false)]
+        public RTCLocacaoImovel gLocacao { get; set; }
+
+        /// <summary>
+        /// Gets or Sets gUnidImob
+        /// </summary>
+        [DataMember(Name = "gUnidImob", EmitDefaultValue = false)]
+        public List<RTCUnidadesImobiliarias> gUnidImob { get; set; }
+
+        /// <summary>
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.imovel.gUnidImob[].inscImobFisc&#x60;*.  Inscrição imobiliária fiscal (código fornecido pela Prefeitura Municipal para a identificação da obra ou para fins de recolhimento do IPTU).
+        /// </summary>
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.imovel.gUnidImob[].inscImobFisc&#x60;*.  Inscrição imobiliária fiscal (código fornecido pela Prefeitura Municipal para a identificação da obra ou para fins de recolhimento do IPTU).</value>
         [DataMember(Name = "inscImobFisc", EmitDefaultValue = true)]
         public string inscImobFisc { get; set; }
 
         /// <summary>
-        /// Código do Cadastro Imobiliário Brasileiro - CIB.
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.imovel.gUnidImob[].cCIB&#x60;*.  Código do Cadastro Imobiliário Brasileiro - CIB.
         /// </summary>
-        /// <value>Código do Cadastro Imobiliário Brasileiro - CIB.</value>
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.imovel.gUnidImob[].cCIB&#x60;*.  Código do Cadastro Imobiliário Brasileiro - CIB.</value>
         [DataMember(Name = "cCIB", EmitDefaultValue = true)]
         public string cCIB { get; set; }
 
@@ -69,6 +94,9 @@ namespace ACBrAPI.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class RTCInfoImovel {\n");
+            sb.Append("  cMun: ").Append(cMun).Append("\n");
+            sb.Append("  gLocacao: ").Append(gLocacao).Append("\n");
+            sb.Append("  gUnidImob: ").Append(gUnidImob).Append("\n");
             sb.Append("  inscImobFisc: ").Append(inscImobFisc).Append("\n");
             sb.Append("  cCIB: ").Append(cCIB).Append("\n");
             sb.Append("  end: ").Append(end).Append("\n");
@@ -108,6 +136,22 @@ namespace ACBrAPI.Sdk.Model
             }
             return 
                 (
+                    this.cMun == input.cMun ||
+                    (this.cMun != null &&
+                    this.cMun.Equals(input.cMun))
+                ) && 
+                (
+                    this.gLocacao == input.gLocacao ||
+                    (this.gLocacao != null &&
+                    this.gLocacao.Equals(input.gLocacao))
+                ) && 
+                (
+                    this.gUnidImob == input.gUnidImob ||
+                    this.gUnidImob != null &&
+                    input.gUnidImob != null &&
+                    this.gUnidImob.SequenceEqual(input.gUnidImob)
+                ) && 
+                (
                     this.inscImobFisc == input.inscImobFisc ||
                     (this.inscImobFisc != null &&
                     this.inscImobFisc.Equals(input.inscImobFisc))
@@ -133,6 +177,18 @@ namespace ACBrAPI.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.cMun != null)
+                {
+                    hashCode = (hashCode * 59) + this.cMun.GetHashCode();
+                }
+                if (this.gLocacao != null)
+                {
+                    hashCode = (hashCode * 59) + this.gLocacao.GetHashCode();
+                }
+                if (this.gUnidImob != null)
+                {
+                    hashCode = (hashCode * 59) + this.gUnidImob.GetHashCode();
+                }
                 if (this.inscImobFisc != null)
                 {
                     hashCode = (hashCode * 59) + this.inscImobFisc.GetHashCode();

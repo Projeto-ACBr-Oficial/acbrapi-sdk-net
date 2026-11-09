@@ -38,9 +38,10 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         /// <param name="vServPrest">vServPrest (required).</param>
         /// <param name="vDescCondIncond">vDescCondIncond.</param>
+        /// <param name="vAjusteBC">vAjusteBC.</param>
         /// <param name="vDedRed">vDedRed.</param>
         /// <param name="trib">trib (required).</param>
-        public InfoValores(VServPrest vServPrest = default(VServPrest), VDescCondIncond vDescCondIncond = default(VDescCondIncond), InfoDedRed vDedRed = default(InfoDedRed), InfoTributacao trib = default(InfoTributacao))
+        public InfoValores(VServPrest vServPrest = default(VServPrest), VDescCondIncond vDescCondIncond = default(VDescCondIncond), InfoAjusteBC vAjusteBC = default(InfoAjusteBC), InfoDedRed vDedRed = default(InfoDedRed), InfoTributacao trib = default(InfoTributacao))
         {
             // to ensure "vServPrest" is required (not null)
             if (vServPrest == null)
@@ -55,6 +56,7 @@ namespace ACBrAPI.Sdk.Model
             }
             this.trib = trib;
             this.vDescCondIncond = vDescCondIncond;
+            this.vAjusteBC = vAjusteBC;
             this.vDedRed = vDedRed;
         }
 
@@ -69,6 +71,12 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         [DataMember(Name = "vDescCondIncond", EmitDefaultValue = false)]
         public VDescCondIncond vDescCondIncond { get; set; }
+
+        /// <summary>
+        /// Gets or Sets vAjusteBC
+        /// </summary>
+        [DataMember(Name = "vAjusteBC", EmitDefaultValue = false)]
+        public InfoAjusteBC vAjusteBC { get; set; }
 
         /// <summary>
         /// Gets or Sets vDedRed
@@ -92,6 +100,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("class InfoValores {\n");
             sb.Append("  vServPrest: ").Append(vServPrest).Append("\n");
             sb.Append("  vDescCondIncond: ").Append(vDescCondIncond).Append("\n");
+            sb.Append("  vAjusteBC: ").Append(vAjusteBC).Append("\n");
             sb.Append("  vDedRed: ").Append(vDedRed).Append("\n");
             sb.Append("  trib: ").Append(trib).Append("\n");
             sb.Append("}\n");
@@ -140,6 +149,11 @@ namespace ACBrAPI.Sdk.Model
                     this.vDescCondIncond.Equals(input.vDescCondIncond))
                 ) && 
                 (
+                    this.vAjusteBC == input.vAjusteBC ||
+                    (this.vAjusteBC != null &&
+                    this.vAjusteBC.Equals(input.vAjusteBC))
+                ) && 
+                (
                     this.vDedRed == input.vDedRed ||
                     (this.vDedRed != null &&
                     this.vDedRed.Equals(input.vDedRed))
@@ -167,6 +181,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.vDescCondIncond != null)
                 {
                     hashCode = (hashCode * 59) + this.vDescCondIncond.GetHashCode();
+                }
+                if (this.vAjusteBC != null)
+                {
+                    hashCode = (hashCode * 59) + this.vAjusteBC.GetHashCode();
                 }
                 if (this.vDedRed != null)
                 {

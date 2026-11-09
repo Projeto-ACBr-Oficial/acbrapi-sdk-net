@@ -36,36 +36,25 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RTCInfoIBSCBS" /> class.
         /// </summary>
-        /// <param name="finNFSe">Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular. (required).</param>
+        /// <param name="finNFSe">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;infDPS.finNFSe&#x60;*.  Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular..</param>
         /// <param name="indFinal">Indica operação de uso ou consumo pessoal (art. 57):  * 0 - Não;  * 1 - Sim. (required).</param>
-        /// <param name="cIndOp">Código indicador da operação de fornecimento, conforme tabela \&quot;código indicador de operação\&quot;. (required).</param>
+        /// <param name="cIndOp">Código indicador da operação de fornecimento, conforme tabela \&quot;código indicador de operação\&quot;..</param>
         /// <param name="tpOper">Tipo de Operação com Entes Governamentais ou outros serviços sobre bens imóveis:  * 1 - Fornecimento com pagamento posterior;  * 2 - Recebimento do pagamento com fornecimento já realizado;  * 3 - Fornecimento com pagamento já realizado;  * 4 - Recebimento do pagamento com fornecimento posterior;  * 5 - Fornecimento e recebimento do pagamento concomitantes..</param>
         /// <param name="gRefNFSe">gRefNFSe.</param>
         /// <param name="tpEnteGov">Tipo de ente governamental  Para administração pública direta e suas autarquias e fundações:  * 1 - União;  * 2 - Estado;  * 3 - Distrito Federal;  * 4 - Município..</param>
         /// <param name="indDest">A respeito do Destinatário dos serviços:  * 0 - O destinatário - o próprio tomador/adquirente identificado na NFS-e (tomador &#x3D; adquirente &#x3D; destinatário);  * 1 - O destinatário não - o próprio adquirente, podendo ser outra pessoa, física ou jurídica (ou equiparada), ou um estabelecimento diferente do indicado como tomador (tomador &#x3D; adquirente !&#x3D; destinatário). (required).</param>
         /// <param name="dest">dest.</param>
         /// <param name="imovel">imovel.</param>
+        /// <param name="bensMoveis">bensMoveis.</param>
         /// <param name="valores">valores (required).</param>
-        public RTCInfoIBSCBS(int? finNFSe = default(int?), int? indFinal = default(int?), string cIndOp = default(string), int? tpOper = default(int?), InfoRefNFSe gRefNFSe = default(InfoRefNFSe), int? tpEnteGov = default(int?), int? indDest = default(int?), RTCInfoDest dest = default(RTCInfoDest), RTCInfoImovel imovel = default(RTCInfoImovel), RTCInfoValoresIBSCBS valores = default(RTCInfoValoresIBSCBS))
+        public RTCInfoIBSCBS(int? finNFSe = default(int?), int? indFinal = default(int?), string cIndOp = default(string), int? tpOper = default(int?), InfoRefNFSe gRefNFSe = default(InfoRefNFSe), int? tpEnteGov = default(int?), int? indDest = default(int?), RTCInfoDest dest = default(RTCInfoDest), RTCInfoImovel imovel = default(RTCInfoImovel), List<RTCInfoBensMoveis> bensMoveis = default(List<RTCInfoBensMoveis>), RTCInfoValoresIBSCBS valores = default(RTCInfoValoresIBSCBS))
         {
-            // to ensure "finNFSe" is required (not null)
-            if (finNFSe == null)
-            {
-                throw new ArgumentNullException("finNFSe is a required property for RTCInfoIBSCBS and cannot be null");
-            }
-            this.finNFSe = finNFSe;
             // to ensure "indFinal" is required (not null)
             if (indFinal == null)
             {
                 throw new ArgumentNullException("indFinal is a required property for RTCInfoIBSCBS and cannot be null");
             }
             this.indFinal = indFinal;
-            // to ensure "cIndOp" is required (not null)
-            if (cIndOp == null)
-            {
-                throw new ArgumentNullException("cIndOp is a required property for RTCInfoIBSCBS and cannot be null");
-            }
-            this.cIndOp = cIndOp;
             // to ensure "indDest" is required (not null)
             if (indDest == null)
             {
@@ -78,18 +67,21 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("valores is a required property for RTCInfoIBSCBS and cannot be null");
             }
             this.valores = valores;
+            this.finNFSe = finNFSe;
+            this.cIndOp = cIndOp;
             this.tpOper = tpOper;
             this.gRefNFSe = gRefNFSe;
             this.tpEnteGov = tpEnteGov;
             this.dest = dest;
             this.imovel = imovel;
+            this.bensMoveis = bensMoveis;
         }
 
         /// <summary>
-        /// Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular.
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;infDPS.finNFSe&#x60;*.  Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular.
         /// </summary>
-        /// <value>Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular.</value>
-        [DataMember(Name = "finNFSe", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;infDPS.finNFSe&#x60;*.  Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular.</value>
+        [DataMember(Name = "finNFSe", EmitDefaultValue = true)]
         public int? finNFSe { get; set; }
 
         /// <summary>
@@ -103,7 +95,7 @@ namespace ACBrAPI.Sdk.Model
         /// Código indicador da operação de fornecimento, conforme tabela \&quot;código indicador de operação\&quot;.
         /// </summary>
         /// <value>Código indicador da operação de fornecimento, conforme tabela \&quot;código indicador de operação\&quot;.</value>
-        [DataMember(Name = "cIndOp", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "cIndOp", EmitDefaultValue = true)]
         public string cIndOp { get; set; }
 
         /// <summary>
@@ -146,6 +138,12 @@ namespace ACBrAPI.Sdk.Model
         public RTCInfoImovel imovel { get; set; }
 
         /// <summary>
+        /// Gets or Sets bensMoveis
+        /// </summary>
+        [DataMember(Name = "bensMoveis", EmitDefaultValue = false)]
+        public List<RTCInfoBensMoveis> bensMoveis { get; set; }
+
+        /// <summary>
         /// Gets or Sets valores
         /// </summary>
         [DataMember(Name = "valores", IsRequired = true, EmitDefaultValue = true)]
@@ -168,6 +166,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  indDest: ").Append(indDest).Append("\n");
             sb.Append("  dest: ").Append(dest).Append("\n");
             sb.Append("  imovel: ").Append(imovel).Append("\n");
+            sb.Append("  bensMoveis: ").Append(bensMoveis).Append("\n");
             sb.Append("  valores: ").Append(valores).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -250,6 +249,12 @@ namespace ACBrAPI.Sdk.Model
                     this.imovel.Equals(input.imovel))
                 ) && 
                 (
+                    this.bensMoveis == input.bensMoveis ||
+                    this.bensMoveis != null &&
+                    input.bensMoveis != null &&
+                    this.bensMoveis.SequenceEqual(input.bensMoveis)
+                ) && 
+                (
                     this.valores == input.valores ||
                     (this.valores != null &&
                     this.valores.Equals(input.valores))
@@ -300,6 +305,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.imovel != null)
                 {
                     hashCode = (hashCode * 59) + this.imovel.GetHashCode();
+                }
+                if (this.bensMoveis != null)
+                {
+                    hashCode = (hashCode * 59) + this.bensMoveis.GetHashCode();
                 }
                 if (this.valores != null)
                 {

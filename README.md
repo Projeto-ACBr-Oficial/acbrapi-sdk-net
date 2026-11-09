@@ -3,8 +3,8 @@
 Biblioteca para uso da [ACBr API](https://www.acbr.api.br) com Microsoft .NET.
 Consultar também a [documentação oficial da ACBr API](https://dev.acbr.api.br/docs).
 
-- Versão da API: 3.1.17
-- Versão do SDK: 3.1.17
+- Versão da API: 3.1.18
+- Versão do SDK: 3.1.18
 
 <a name="frameworks-supported"></a>
 ## Frameworks suportadas
@@ -706,6 +706,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.DistribuicaoNfeNotaListagem](docs/DistribuicaoNfeNotaListagem.md)
  - [Model.DistribuicaoNfePedido](docs/DistribuicaoNfePedido.md)
  - [Model.DistribuicaoNfePedidoManifestacao](docs/DistribuicaoNfePedidoManifestacao.md)
+ - [Model.DocAjusteBC](docs/DocAjusteBC.md)
  - [Model.DocDedRed](docs/DocDedRed.md)
  - [Model.DocNFNFS](docs/DocNFNFS.md)
  - [Model.DocOutNFSe](docs/DocOutNFSe.md)
@@ -736,6 +737,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.EmpresaPedidoCadastroCertificado](docs/EmpresaPedidoCadastroCertificado.md)
  - [Model.EnderExt](docs/EnderExt.md)
  - [Model.EnderExtSimples](docs/EnderExtSimples.md)
+ - [Model.EnderImovel](docs/EnderImovel.md)
  - [Model.EnderNac](docs/EnderNac.md)
  - [Model.EnderObraEvento](docs/EnderObraEvento.md)
  - [Model.Endereco](docs/Endereco.md)
@@ -744,6 +746,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.ExigSuspensa](docs/ExigSuspensa.md)
  - [Model.HttpRequestDebug](docs/HttpRequestDebug.md)
  - [Model.InfDPS](docs/InfDPS.md)
+ - [Model.InfoAjusteBC](docs/InfoAjusteBC.md)
  - [Model.InfoCompl](docs/InfoCompl.md)
  - [Model.InfoDedRed](docs/InfoDedRed.md)
  - [Model.InfoFornecDocDedRed](docs/InfoFornecDocDedRed.md)
@@ -755,6 +758,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.InfoTomador](docs/InfoTomador.md)
  - [Model.InfoTributacao](docs/InfoTributacao.md)
  - [Model.InfoValores](docs/InfoValores.md)
+ - [Model.ListaDocAjusteBC](docs/ListaDocAjusteBC.md)
  - [Model.ListaDocDedRed](docs/ListaDocDedRed.md)
  - [Model.LocPrest](docs/LocPrest.md)
  - [Model.ManifestacaoNfeListagem](docs/ManifestacaoNfeListagem.md)
@@ -1072,6 +1076,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.NfsePedidoCancelamento](docs/NfsePedidoCancelamento.md)
  - [Model.NfsePedidoSincronizacao](docs/NfsePedidoSincronizacao.md)
  - [Model.NfseSincronizacao](docs/NfseSincronizacao.md)
+ - [Model.RTCInfoBensMoveis](docs/RTCInfoBensMoveis.md)
  - [Model.RTCInfoDest](docs/RTCInfoDest.md)
  - [Model.RTCInfoIBSCBS](docs/RTCInfoIBSCBS.md)
  - [Model.RTCInfoImovel](docs/RTCInfoImovel.md)
@@ -1090,6 +1095,9 @@ Classe | Método | Endpoint | Descrição
  - [Model.RTCListaDocFiscalOutro](docs/RTCListaDocFiscalOutro.md)
  - [Model.RTCListaDocFornec](docs/RTCListaDocFornec.md)
  - [Model.RTCListaDocOutro](docs/RTCListaDocOutro.md)
+ - [Model.RTCLocacaoImovel](docs/RTCLocacaoImovel.md)
+ - [Model.RTCUnidadesImobiliarias](docs/RTCUnidadesImobiliarias.md)
+ - [Model.RTCValoresBCImoveis](docs/RTCValoresBCImoveis.md)
  - [Model.RegTrib](docs/RegTrib.md)
  - [Model.Rps](docs/Rps.md)
  - [Model.RpsDados](docs/RpsDados.md)

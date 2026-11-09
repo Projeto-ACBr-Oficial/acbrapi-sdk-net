@@ -7,6 +7,7 @@ Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
 **vServPrest** | [**VServPrest**](VServPrest.md) |  | 
 **vDescCondIncond** | [**VDescCondIncond**](VDescCondIncond.md) |  | [optional] 
+**vAjusteBC** | [**InfoAjusteBC**](InfoAjusteBC.md) |  | [optional] 
 **vDedRed** | [**InfoDedRed**](InfoDedRed.md) |  | [optional] 
 **trib** | [**InfoTributacao**](InfoTributacao.md) |  | 
 

@@ -31,29 +31,14 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RTCInfoTributosSitClas" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected RTCInfoTributosSitClas() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="RTCInfoTributosSitClas" /> class.
-        /// </summary>
-        /// <param name="cST">Código de Situação Tributária do IBS e da CBS. (required).</param>
-        /// <param name="cClassTrib">Código de Classificação Tributária do IBS e da CBS. (required).</param>
+        /// <param name="cST">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.valores.trib.CST&#x60;*.  Código de Situação Tributária do IBS e da CBS..</param>
+        /// <param name="cClassTrib">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.valores.trib.cClassTrib&#x60;*.  Código de Classificação Tributária do IBS e da CBS..</param>
         /// <param name="cCredPres">Código e Classificação do Crédito Presumido: IBS e CBS..</param>
         /// <param name="gTribRegular">gTribRegular.</param>
         /// <param name="gDif">gDif.</param>
         public RTCInfoTributosSitClas(string cST = default(string), string cClassTrib = default(string), string cCredPres = default(string), RTCInfoTributosTribRegular gTribRegular = default(RTCInfoTributosTribRegular), RTCInfoTributosDif gDif = default(RTCInfoTributosDif))
         {
-            // to ensure "cST" is required (not null)
-            if (cST == null)
-            {
-                throw new ArgumentNullException("cST is a required property for RTCInfoTributosSitClas and cannot be null");
-            }
             this.CST = cST;
-            // to ensure "cClassTrib" is required (not null)
-            if (cClassTrib == null)
-            {
-                throw new ArgumentNullException("cClassTrib is a required property for RTCInfoTributosSitClas and cannot be null");
-            }
             this.cClassTrib = cClassTrib;
             this.cCredPres = cCredPres;
             this.gTribRegular = gTribRegular;
@@ -61,17 +46,17 @@ namespace ACBrAPI.Sdk.Model
         }
 
         /// <summary>
-        /// Código de Situação Tributária do IBS e da CBS.
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.valores.trib.CST&#x60;*.  Código de Situação Tributária do IBS e da CBS.
         /// </summary>
-        /// <value>Código de Situação Tributária do IBS e da CBS.</value>
-        [DataMember(Name = "CST", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.valores.trib.CST&#x60;*.  Código de Situação Tributária do IBS e da CBS.</value>
+        [DataMember(Name = "CST", EmitDefaultValue = true)]
         public string CST { get; set; }
 
         /// <summary>
-        /// Código de Classificação Tributária do IBS e da CBS.
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.valores.trib.cClassTrib&#x60;*.  Código de Classificação Tributária do IBS e da CBS.
         /// </summary>
-        /// <value>Código de Classificação Tributária do IBS e da CBS.</value>
-        [DataMember(Name = "cClassTrib", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;IBSCBS.valores.trib.cClassTrib&#x60;*.  Código de Classificação Tributária do IBS e da CBS.</value>
+        [DataMember(Name = "cClassTrib", EmitDefaultValue = true)]
         public string cClassTrib { get; set; }
 
         /// <summary>

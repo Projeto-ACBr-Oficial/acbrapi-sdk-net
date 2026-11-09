@@ -31,11 +31,6 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="InfoTomador" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected InfoTomador() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="InfoTomador" /> class.
-        /// </summary>
         /// <param name="orgaoPublico">Indica se o tomador do serviço - um órgão público.    **Atenção**: Para emissões pelo Sistema Nacional NFS-e, esse campo é ignorado. (default to false).</param>
         /// <param name="cNPJ">Número do CNPJ..</param>
         /// <param name="cPF">Número do CPF..</param>
@@ -44,18 +39,12 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="cAEPF">Número do Cadastro de Atividade Econômica da Pessoa Física (CAEPF)..</param>
         /// <param name="iM">Número da inscrição municipal..</param>
         /// <param name="iE">Número da inscrição estadual.    **Atenção**: Para emissões pelo Sistema Nacional NFS-e, esse campo é ignorado..</param>
-        /// <param name="xNome">Nome/Nome Empresarial. (required).</param>
+        /// <param name="xNome">Nome/Nome Empresarial..</param>
         /// <param name="end">end.</param>
         /// <param name="fone">Número do telefone do prestador:  Preencher com o Código DDD + número do telefone.  Nas operações com exterior é permitido informar o código do país + código da localidade + número do telefone)..</param>
         /// <param name="email">* E-mail.</param>
         public InfoTomador(bool? orgaoPublico = false, string cNPJ = default(string), string cPF = default(string), string nIF = default(string), int? cNaoNIF = default(int?), string cAEPF = default(string), string iM = default(string), string iE = default(string), string xNome = default(string), Endereco end = default(Endereco), string fone = default(string), string email = default(string))
         {
-            // to ensure "xNome" is required (not null)
-            if (xNome == null)
-            {
-                throw new ArgumentNullException("xNome is a required property for InfoTomador and cannot be null");
-            }
-            this.xNome = xNome;
             // use default value if no "orgaoPublico" provided
             this.orgaoPublico = orgaoPublico ?? false;
             this.CNPJ = cNPJ;
@@ -65,6 +54,7 @@ namespace ACBrAPI.Sdk.Model
             this.CAEPF = cAEPF;
             this.IM = iM;
             this.IE = iE;
+            this.xNome = xNome;
             this.end = end;
             this.fone = fone;
             this.email = email;
@@ -130,7 +120,7 @@ namespace ACBrAPI.Sdk.Model
         /// Nome/Nome Empresarial.
         /// </summary>
         /// <value>Nome/Nome Empresarial.</value>
-        [DataMember(Name = "xNome", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "xNome", EmitDefaultValue = true)]
         public string xNome { get; set; }
 
         /// <summary>

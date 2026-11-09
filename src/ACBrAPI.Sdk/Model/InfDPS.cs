@@ -43,6 +43,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="nDPS">Número do DPS.    Informar apenas quando a numeracao automatica estiver desabilitada na configuracao da empresa..</param>
         /// <param name="dCompet">Data em que se iniciou a prestação do serviço: Dia, mês e ano (AAAAMMDD). (AAAA-MM-DDThh:mm:ssTZD).      *Geramos automaticamente quando nenhum valor é informado.*.</param>
         /// <param name="cMotivoEmisTI">Motivo da Emissão da DPS pelo Tomador/Intermediário:  * 1 - Importação de Serviço  * 2 - Tomador/Intermediário obrigado a emitir NFS-e por legislação municipal  * 3 - Tomador/Intermediário emitindo NFS-e por recusa de emissão pelo prestador  * 4 - Tomador/Intermediário emitindo por rejeitar a NFS-e emitida pelo prestador.</param>
+        /// <param name="finNFSe">Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular.    Caso não seja informado, será utilizado o valor de &#x60;IBSCBS.finNFSe&#x60; ou, na ausência dele, &#x60;0&#x60;.  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
         /// <param name="chNFSeRej">Chave de Acesso da NFS-e rejeitada pelo Tomador/Intermediário..</param>
         /// <param name="subst">subst.</param>
         /// <param name="prest">prest (required).</param>
@@ -51,7 +52,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="serv">serv (required).</param>
         /// <param name="valores">valores (required).</param>
         /// <param name="iBSCBS">iBSCBS.</param>
-        public InfDPS(int? tpAmb = default(int?), DateTime? dhEmi = default(DateTime?), string verAplic = default(string), string serie = default(string), string nDPS = default(string), DateTime? dCompet = default(DateTime?), int? cMotivoEmisTI = default(int?), string chNFSeRej = default(string), Substituicao subst = default(Substituicao), InfoPrestador prest = default(InfoPrestador), InfoTomador toma = default(InfoTomador), InfoIntermediario interm = default(InfoIntermediario), Serv serv = default(Serv), InfoValores valores = default(InfoValores), RTCInfoIBSCBS iBSCBS = default(RTCInfoIBSCBS))
+        public InfDPS(int? tpAmb = default(int?), DateTime? dhEmi = default(DateTime?), string verAplic = default(string), string serie = default(string), string nDPS = default(string), DateTime? dCompet = default(DateTime?), int? cMotivoEmisTI = default(int?), int? finNFSe = default(int?), string chNFSeRej = default(string), Substituicao subst = default(Substituicao), InfoPrestador prest = default(InfoPrestador), InfoTomador toma = default(InfoTomador), InfoIntermediario interm = default(InfoIntermediario), Serv serv = default(Serv), InfoValores valores = default(InfoValores), RTCInfoIBSCBS iBSCBS = default(RTCInfoIBSCBS))
         {
             // to ensure "dhEmi" is required (not null)
             if (dhEmi == null)
@@ -83,6 +84,7 @@ namespace ACBrAPI.Sdk.Model
             this.nDPS = nDPS;
             this.dCompet = dCompet;
             this.cMotivoEmisTI = cMotivoEmisTI;
+            this.finNFSe = finNFSe;
             this.chNFSeRej = chNFSeRej;
             this.subst = subst;
             this.toma = toma;
@@ -139,6 +141,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Motivo da Emissão da DPS pelo Tomador/Intermediário:  * 1 - Importação de Serviço  * 2 - Tomador/Intermediário obrigado a emitir NFS-e por legislação municipal  * 3 - Tomador/Intermediário emitindo NFS-e por recusa de emissão pelo prestador  * 4 - Tomador/Intermediário emitindo por rejeitar a NFS-e emitida pelo prestador</value>
         [DataMember(Name = "cMotivoEmisTI", EmitDefaultValue = true)]
         public int? cMotivoEmisTI { get; set; }
+
+        /// <summary>
+        /// Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular.    Caso não seja informado, será utilizado o valor de &#x60;IBSCBS.finNFSe&#x60; ou, na ausência dele, &#x60;0&#x60;.  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>Indicador da finalidade da emissão de NFS-e:  * 0 - NFS-e regular.    Caso não seja informado, será utilizado o valor de &#x60;IBSCBS.finNFSe&#x60; ou, na ausência dele, &#x60;0&#x60;.  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "finNFSe", EmitDefaultValue = true)]
+        public int? finNFSe { get; set; }
 
         /// <summary>
         /// Chave de Acesso da NFS-e rejeitada pelo Tomador/Intermediário.
@@ -204,6 +213,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  nDPS: ").Append(nDPS).Append("\n");
             sb.Append("  dCompet: ").Append(dCompet).Append("\n");
             sb.Append("  cMotivoEmisTI: ").Append(cMotivoEmisTI).Append("\n");
+            sb.Append("  finNFSe: ").Append(finNFSe).Append("\n");
             sb.Append("  chNFSeRej: ").Append(chNFSeRej).Append("\n");
             sb.Append("  subst: ").Append(subst).Append("\n");
             sb.Append("  prest: ").Append(prest).Append("\n");
@@ -283,6 +293,11 @@ namespace ACBrAPI.Sdk.Model
                     this.cMotivoEmisTI.Equals(input.cMotivoEmisTI))
                 ) && 
                 (
+                    this.finNFSe == input.finNFSe ||
+                    (this.finNFSe != null &&
+                    this.finNFSe.Equals(input.finNFSe))
+                ) && 
+                (
                     this.chNFSeRej == input.chNFSeRej ||
                     (this.chNFSeRej != null &&
                     this.chNFSeRej.Equals(input.chNFSeRej))
@@ -360,6 +375,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.cMotivoEmisTI != null)
                 {
                     hashCode = (hashCode * 59) + this.cMotivoEmisTI.GetHashCode();
+                }
+                if (this.finNFSe != null)
+                {
+                    hashCode = (hashCode * 59) + this.finNFSe.GetHashCode();
                 }
                 if (this.chNFSeRej != null)
                 {

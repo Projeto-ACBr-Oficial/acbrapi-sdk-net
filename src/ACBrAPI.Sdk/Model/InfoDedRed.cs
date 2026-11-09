@@ -23,7 +23,7 @@ using OpenAPIDateConverter = ACBrAPI.Sdk.Client.OpenAPIDateConverter;
 namespace ACBrAPI.Sdk.Model
 {
     /// <summary>
-    /// Grupo de informações relativas ao valores para dedução/redução do valor da base de cálculo (valor do serviço).
+    /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;valores.vAjusteBC&#x60;*.  Grupo de informações relativas ao valores para dedução/redução do valor da base de cálculo (valor do serviço).
     /// </summary>
     [DataContract(Name = "InfoDedRed")]
     public partial class InfoDedRed : IEquatable<InfoDedRed>, IValidatableObject
