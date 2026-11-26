@@ -3,8 +3,8 @@
 Biblioteca para uso da [ACBr API](https://www.acbr.api.br) com Microsoft .NET.
 Consultar também a [documentação oficial da ACBr API](https://dev.acbr.api.br/docs).
 
-- Versão da API: 3.1.18
-- Versão do SDK: 3.1.18
+- Versão da API: 3.1.19
+- Versão do SDK: 3.1.19
 
 <a name="frameworks-supported"></a>
 ## Frameworks suportadas
