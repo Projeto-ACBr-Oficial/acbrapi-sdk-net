@@ -31,19 +31,11 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CteOsSefazGPagAntecipadoOS" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected CteOsSefazGPagAntecipadoOS() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CteOsSefazGPagAntecipadoOS" /> class.
-        /// </summary>
-        /// <param name="chCTePagAnt">Chave de acesso do CTe de antecipação de pagamento.  Referência a CTe emitido anteriormente, referente a pagamento antecipado. (required).</param>
-        public CteOsSefazGPagAntecipadoOS(string chCTePagAnt = default(string))
+        /// <param name="chDFePagAnt">Chave de acesso do CTe de antecipação de pagamento.  Referência a CTe emitido anteriormente, referente a pagamento antecipado..</param>
+        /// <param name="chCTePagAnt">&#x60;Deprecated&#x60;    **Campo depreciado**.    *Utilize &#x60;chDFePagAnt&#x60;*..</param>
+        public CteOsSefazGPagAntecipadoOS(string chDFePagAnt = default(string), string chCTePagAnt = default(string))
         {
-            // to ensure "chCTePagAnt" is required (not null)
-            if (chCTePagAnt == null)
-            {
-                throw new ArgumentNullException("chCTePagAnt is a required property for CteOsSefazGPagAntecipadoOS and cannot be null");
-            }
+            this.chDFePagAnt = chDFePagAnt;
             this.chCTePagAnt = chCTePagAnt;
         }
 
@@ -51,7 +43,14 @@ namespace ACBrAPI.Sdk.Model
         /// Chave de acesso do CTe de antecipação de pagamento.  Referência a CTe emitido anteriormente, referente a pagamento antecipado.
         /// </summary>
         /// <value>Chave de acesso do CTe de antecipação de pagamento.  Referência a CTe emitido anteriormente, referente a pagamento antecipado.</value>
-        [DataMember(Name = "chCTePagAnt", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "chDFePagAnt", EmitDefaultValue = true)]
+        public string chDFePagAnt { get; set; }
+
+        /// <summary>
+        /// &#x60;Deprecated&#x60;    **Campo depreciado**.    *Utilize &#x60;chDFePagAnt&#x60;*.
+        /// </summary>
+        /// <value>&#x60;Deprecated&#x60;    **Campo depreciado**.    *Utilize &#x60;chDFePagAnt&#x60;*.</value>
+        [DataMember(Name = "chCTePagAnt", EmitDefaultValue = true)]
         public string chCTePagAnt { get; set; }
 
         /// <summary>
@@ -62,6 +61,7 @@ namespace ACBrAPI.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class CteOsSefazGPagAntecipadoOS {\n");
+            sb.Append("  chDFePagAnt: ").Append(chDFePagAnt).Append("\n");
             sb.Append("  chCTePagAnt: ").Append(chCTePagAnt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -99,6 +99,11 @@ namespace ACBrAPI.Sdk.Model
             }
             return 
                 (
+                    this.chDFePagAnt == input.chDFePagAnt ||
+                    (this.chDFePagAnt != null &&
+                    this.chDFePagAnt.Equals(input.chDFePagAnt))
+                ) && 
+                (
                     this.chCTePagAnt == input.chCTePagAnt ||
                     (this.chCTePagAnt != null &&
                     this.chCTePagAnt.Equals(input.chCTePagAnt))
@@ -114,6 +119,10 @@ namespace ACBrAPI.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.chDFePagAnt != null)
+                {
+                    hashCode = (hashCode * 59) + this.chDFePagAnt.GetHashCode();
+                }
                 if (this.chCTePagAnt != null)
                 {
                     hashCode = (hashCode * 59) + this.chCTePagAnt.GetHashCode();
@@ -129,6 +138,12 @@ namespace ACBrAPI.Sdk.Model
         /// <returns>Validation Result</returns>
         public IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> Validate(ValidationContext validationContext)
         {
+            // chDFePagAnt (string) maxLength
+            if (this.chDFePagAnt != null && this.chDFePagAnt.Length > 44)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for chDFePagAnt, length must be less than 44.", new [] { "chDFePagAnt" });
+            }
+
             // chCTePagAnt (string) maxLength
             if (this.chCTePagAnt != null && this.chCTePagAnt.Length > 44)
             {

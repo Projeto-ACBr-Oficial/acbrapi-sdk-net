@@ -41,12 +41,14 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="xMunIni">Nome do Município do início da prestação.  Informar &#39;EXTERIOR&#39; para operações com o exterior. (required).</param>
         /// <param name="cMunFim">Código do Município de término da prestação.  Utilizar a tabela do IBGE. Informar 9999999 para operações com o exterior. (required).</param>
         /// <param name="xMunFim">Nome do Município do término da prestação.  Informar &#39;EXTERIOR&#39; para operações com o exterior. (required).</param>
-        /// <param name="vPrest">Valorl da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS. (required).</param>
+        /// <param name="vPrest">Valorl da Prestação do Serviço. (required).</param>
+        /// <param name="vPrestLiq">Valor Líquido da Prestação SEM tributos..</param>
         /// <param name="vRec">Valor a Receber. (required).</param>
         /// <param name="comp">comp.</param>
+        /// <param name="iBSCBS">iBSCBS.</param>
         /// <param name="infNFe">infNFe.</param>
         /// <param name="infDocAnt">infDocAnt.</param>
-        public CteSimpSefazDetSimp(int? nItem = default(int?), string cMunIni = default(string), string xMunIni = default(string), string cMunFim = default(string), string xMunFim = default(string), decimal? vPrest = default(decimal?), decimal? vRec = default(decimal?), List<CteSimpSefazCompSimp> comp = default(List<CteSimpSefazCompSimp>), List<CteSimpSefazInfNFeSimp> infNFe = default(List<CteSimpSefazInfNFeSimp>), List<CteSimpSefazInfDocAntSimp> infDocAnt = default(List<CteSimpSefazInfDocAntSimp>))
+        public CteSimpSefazDetSimp(int? nItem = default(int?), string cMunIni = default(string), string xMunIni = default(string), string cMunFim = default(string), string xMunFim = default(string), decimal? vPrest = default(decimal?), decimal? vPrestLiq = default(decimal?), decimal? vRec = default(decimal?), List<CteSimpSefazCompSimp> comp = default(List<CteSimpSefazCompSimp>), CteSimpSefazTribCTeSimp iBSCBS = default(CteSimpSefazTribCTeSimp), List<CteSimpSefazInfNFeSimp> infNFe = default(List<CteSimpSefazInfNFeSimp>), List<CteSimpSefazInfDocAntSimp> infDocAnt = default(List<CteSimpSefazInfDocAntSimp>))
         {
             // to ensure "nItem" is required (not null)
             if (nItem == null)
@@ -90,7 +92,9 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("vRec is a required property for CteSimpSefazDetSimp and cannot be null");
             }
             this.vRec = vRec;
+            this.vPrestLiq = vPrestLiq;
             this.Comp = comp;
+            this.IBSCBS = iBSCBS;
             this.infNFe = infNFe;
             this.infDocAnt = infDocAnt;
         }
@@ -131,11 +135,18 @@ namespace ACBrAPI.Sdk.Model
         public string xMunFim { get; set; }
 
         /// <summary>
-        /// Valorl da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS.
+        /// Valorl da Prestação do Serviço.
         /// </summary>
-        /// <value>Valorl da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS.</value>
+        /// <value>Valorl da Prestação do Serviço.</value>
         [DataMember(Name = "vPrest", IsRequired = true, EmitDefaultValue = true)]
         public decimal? vPrest { get; set; }
+
+        /// <summary>
+        /// Valor Líquido da Prestação SEM tributos.
+        /// </summary>
+        /// <value>Valor Líquido da Prestação SEM tributos.</value>
+        [DataMember(Name = "vPrestLiq", EmitDefaultValue = true)]
+        public decimal? vPrestLiq { get; set; }
 
         /// <summary>
         /// Valor a Receber.
@@ -149,6 +160,12 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         [DataMember(Name = "Comp", EmitDefaultValue = false)]
         public List<CteSimpSefazCompSimp> Comp { get; set; }
+
+        /// <summary>
+        /// Gets or Sets IBSCBS
+        /// </summary>
+        [DataMember(Name = "IBSCBS", EmitDefaultValue = false)]
+        public CteSimpSefazTribCTeSimp IBSCBS { get; set; }
 
         /// <summary>
         /// Gets or Sets infNFe
@@ -176,8 +193,10 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  cMunFim: ").Append(cMunFim).Append("\n");
             sb.Append("  xMunFim: ").Append(xMunFim).Append("\n");
             sb.Append("  vPrest: ").Append(vPrest).Append("\n");
+            sb.Append("  vPrestLiq: ").Append(vPrestLiq).Append("\n");
             sb.Append("  vRec: ").Append(vRec).Append("\n");
             sb.Append("  Comp: ").Append(Comp).Append("\n");
+            sb.Append("  IBSCBS: ").Append(IBSCBS).Append("\n");
             sb.Append("  infNFe: ").Append(infNFe).Append("\n");
             sb.Append("  infDocAnt: ").Append(infDocAnt).Append("\n");
             sb.Append("}\n");
@@ -246,6 +265,11 @@ namespace ACBrAPI.Sdk.Model
                     this.vPrest.Equals(input.vPrest))
                 ) && 
                 (
+                    this.vPrestLiq == input.vPrestLiq ||
+                    (this.vPrestLiq != null &&
+                    this.vPrestLiq.Equals(input.vPrestLiq))
+                ) && 
+                (
                     this.vRec == input.vRec ||
                     (this.vRec != null &&
                     this.vRec.Equals(input.vRec))
@@ -255,6 +279,11 @@ namespace ACBrAPI.Sdk.Model
                     this.Comp != null &&
                     input.Comp != null &&
                     this.Comp.SequenceEqual(input.Comp)
+                ) && 
+                (
+                    this.IBSCBS == input.IBSCBS ||
+                    (this.IBSCBS != null &&
+                    this.IBSCBS.Equals(input.IBSCBS))
                 ) && 
                 (
                     this.infNFe == input.infNFe ||
@@ -303,6 +332,10 @@ namespace ACBrAPI.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.vPrest.GetHashCode();
                 }
+                if (this.vPrestLiq != null)
+                {
+                    hashCode = (hashCode * 59) + this.vPrestLiq.GetHashCode();
+                }
                 if (this.vRec != null)
                 {
                     hashCode = (hashCode * 59) + this.vRec.GetHashCode();
@@ -310,6 +343,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.Comp != null)
                 {
                     hashCode = (hashCode * 59) + this.Comp.GetHashCode();
+                }
+                if (this.IBSCBS != null)
+                {
+                    hashCode = (hashCode * 59) + this.IBSCBS.GetHashCode();
                 }
                 if (this.infNFe != null)
                 {
@@ -370,6 +407,12 @@ namespace ACBrAPI.Sdk.Model
             if (this.vPrest < (decimal?)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vPrest, must be a value greater than or equal to 0.", new [] { "vPrest" });
+            }
+
+            // vPrestLiq (decimal?) minimum
+            if (this.vPrestLiq < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vPrestLiq, must be a value greater than or equal to 0.", new [] { "vPrestLiq" });
             }
 
             // vRec (decimal?) minimum

@@ -24,6 +24,7 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 | [**ConsultarLoteNfce**](NfceApi.md#consultarlotenfce) | **GET** /nfce/lotes/{id} | Consultar lote de NFC-e |
 | [**ConsultarNfce**](NfceApi.md#consultarnfce) | **GET** /nfce/{id} | Consultar NFC-e |
 | [**ConsultarStatusSefazNfce**](NfceApi.md#consultarstatussefaznfce) | **GET** /nfce/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
+| [**CriarEventoNfce**](NfceApi.md#criareventonfce) | **POST** /nfce/{id}/eventos | Registrar evento da NFC-e |
 | [**EmitirLoteNfce**](NfceApi.md#emitirlotenfce) | **POST** /nfce/lotes | Emitir lote de NFC-e |
 | [**EmitirNfce**](NfceApi.md#emitirnfce) | **POST** /nfce | Emitir NFC-e |
 | [**EnviarEmailNfce**](NfceApi.md#enviaremailnfce) | **POST** /nfce/{id}/email | Enviar e-mail |
@@ -2017,6 +2018,106 @@ catch (ApiException e)
 
 [[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
 
+<a name="criareventonfce"></a>
+# **CriarEventoNfce**
+> DfeEvento CriarEventoNfce (string id, NfePedidoEvento body)
+
+Registrar evento da NFC-e
+
+Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota `POST /nfe/{id}/eventos`.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | `110001` | Cancelamento de Evento (da vinculação de pagamento) | `cancelamento_evento` |  | `110300` | Vinculação de Pagamento | `vinculacao_pagamento` |  | `110750` | Conciliação Financeira (ECONF) | `conciliacao_financeira` |  | `110751` | Cancelamento da Conciliação Financeira | `cancelamento_evento` |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`).    Para cancelar a NFC-e, continue usando a rota `POST /nfce/{id}/cancelamento`.    Após o registro, o evento pode ser consultado em `GET /nfce/eventos/{id}`, e seu XML e PDF baixados em `GET /nfce/eventos/{id}/xml` e `GET /nfce/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class CriarEventoNfceExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfceApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único da NFC-e gerado pela API.
+            var body = new NfePedidoEvento(); // NfePedidoEvento | Contém o código e os dados do evento.
+
+            try
+            {
+                // Registrar evento da NFC-e
+                DfeEvento result = apiInstance.CriarEventoNfce(id, body);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfceApi.CriarEventoNfce: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante CriarEventoNfceWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Registrar evento da NFC-e
+    ApiResponse<DfeEvento> response = apiInstance.CriarEventoNfceWithHttpInfo(id, body);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfceApi.CriarEventoNfceWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único da NFC-e gerado pela API. |  |
+| **body** | [**NfePedidoEvento**](NfePedidoEvento.md) | Contém o código e os dados do evento. |  |
+
+### Tipo de retorno
+
+[**DfeEvento**](DfeEvento.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
 <a name="emitirlotenfce"></a>
 # **EmitirLoteNfce**
 > DfeLote EmitirLoteNfce (NfePedidoEmissaoLote body)
@@ -2333,7 +2434,7 @@ catch (ApiException e)
 
 Inutilizar uma sequência de numeração de NFC-e
 
-**Informações adicionais**:  - Consumo: 1 unidade por requisição.
+**Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo `mensagem`.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
 
 ### Exemplo
 ```csharp

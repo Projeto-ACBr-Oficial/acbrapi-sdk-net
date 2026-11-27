@@ -10,9 +10,11 @@ Nome | Tipo | Descrição | Comentários
 **xMunIni** | **string** | Nome do Município do início da prestação.  Informar &#39;EXTERIOR&#39; para operações com o exterior. | 
 **cMunFim** | **string** | Código do Município de término da prestação.  Utilizar a tabela do IBGE. Informar 9999999 para operações com o exterior. | 
 **xMunFim** | **string** | Nome do Município do término da prestação.  Informar &#39;EXTERIOR&#39; para operações com o exterior. | 
-**vPrest** | **decimal?** | Valorl da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS. | 
+**vPrest** | **decimal?** | Valorl da Prestação do Serviço. | 
+**vPrestLiq** | **decimal?** | Valor Líquido da Prestação SEM tributos. | [optional] 
 **vRec** | **decimal?** | Valor a Receber. | 
 **Comp** | [**List&lt;CteSimpSefazCompSimp&gt;**](CteSimpSefazCompSimp.md) |  | [optional] 
+**IBSCBS** | [**CteSimpSefazTribCTeSimp**](CteSimpSefazTribCTeSimp.md) |  | [optional] 
 **infNFe** | [**List&lt;CteSimpSefazInfNFeSimp&gt;**](CteSimpSefazInfNFeSimp.md) |  | [optional] 
 **infDocAnt** | [**List&lt;CteSimpSefazInfDocAntSimp&gt;**](CteSimpSefazInfDocAntSimp.md) |  | [optional] 
 

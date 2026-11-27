@@ -17,9 +17,11 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 | [**EmitirLoteNfseDps**](NfseApi.md#emitirlotenfsedps) | **POST** /nfse/dps/lotes | Emitir lote de NFS-e |
 | [**EmitirNfseDps**](NfseApi.md#emitirnfsedps) | **POST** /nfse/dps | Emitir NFS-e |
 | [**EnviarEmailNfse**](NfseApi.md#enviaremailnfse) | **POST** /nfse/{id}/email | Enviar e-mail |
+| [**ListarEventosNfse**](NfseApi.md#listareventosnfse) | **GET** /nfse/{id}/eventos | Listar eventos da NFS-e |
 | [**ListarLotesNfse**](NfseApi.md#listarlotesnfse) | **GET** /nfse/lotes | Listar lotes de NFS-e |
 | [**ListarNfse**](NfseApi.md#listarnfse) | **GET** /nfse | Listar NFS-e |
 | [**SincronizarNfse**](NfseApi.md#sincronizarnfse) | **POST** /nfse/{id}/sincronizar | Sincroniza dados na NFS-e a partir da Prefeitura |
+| [**SolicitarAnaliseFiscalCancelamentoNfse**](NfseApi.md#solicitaranalisefiscalcancelamentonfse) | **POST** /nfse/{id}/cancelamento/analise-fiscal | Solicitar análise fiscal para cancelamento da NFS-e |
 
 <a name="baixarpdfnfse"></a>
 # **BaixarPdfNfse**
@@ -1298,6 +1300,104 @@ catch (ApiException e)
 
 [[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
 
+<a name="listareventosnfse"></a>
+# **ListarEventosNfse**
+> NfseEventoListagem ListarEventosNfse (string id)
+
+Listar eventos da NFS-e
+
+Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor `nacional`).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class ListarEventosNfseExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfseApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único da NFS-e gerado pela API.
+
+            try
+            {
+                // Listar eventos da NFS-e
+                NfseEventoListagem result = apiInstance.ListarEventosNfse(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfseApi.ListarEventosNfse: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante ListarEventosNfseWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Listar eventos da NFS-e
+    ApiResponse<NfseEventoListagem> response = apiInstance.ListarEventosNfseWithHttpInfo(id);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfseApi.ListarEventosNfseWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único da NFS-e gerado pela API. |  |
+
+### Tipo de retorno
+
+[**NfseEventoListagem**](NfseEventoListagem.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: Não especificado
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
 <a name="listarlotesnfse"></a>
 # **ListarLotesNfse**
 > RpsLoteListagem ListarLotesNfse (string cpfCnpj, string ambiente, int? top = null, int? skip = null, bool? inlinecount = null, string referencia = null)
@@ -1600,6 +1700,106 @@ catch (ApiException e)
 ### Tipo de retorno
 
 [**NfseSincronizacao**](NfseSincronizacao.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+<a name="solicitaranalisefiscalcancelamentonfse"></a>
+# **SolicitarAnaliseFiscalCancelamentoNfse**
+> NfseAnaliseFiscal SolicitarAnaliseFiscalCancelamentoNfse (string id, NfsePedidoAnaliseFiscal body = null)
+
+Solicitar análise fiscal para cancelamento da NFS-e
+
+Registra o evento `101103` (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor `nacional`).    Com o evento registrado, a solicitação fica `em_analise` e a nota continua  `autorizada`. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * `105104` - Cancelamento deferido por análise fiscal: a nota passa a    `cancelada` na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * `105105` - Cancelamento indeferido por análise fiscal: a nota continua    `autorizada`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class SolicitarAnaliseFiscalCancelamentoNfseExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfseApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único da NFS-e gerado pela API.
+            var body = new NfsePedidoAnaliseFiscal(); // NfsePedidoAnaliseFiscal |  (optional) 
+
+            try
+            {
+                // Solicitar análise fiscal para cancelamento da NFS-e
+                NfseAnaliseFiscal result = apiInstance.SolicitarAnaliseFiscalCancelamentoNfse(id, body);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfseApi.SolicitarAnaliseFiscalCancelamentoNfse: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Solicitar análise fiscal para cancelamento da NFS-e
+    ApiResponse<NfseAnaliseFiscal> response = apiInstance.SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfo(id, body);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfseApi.SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único da NFS-e gerado pela API. |  |
+| **body** | [**NfsePedidoAnaliseFiscal**](NfsePedidoAnaliseFiscal.md) |  | [optional]  |
+
+### Tipo de retorno
+
+[**NfseAnaliseFiscal**](NfseAnaliseFiscal.md)
 
 ### Autorização
 

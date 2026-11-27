@@ -6,14 +6,18 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 |--------|--------------|-------------|
 | [**BaixarPdfNfcom**](NfcomApi.md#baixarpdfnfcom) | **GET** /nfcom/{id}/pdf | Baixar PDF do DANFE-COM |
 | [**BaixarXmlCancelamentoNfcom**](NfcomApi.md#baixarxmlcancelamentonfcom) | **GET** /nfcom/{id}/cancelamento/xml | Baixar XML do cancelamento |
+| [**BaixarXmlEventoNfcom**](NfcomApi.md#baixarxmleventonfcom) | **GET** /nfcom/eventos/{id}/xml | Baixar XML do evento |
 | [**BaixarXmlNfcom**](NfcomApi.md#baixarxmlnfcom) | **GET** /nfcom/{id}/xml | Baixar XML da NFCom processada |
 | [**BaixarXmlNfcomNota**](NfcomApi.md#baixarxmlnfcomnota) | **GET** /nfcom/{id}/xml/nota | Baixar XML da NFCom |
 | [**BaixarXmlNfcomProtocolo**](NfcomApi.md#baixarxmlnfcomprotocolo) | **GET** /nfcom/{id}/xml/protocolo | Baixar XML do Protocolo da SEFAZ |
 | [**CancelarNfcom**](NfcomApi.md#cancelarnfcom) | **POST** /nfcom/{id}/cancelamento | Cancelar uma NFCom autorizada |
 | [**ConsultarCancelamentoNfcom**](NfcomApi.md#consultarcancelamentonfcom) | **GET** /nfcom/{id}/cancelamento | Consultar o cancelamento da NFCom |
+| [**ConsultarEventoNfcom**](NfcomApi.md#consultareventonfcom) | **GET** /nfcom/eventos/{id} | Consultar evento |
 | [**ConsultarNfcom**](NfcomApi.md#consultarnfcom) | **GET** /nfcom/{id} | Consultar NFCom |
 | [**ConsultarStatusSefazNfcom**](NfcomApi.md#consultarstatussefaznfcom) | **GET** /nfcom/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
+| [**CriarEventoNfcom**](NfcomApi.md#criareventonfcom) | **POST** /nfcom/{id}/eventos | Registrar evento da NFCom |
 | [**EmitirNfcom**](NfcomApi.md#emitirnfcom) | **POST** /nfcom | Emitir NFCom |
+| [**ListarEventosNfcom**](NfcomApi.md#listareventosnfcom) | **GET** /nfcom/eventos | Listar eventos |
 | [**ListarNfcom**](NfcomApi.md#listarnfcom) | **GET** /nfcom | Listar NFCom |
 
 <a name="baixarpdfnfcom"></a>
@@ -190,6 +194,104 @@ catch (ApiException e)
 | Nome | Tipo | Descrição | Comentários |
 |------|------|-------------|-------|
 | **id** | **string** | ID único da NFCom gerada pela API. |  |
+
+### Tipo de retorno
+
+[**FileParameter**](FileParameter.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: Não especificado
+ - **Accept**: */*
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+<a name="baixarxmleventonfcom"></a>
+# **BaixarXmlEventoNfcom**
+> FileParameter BaixarXmlEventoNfcom (string id)
+
+Baixar XML do evento
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 1 unidade por requisição.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class BaixarXmlEventoNfcomExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfcomApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único do evento gerado pela API.
+
+            try
+            {
+                // Baixar XML do evento
+                FileParameter result = apiInstance.BaixarXmlEventoNfcom(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfcomApi.BaixarXmlEventoNfcom: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante BaixarXmlEventoNfcomWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Baixar XML do evento
+    ApiResponse<FileParameter> response = apiInstance.BaixarXmlEventoNfcomWithHttpInfo(id);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfcomApi.BaixarXmlEventoNfcomWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único do evento gerado pela API. |  |
 
 ### Tipo de retorno
 
@@ -702,6 +804,102 @@ catch (ApiException e)
 
 [[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
 
+<a name="consultareventonfcom"></a>
+# **ConsultarEventoNfcom**
+> DfeEvento ConsultarEventoNfcom (string id)
+
+Consultar evento
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class ConsultarEventoNfcomExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfcomApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único do evento gerado pela API.
+
+            try
+            {
+                // Consultar evento
+                DfeEvento result = apiInstance.ConsultarEventoNfcom(id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfcomApi.ConsultarEventoNfcom: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante ConsultarEventoNfcomWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Consultar evento
+    ApiResponse<DfeEvento> response = apiInstance.ConsultarEventoNfcomWithHttpInfo(id);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfcomApi.ConsultarEventoNfcomWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único do evento gerado pela API. |  |
+
+### Tipo de retorno
+
+[**DfeEvento**](DfeEvento.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: Não especificado
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
 <a name="consultarnfcom"></a>
 # **ConsultarNfcom**
 > Dfe ConsultarNfcom (string id)
@@ -900,6 +1098,106 @@ catch (ApiException e)
 
 [[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
 
+<a name="criareventonfcom"></a>
+# **CriarEventoNfcom**
+> DfeEvento CriarEventoNfcom (string id, NfcomPedidoEvento body)
+
+Registrar evento da NFCom
+
+Registra na SEFAZ um evento vinculado à NFCom, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | `110300` | Vinculação do Pagamento | `vinculacao_pagamento` |  | `110301` | Cancelamento da Vinculação do Pagamento | `cancelamento_evento` |    O cancelamento da vinculação (`110301`) referencia a vinculação original pelo ID gerado pela API (`cancelamento_evento.evento_id`). O número sequencial do pagamento (`nPag`) é o número sequencial do evento (`nSeqEvento`).    Para cancelar a NFCom, continue usando a rota `POST /nfcom/{id}/cancelamento`.    Após o registro, o evento pode ser consultado em `GET /nfcom/eventos/{id}`, e seu XML baixado em `GET /nfcom/eventos/{id}/xml`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class CriarEventoNfcomExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfcomApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único da NFCom gerado pela API.
+            var body = new NfcomPedidoEvento(); // NfcomPedidoEvento | Contém o código e os dados do evento.
+
+            try
+            {
+                // Registrar evento da NFCom
+                DfeEvento result = apiInstance.CriarEventoNfcom(id, body);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfcomApi.CriarEventoNfcom: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante CriarEventoNfcomWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Registrar evento da NFCom
+    ApiResponse<DfeEvento> response = apiInstance.CriarEventoNfcomWithHttpInfo(id, body);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfcomApi.CriarEventoNfcomWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único da NFCom gerado pela API. |  |
+| **body** | [**NfcomPedidoEvento**](NfcomPedidoEvento.md) | Contém o código e os dados do evento. |  |
+
+### Tipo de retorno
+
+[**DfeEvento**](DfeEvento.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
 <a name="emitirnfcom"></a>
 # **EmitirNfcom**
 > Dfe EmitirNfcom (NfcomPedidoEmissao body)
@@ -988,6 +1286,110 @@ catch (ApiException e)
 ### Headers da requisição HTTP
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+<a name="listareventosnfcom"></a>
+# **ListarEventosNfcom**
+> DfeEventoListagem ListarEventosNfcom (string dfeId, int? top = null, int? skip = null, bool? inlinecount = null)
+
+Listar eventos
+
+Retorna a lista de eventos vinculados a uma NFCom de acordo com os critérios de busca utilizados. Os eventos são retornados ordenados pela data da criação, com as mais recentes aparecendo primeiro.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class ListarEventosNfcomExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfcomApi(httpClient, config, httpClientHandler);
+            var dfeId = "dfeId_example";  // string | ID único gerado pela API para o documento fiscal.
+            var top = 10;  // int? | Limite no número de objetos a serem retornados pela API, entre 1 e 100. (optional)  (default to 10)
+            var skip = 0;  // int? | Quantidade de objetos que serão ignorados antes da lista começar a ser retornada. (optional)  (default to 0)
+            var inlinecount = false;  // bool? | Inclui no JSON de resposta, na propriedade `@count`, o número total de registros que o filtro retornaria, independente dos filtros de paginação. (optional)  (default to false)
+
+            try
+            {
+                // Listar eventos
+                DfeEventoListagem result = apiInstance.ListarEventosNfcom(dfeId, top, skip, inlinecount);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfcomApi.ListarEventosNfcom: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante ListarEventosNfcomWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Listar eventos
+    ApiResponse<DfeEventoListagem> response = apiInstance.ListarEventosNfcomWithHttpInfo(dfeId, top, skip, inlinecount);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfcomApi.ListarEventosNfcomWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **dfeId** | **string** | ID único gerado pela API para o documento fiscal. |  |
+| **top** | **int?** | Limite no número de objetos a serem retornados pela API, entre 1 e 100. | [optional] [default to 10] |
+| **skip** | **int?** | Quantidade de objetos que serão ignorados antes da lista começar a ser retornada. | [optional] [default to 0] |
+| **inlinecount** | **bool?** | Inclui no JSON de resposta, na propriedade &#x60;@count&#x60;, o número total de registros que o filtro retornaria, independente dos filtros de paginação. | [optional] [default to false] |
+
+### Tipo de retorno
+
+[**DfeEventoListagem**](DfeEventoListagem.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: Não especificado
  - **Accept**: application/json
 
 

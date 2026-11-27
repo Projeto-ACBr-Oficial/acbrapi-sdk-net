@@ -13,6 +13,7 @@ Nome | Tipo | Descrição | Comentários
 **dContratoFim** | **DateTime?** | Data de término do contrato.  Formato AAAA-MM-DD. | [optional] 
 **NroTermPrinc** | **string** | Número do Terminal Principal do serviço contratado.  Em se tratando de plano de prestação de serviço telefônico corporativo, familiar ou similares, informar o número do terminal telefônico principal do plano. | [optional] 
 **cUFPrinc** | **int?** | Código da UF de habilitação do terminal.  Utilizar a  Tabela do IBGE de código de unidades da federação. | [optional] 
+**cMunPrinc** | **string** | Código do município do terminal. | [optional] 
 **NroTermAdic** | **string** | Número dos Terminais adicionais do serviço contratado. | [optional] 
 **cUFAdic** | **int?** | Código da UF de habilitação do terminal. | [optional] 
 

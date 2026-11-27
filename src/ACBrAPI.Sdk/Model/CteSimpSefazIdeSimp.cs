@@ -45,7 +45,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="nCT">Número do CT-e. (required).</param>
         /// <param name="dhEmi">Data e hora de emissão do CT-e.  Formato AAAA-MM-DDTHH:MM:DD TZD. (required).</param>
         /// <param name="tpImp">Formato de impressão do DACTE:  * 1 - Retrato  * 2 - Paisagem (required).</param>
-        /// <param name="tpEmis">Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 3 - Regime Especial NFF  * 4 - EPEC pela SVC  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP (required).</param>
+        /// <param name="tpEmis">Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 2 - Contingência Offline  * 3 - Regime Especial NFF  * 4 - EPEC - Em desativação  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP (required).</param>
         /// <param name="cDV">Digito Verificador da chave de acesso do CT-e.  Informar o dígito  de controle da chave de acesso do CT-e, que deve ser calculado com a aplicação do algoritmo módulo 11 (base 2,9) da chave de acesso.    *Geramos automaticamente quando nenhum valor é informado.*.</param>
         /// <param name="tpAmb">Tipo do Ambiente:  * 1 - Produção  * 2 - Homologação.</param>
         /// <param name="tpCTe">Tipo do CT-e Simplificado.  Preencher com:  * 5 - CTe Simplificado  * 6 - Substituição CTe Simplificado (required).</param>
@@ -65,7 +65,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="gCompraGov">gCompraGov.</param>
         /// <param name="tpPagAnt">Tipo Pagamento ou Pagamento Antecipado.  Informar:  * 1 - Pagamento Antecipado  * 3 - Fornecimento com pagamento realizado anteriormente  Este campo é opcional e apenas deve ser informado em caso de Antecipação de Pagamento e no CTe de fornecimento associada a esses pagamentos antecipados, demais hipóteses de prestação de serviço sem antecipação não devem preencher..</param>
         /// <param name="gPagAntecipado">gPagAntecipado.</param>
-        public CteSimpSefazIdeSimp(int? cUF = default(int?), string cCT = default(string), string cFOP = default(string), string natOp = default(string), int? mod = default(int?), int? serie = default(int?), int? nCT = default(int?), DateTime? dhEmi = default(DateTime?), int? tpImp = default(int?), int? tpEmis = default(int?), int? cDV = default(int?), int? tpAmb = default(int?), int? tpCTe = default(int?), int? procEmi = default(int?), string verProc = default(string), string cMunEnv = default(string), string xMunEnv = default(string), string uFEnv = default(string), string modal = default(string), int? tpServ = default(int?), string uFIni = default(string), string uFFim = default(string), int? retira = default(int?), string xDetRetira = default(string), DateTime? dhCont = default(DateTime?), string xJust = default(string), CteSimpSefazCompraGovReduzidoSimp gCompraGov = default(CteSimpSefazCompraGovReduzidoSimp), int? tpPagAnt = default(int?), CteSimpSefazGPagAntecipadoSimp gPagAntecipado = default(CteSimpSefazGPagAntecipadoSimp))
+        /// <param name="gMultaJuros">gMultaJuros.</param>
+        public CteSimpSefazIdeSimp(int? cUF = default(int?), string cCT = default(string), string cFOP = default(string), string natOp = default(string), int? mod = default(int?), int? serie = default(int?), int? nCT = default(int?), DateTime? dhEmi = default(DateTime?), int? tpImp = default(int?), int? tpEmis = default(int?), int? cDV = default(int?), int? tpAmb = default(int?), int? tpCTe = default(int?), int? procEmi = default(int?), string verProc = default(string), string cMunEnv = default(string), string xMunEnv = default(string), string uFEnv = default(string), string modal = default(string), int? tpServ = default(int?), string uFIni = default(string), string uFFim = default(string), int? retira = default(int?), string xDetRetira = default(string), DateTime? dhCont = default(DateTime?), string xJust = default(string), CteSimpSefazCompraGovReduzidoSimp gCompraGov = default(CteSimpSefazCompraGovReduzidoSimp), int? tpPagAnt = default(int?), CteSimpSefazGPagAntecipadoSimp gPagAntecipado = default(CteSimpSefazGPagAntecipadoSimp), CteSimpSefazGMultaJurosSimp gMultaJuros = default(CteSimpSefazGMultaJurosSimp))
         {
             // to ensure "cUF" is required (not null)
             if (cUF == null)
@@ -191,6 +192,7 @@ namespace ACBrAPI.Sdk.Model
             this.gCompraGov = gCompraGov;
             this.tpPagAnt = tpPagAnt;
             this.gPagAntecipado = gPagAntecipado;
+            this.gMultaJuros = gMultaJuros;
         }
 
         /// <summary>
@@ -257,9 +259,9 @@ namespace ACBrAPI.Sdk.Model
         public int? tpImp { get; set; }
 
         /// <summary>
-        /// Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 3 - Regime Especial NFF  * 4 - EPEC pela SVC  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP
+        /// Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 2 - Contingência Offline  * 3 - Regime Especial NFF  * 4 - EPEC - Em desativação  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP
         /// </summary>
-        /// <value>Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 3 - Regime Especial NFF  * 4 - EPEC pela SVC  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP</value>
+        /// <value>Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 2 - Contingência Offline  * 3 - Regime Especial NFF  * 4 - EPEC - Em desativação  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP</value>
         [DataMember(Name = "tpEmis", IsRequired = true, EmitDefaultValue = true)]
         public int? tpEmis { get; set; }
 
@@ -395,6 +397,12 @@ namespace ACBrAPI.Sdk.Model
         public CteSimpSefazGPagAntecipadoSimp gPagAntecipado { get; set; }
 
         /// <summary>
+        /// Gets or Sets gMultaJuros
+        /// </summary>
+        [DataMember(Name = "gMultaJuros", EmitDefaultValue = false)]
+        public CteSimpSefazGMultaJurosSimp gMultaJuros { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -431,6 +439,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  gCompraGov: ").Append(gCompraGov).Append("\n");
             sb.Append("  tpPagAnt: ").Append(tpPagAnt).Append("\n");
             sb.Append("  gPagAntecipado: ").Append(gPagAntecipado).Append("\n");
+            sb.Append("  gMultaJuros: ").Append(gMultaJuros).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -610,6 +619,11 @@ namespace ACBrAPI.Sdk.Model
                     this.gPagAntecipado == input.gPagAntecipado ||
                     (this.gPagAntecipado != null &&
                     this.gPagAntecipado.Equals(input.gPagAntecipado))
+                ) && 
+                (
+                    this.gMultaJuros == input.gMultaJuros ||
+                    (this.gMultaJuros != null &&
+                    this.gMultaJuros.Equals(input.gMultaJuros))
                 );
         }
 
@@ -737,6 +751,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.gPagAntecipado != null)
                 {
                     hashCode = (hashCode * 59) + this.gPagAntecipado.GetHashCode();
+                }
+                if (this.gMultaJuros != null)
+                {
+                    hashCode = (hashCode * 59) + this.gMultaJuros.GetHashCode();
                 }
                 return hashCode;
             }

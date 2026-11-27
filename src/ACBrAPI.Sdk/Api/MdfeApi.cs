@@ -384,6 +384,29 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>ApiResponse of DfeSefazStatus</returns>
         ApiResponse<DfeSefazStatus> ConsultarStatusSefazMdfeWithHttpInfo(string cpfCnpj, string autorizador = default(string));
         /// <summary>
+        /// Registrar evento do MDF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        DfeEvento CriarEventoMdfe(string id, MdfePedidoEvento body);
+
+        /// <summary>
+        /// Registrar evento do MDF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        ApiResponse<DfeEvento> CriarEventoMdfeWithHttpInfo(string id, MdfePedidoEvento body);
+        /// <summary>
         /// Emitir lote de MDF-e
         /// </summary>
         /// <remarks>
@@ -1010,6 +1033,31 @@ namespace ACBrAPI.Sdk.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DfeSefazStatus)</returns>
         System.Threading.Tasks.Task<ApiResponse<DfeSefazStatus>> ConsultarStatusSefazMdfeWithHttpInfoAsync(string cpfCnpj, string autorizador = default(string), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Registrar evento do MDF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        System.Threading.Tasks.Task<DfeEvento> CriarEventoMdfeAsync(string id, MdfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Registrar evento do MDF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DfeEvento>> CriarEventoMdfeWithHttpInfoAsync(string id, MdfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Emitir lote de MDF-e
         /// </summary>
@@ -3749,6 +3797,149 @@ namespace ACBrAPI.Sdk.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ConsultarStatusSefazMdfe", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento do MDF-e Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        public DfeEvento CriarEventoMdfe(string id, MdfePedidoEvento body)
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = CriarEventoMdfeWithHttpInfo(id, body);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento do MDF-e Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        public ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> CriarEventoMdfeWithHttpInfo(string id, MdfePedidoEvento body)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling MdfeApi->CriarEventoMdfe");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling MdfeApi->CriarEventoMdfe");
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DfeEvento>("/mdfe/{id}/eventos", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoMdfe", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento do MDF-e Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        public async System.Threading.Tasks.Task<DfeEvento> CriarEventoMdfeAsync(string id, MdfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = await CriarEventoMdfeWithHttpInfoAsync(id, body, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento do MDF-e Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110116&#x60; | Pagamento da Operação de Transporte | &#x60;pagamento_operacao&#x60; |  | &#x60;110118&#x60; | Alteração do Pagamento do Serviço | &#x60;alteracao_pagamento&#x60; |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (&#x60;110116&#x60;) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (&#x60;tpProp&#x60; &#x3D; 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (&#x60;110118&#x60;) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo &#x60;infPag&#x60; da emissão do MDF-e rodoviário, sem o campo &#x60;indAltoDesemp&#x60;.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em &#x60;GET /mdfe/eventos/{id}&#x60;, e seu XML baixado em &#x60;GET /mdfe/eventos/{id}/xml&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do MDF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        public async System.Threading.Tasks.Task<ACBrAPI.Sdk.Client.ApiResponse<DfeEvento>> CriarEventoMdfeWithHttpInfoAsync(string id, MdfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling MdfeApi->CriarEventoMdfe");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling MdfeApi->CriarEventoMdfe");
+
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DfeEvento>("/mdfe/{id}/eventos", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoMdfe", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

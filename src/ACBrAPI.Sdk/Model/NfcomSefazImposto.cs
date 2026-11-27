@@ -37,6 +37,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="iCMS51">iCMS51.</param>
         /// <param name="iCMS90">iCMS90.</param>
         /// <param name="iCMSSN">iCMSSN.</param>
+        /// <param name="gICMSPrevistoPagtoAntecip">gICMSPrevistoPagtoAntecip.</param>
         /// <param name="iCMSUFDest">iCMSUFDest.</param>
         /// <param name="indSemCST">Sem Situação Tributária para o ICMS.  Informar para itens que não tenham nenhuma relação com o ICMS.  Quando informado o item NÃO PODE ter CFOP informado  Se informado esse grupo o schema não permite informar nenhum dos grupos de ICMSXX..</param>
         /// <param name="pIS">pIS.</param>
@@ -45,7 +46,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="fUNTTEL">fUNTTEL.</param>
         /// <param name="retTrib">retTrib.</param>
         /// <param name="iBSCBS">iBSCBS.</param>
-        public NfcomSefazImposto(NfcomSefazICMS00 iCMS00 = default(NfcomSefazICMS00), NfcomSefazICMS20 iCMS20 = default(NfcomSefazICMS20), NfcomSefazICMS40 iCMS40 = default(NfcomSefazICMS40), NfcomSefazICMS51 iCMS51 = default(NfcomSefazICMS51), NfcomSefazICMS90 iCMS90 = default(NfcomSefazICMS90), NfcomSefazICMSSN iCMSSN = default(NfcomSefazICMSSN), List<NfcomSefazICMSUFDest> iCMSUFDest = default(List<NfcomSefazICMSUFDest>), int? indSemCST = default(int?), NfcomSefazPIS pIS = default(NfcomSefazPIS), NfcomSefazCOFINS cOFINS = default(NfcomSefazCOFINS), NfcomSefazFUST fUST = default(NfcomSefazFUST), NfcomSefazFUNTTEL fUNTTEL = default(NfcomSefazFUNTTEL), NfcomSefazRetTrib retTrib = default(NfcomSefazRetTrib), NfcomSefazTribNFCom iBSCBS = default(NfcomSefazTribNFCom))
+        public NfcomSefazImposto(NfcomSefazICMS00 iCMS00 = default(NfcomSefazICMS00), NfcomSefazICMS20 iCMS20 = default(NfcomSefazICMS20), NfcomSefazICMS40 iCMS40 = default(NfcomSefazICMS40), NfcomSefazICMS51 iCMS51 = default(NfcomSefazICMS51), NfcomSefazICMS90 iCMS90 = default(NfcomSefazICMS90), NfcomSefazICMSSN iCMSSN = default(NfcomSefazICMSSN), NfcomSefazGICMSPrevistoPagtoAntecip gICMSPrevistoPagtoAntecip = default(NfcomSefazGICMSPrevistoPagtoAntecip), List<NfcomSefazICMSUFDest> iCMSUFDest = default(List<NfcomSefazICMSUFDest>), int? indSemCST = default(int?), NfcomSefazPIS pIS = default(NfcomSefazPIS), NfcomSefazCOFINS cOFINS = default(NfcomSefazCOFINS), NfcomSefazFUST fUST = default(NfcomSefazFUST), NfcomSefazFUNTTEL fUNTTEL = default(NfcomSefazFUNTTEL), NfcomSefazRetTrib retTrib = default(NfcomSefazRetTrib), NfcomSefazTribNFCom iBSCBS = default(NfcomSefazTribNFCom))
         {
             this.ICMS00 = iCMS00;
             this.ICMS20 = iCMS20;
@@ -53,6 +54,7 @@ namespace ACBrAPI.Sdk.Model
             this.ICMS51 = iCMS51;
             this.ICMS90 = iCMS90;
             this.ICMSSN = iCMSSN;
+            this.gICMSPrevistoPagtoAntecip = gICMSPrevistoPagtoAntecip;
             this.ICMSUFDest = iCMSUFDest;
             this.indSemCST = indSemCST;
             this.PIS = pIS;
@@ -98,6 +100,12 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         [DataMember(Name = "ICMSSN", EmitDefaultValue = false)]
         public NfcomSefazICMSSN ICMSSN { get; set; }
+
+        /// <summary>
+        /// Gets or Sets gICMSPrevistoPagtoAntecip
+        /// </summary>
+        [DataMember(Name = "gICMSPrevistoPagtoAntecip", EmitDefaultValue = false)]
+        public NfcomSefazGICMSPrevistoPagtoAntecip gICMSPrevistoPagtoAntecip { get; set; }
 
         /// <summary>
         /// Gets or Sets ICMSUFDest
@@ -162,6 +170,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  ICMS51: ").Append(ICMS51).Append("\n");
             sb.Append("  ICMS90: ").Append(ICMS90).Append("\n");
             sb.Append("  ICMSSN: ").Append(ICMSSN).Append("\n");
+            sb.Append("  gICMSPrevistoPagtoAntecip: ").Append(gICMSPrevistoPagtoAntecip).Append("\n");
             sb.Append("  ICMSUFDest: ").Append(ICMSUFDest).Append("\n");
             sb.Append("  indSemCST: ").Append(indSemCST).Append("\n");
             sb.Append("  PIS: ").Append(PIS).Append("\n");
@@ -234,6 +243,11 @@ namespace ACBrAPI.Sdk.Model
                     this.ICMSSN == input.ICMSSN ||
                     (this.ICMSSN != null &&
                     this.ICMSSN.Equals(input.ICMSSN))
+                ) && 
+                (
+                    this.gICMSPrevistoPagtoAntecip == input.gICMSPrevistoPagtoAntecip ||
+                    (this.gICMSPrevistoPagtoAntecip != null &&
+                    this.gICMSPrevistoPagtoAntecip.Equals(input.gICMSPrevistoPagtoAntecip))
                 ) && 
                 (
                     this.ICMSUFDest == input.ICMSUFDest ||
@@ -310,6 +324,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.ICMSSN != null)
                 {
                     hashCode = (hashCode * 59) + this.ICMSSN.GetHashCode();
+                }
+                if (this.gICMSPrevistoPagtoAntecip != null)
+                {
+                    hashCode = (hashCode * 59) + this.gICMSPrevistoPagtoAntecip.GetHashCode();
                 }
                 if (this.ICMSUFDest != null)
                 {

@@ -48,8 +48,9 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="vPIS">Valor do PIS..</param>
         /// <param name="vCOFINS">Valor do COFINS..</param>
         /// <param name="vFCP">Valor do Fundo de Combate à Pobreza (FCP)..</param>
+        /// <param name="gIBSCBS">gIBSCBS.</param>
         /// <param name="gProc">gProc (required).</param>
-        public NfcomSefazGProcRef(decimal? vItem = default(decimal?), decimal? qFaturada = default(decimal?), decimal? vProd = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), int? indDevolucao = default(int?), decimal? vBC = default(decimal?), decimal? pICMS = default(decimal?), decimal? vICMS = default(decimal?), decimal? vPIS = default(decimal?), decimal? vCOFINS = default(decimal?), decimal? vFCP = default(decimal?), List<NfcomSefazGProc> gProc = default(List<NfcomSefazGProc>))
+        public NfcomSefazGProcRef(decimal? vItem = default(decimal?), decimal? qFaturada = default(decimal?), decimal? vProd = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), int? indDevolucao = default(int?), decimal? vBC = default(decimal?), decimal? pICMS = default(decimal?), decimal? vICMS = default(decimal?), decimal? vPIS = default(decimal?), decimal? vCOFINS = default(decimal?), decimal? vFCP = default(decimal?), NfcomSefazGIBSCBS gIBSCBS = default(NfcomSefazGIBSCBS), List<NfcomSefazGProc> gProc = default(List<NfcomSefazGProc>))
         {
             // to ensure "vItem" is required (not null)
             if (vItem == null)
@@ -84,6 +85,7 @@ namespace ACBrAPI.Sdk.Model
             this.vPIS = vPIS;
             this.vCOFINS = vCOFINS;
             this.vFCP = vFCP;
+            this.gIBSCBS = gIBSCBS;
         }
 
         /// <summary>
@@ -171,6 +173,12 @@ namespace ACBrAPI.Sdk.Model
         public decimal? vFCP { get; set; }
 
         /// <summary>
+        /// Gets or Sets gIBSCBS
+        /// </summary>
+        [DataMember(Name = "gIBSCBS", EmitDefaultValue = false)]
+        public NfcomSefazGIBSCBS gIBSCBS { get; set; }
+
+        /// <summary>
         /// Gets or Sets gProc
         /// </summary>
         [DataMember(Name = "gProc", IsRequired = true, EmitDefaultValue = true)]
@@ -196,6 +204,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  vPIS: ").Append(vPIS).Append("\n");
             sb.Append("  vCOFINS: ").Append(vCOFINS).Append("\n");
             sb.Append("  vFCP: ").Append(vFCP).Append("\n");
+            sb.Append("  gIBSCBS: ").Append(gIBSCBS).Append("\n");
             sb.Append("  gProc: ").Append(gProc).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -293,6 +302,11 @@ namespace ACBrAPI.Sdk.Model
                     this.vFCP.Equals(input.vFCP))
                 ) && 
                 (
+                    this.gIBSCBS == input.gIBSCBS ||
+                    (this.gIBSCBS != null &&
+                    this.gIBSCBS.Equals(input.gIBSCBS))
+                ) && 
+                (
                     this.gProc == input.gProc ||
                     this.gProc != null &&
                     input.gProc != null &&
@@ -356,6 +370,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.vFCP != null)
                 {
                     hashCode = (hashCode * 59) + this.vFCP.GetHashCode();
+                }
+                if (this.gIBSCBS != null)
+                {
+                    hashCode = (hashCode * 59) + this.gIBSCBS.GetHashCode();
                 }
                 if (this.gProc != null)
                 {

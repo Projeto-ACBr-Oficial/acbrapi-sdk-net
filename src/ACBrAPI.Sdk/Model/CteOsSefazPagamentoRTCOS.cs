@@ -38,9 +38,9 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         /// <param name="nPag">Número sequencial do pagamento. (required).</param>
         /// <param name="idTransacao">ID específico da transação financeira conforme o meio de pagamento. (required).</param>
-        /// <param name="tpMeioPgto">(Meio de pagamento utilizado (ver IT DFe 2026.001). (required).</param>
+        /// <param name="tpMeioPgto">Código do meio de pagamento (ver IT DFe 2026.001). (required).</param>
         /// <param name="cNPJReceb">CNPJ do recebedor do pagamento.  Informar zeros não significativos. (required).</param>
-        /// <param name="cNPJBasePSP">CNPJ base da instituição financeira.  Informar zeros não significativos. (required).</param>
+        /// <param name="cNPJBasePSP">CNPJ base da instituição financeira ou de pagamento.  Informar zeros não significativos. (required).</param>
         public CteOsSefazPagamentoRTCOS(string nPag = default(string), string idTransacao = default(string), string tpMeioPgto = default(string), string cNPJReceb = default(string), string cNPJBasePSP = default(string))
         {
             // to ensure "nPag" is required (not null)
@@ -90,9 +90,9 @@ namespace ACBrAPI.Sdk.Model
         public string idTransacao { get; set; }
 
         /// <summary>
-        /// (Meio de pagamento utilizado (ver IT DFe 2026.001).
+        /// Código do meio de pagamento (ver IT DFe 2026.001).
         /// </summary>
-        /// <value>(Meio de pagamento utilizado (ver IT DFe 2026.001).</value>
+        /// <value>Código do meio de pagamento (ver IT DFe 2026.001).</value>
         [DataMember(Name = "tpMeioPgto", IsRequired = true, EmitDefaultValue = true)]
         public string tpMeioPgto { get; set; }
 
@@ -104,9 +104,9 @@ namespace ACBrAPI.Sdk.Model
         public string CNPJReceb { get; set; }
 
         /// <summary>
-        /// CNPJ base da instituição financeira.  Informar zeros não significativos.
+        /// CNPJ base da instituição financeira ou de pagamento.  Informar zeros não significativos.
         /// </summary>
-        /// <value>CNPJ base da instituição financeira.  Informar zeros não significativos.</value>
+        /// <value>CNPJ base da instituição financeira ou de pagamento.  Informar zeros não significativos.</value>
         [DataMember(Name = "CNPJBasePSP", IsRequired = true, EmitDefaultValue = true)]
         public string CNPJBasePSP { get; set; }
 

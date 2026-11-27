@@ -5,6 +5,7 @@ Dados dos totais da NF-e.
 
 Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
+**vProdLiqTot** | **decimal?** | Valor Total Líquido dos Produtos ou Serviços (sem tributos). | [optional] 
 **ICMSTot** | [**NfeSefazICMSTot**](NfeSefazICMSTot.md) |  | 
 **ISSQNtot** | [**NfeSefazISSQNtot**](NfeSefazISSQNtot.md) |  | [optional] 
 **retTrib** | [**NfeSefazRetTrib**](NfeSefazRetTrib.md) |  | [optional] 

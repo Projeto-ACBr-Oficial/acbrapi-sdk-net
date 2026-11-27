@@ -26,6 +26,7 @@ Nome | Tipo | Descrição | Comentários
 **ICMSSN202** | [**NfeSefazICMSSN202**](NfeSefazICMSSN202.md) |  | [optional] 
 **ICMSSN500** | [**NfeSefazICMSSN500**](NfeSefazICMSSN500.md) |  | [optional] 
 **ICMSSN900** | [**NfeSefazICMSSN900**](NfeSefazICMSSN900.md) |  | [optional] 
+**ICMSPrevistoPagtoAntecip** | [**NfeSefazICMSPrevistoPagtoAntecip**](NfeSefazICMSPrevistoPagtoAntecip.md) |  | [optional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à lista de API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

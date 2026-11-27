@@ -48,11 +48,13 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="subst">subst.</param>
         /// <param name="prest">prest (required).</param>
         /// <param name="toma">toma.</param>
+        /// <param name="indDest">A respeito do Destinatário dos serviços.  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="dest">dest.</param>
         /// <param name="interm">interm.</param>
         /// <param name="serv">serv (required).</param>
         /// <param name="valores">valores (required).</param>
         /// <param name="iBSCBS">iBSCBS.</param>
-        public InfDPS(int? tpAmb = default(int?), DateTime? dhEmi = default(DateTime?), string verAplic = default(string), string serie = default(string), string nDPS = default(string), DateTime? dCompet = default(DateTime?), int? cMotivoEmisTI = default(int?), int? finNFSe = default(int?), string chNFSeRej = default(string), Substituicao subst = default(Substituicao), InfoPrestador prest = default(InfoPrestador), InfoTomador toma = default(InfoTomador), InfoIntermediario interm = default(InfoIntermediario), Serv serv = default(Serv), InfoValores valores = default(InfoValores), RTCInfoIBSCBS iBSCBS = default(RTCInfoIBSCBS))
+        public InfDPS(int? tpAmb = default(int?), DateTime? dhEmi = default(DateTime?), string verAplic = default(string), string serie = default(string), string nDPS = default(string), DateTime? dCompet = default(DateTime?), int? cMotivoEmisTI = default(int?), int? finNFSe = default(int?), string chNFSeRej = default(string), Substituicao subst = default(Substituicao), InfoPrestador prest = default(InfoPrestador), InfoTomador toma = default(InfoTomador), int? indDest = default(int?), RTCInfoDest dest = default(RTCInfoDest), InfoIntermediario interm = default(InfoIntermediario), Serv serv = default(Serv), InfoValores valores = default(InfoValores), RTCInfoIBSCBS iBSCBS = default(RTCInfoIBSCBS))
         {
             // to ensure "dhEmi" is required (not null)
             if (dhEmi == null)
@@ -88,6 +90,8 @@ namespace ACBrAPI.Sdk.Model
             this.chNFSeRej = chNFSeRej;
             this.subst = subst;
             this.toma = toma;
+            this.indDest = indDest;
+            this.dest = dest;
             this.interm = interm;
             this.IBSCBS = iBSCBS;
         }
@@ -175,6 +179,19 @@ namespace ACBrAPI.Sdk.Model
         public InfoTomador toma { get; set; }
 
         /// <summary>
+        /// A respeito do Destinatário dos serviços.  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>A respeito do Destinatário dos serviços.  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "indDest", EmitDefaultValue = true)]
+        public int? indDest { get; set; }
+
+        /// <summary>
+        /// Gets or Sets dest
+        /// </summary>
+        [DataMember(Name = "dest", EmitDefaultValue = false)]
+        public RTCInfoDest dest { get; set; }
+
+        /// <summary>
         /// Gets or Sets interm
         /// </summary>
         [DataMember(Name = "interm", EmitDefaultValue = false)]
@@ -218,6 +235,8 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  subst: ").Append(subst).Append("\n");
             sb.Append("  prest: ").Append(prest).Append("\n");
             sb.Append("  toma: ").Append(toma).Append("\n");
+            sb.Append("  indDest: ").Append(indDest).Append("\n");
+            sb.Append("  dest: ").Append(dest).Append("\n");
             sb.Append("  interm: ").Append(interm).Append("\n");
             sb.Append("  serv: ").Append(serv).Append("\n");
             sb.Append("  valores: ").Append(valores).Append("\n");
@@ -318,6 +337,16 @@ namespace ACBrAPI.Sdk.Model
                     this.toma.Equals(input.toma))
                 ) && 
                 (
+                    this.indDest == input.indDest ||
+                    (this.indDest != null &&
+                    this.indDest.Equals(input.indDest))
+                ) && 
+                (
+                    this.dest == input.dest ||
+                    (this.dest != null &&
+                    this.dest.Equals(input.dest))
+                ) && 
+                (
                     this.interm == input.interm ||
                     (this.interm != null &&
                     this.interm.Equals(input.interm))
@@ -395,6 +424,14 @@ namespace ACBrAPI.Sdk.Model
                 if (this.toma != null)
                 {
                     hashCode = (hashCode * 59) + this.toma.GetHashCode();
+                }
+                if (this.indDest != null)
+                {
+                    hashCode = (hashCode * 59) + this.indDest.GetHashCode();
+                }
+                if (this.dest != null)
+                {
+                    hashCode = (hashCode * 59) + this.dest.GetHashCode();
                 }
                 if (this.interm != null)
                 {

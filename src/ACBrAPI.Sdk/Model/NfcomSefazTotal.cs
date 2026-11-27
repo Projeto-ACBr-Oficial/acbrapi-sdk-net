@@ -37,6 +37,7 @@ namespace ACBrAPI.Sdk.Model
         /// Initializes a new instance of the <see cref="NfcomSefazTotal" /> class.
         /// </summary>
         /// <param name="vProd">Valor Total dos produtos e serviços. (required).</param>
+        /// <param name="vProdLiq">Valor Total Liquido dos produtos e serviços sem tributos..</param>
         /// <param name="iCMSTot">iCMSTot (required).</param>
         /// <param name="vCOFINS">Valor do COFINS. (required).</param>
         /// <param name="vPIS">Valor do PIS. (required).</param>
@@ -47,8 +48,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="vOutro">Outras Despesas acessórias. (required).</param>
         /// <param name="vNF">Valor Total da NFCom. (required).</param>
         /// <param name="iBSCBSTot">iBSCBSTot.</param>
-        /// <param name="vTotDFe">Valor total do documento fiscal  (vNF + total do IBS + total da CBS)..</param>
-        public NfcomSefazTotal(decimal? vProd = default(decimal?), NfcomSefazICMSTot iCMSTot = default(NfcomSefazICMSTot), decimal? vCOFINS = default(decimal?), decimal? vPIS = default(decimal?), decimal? vFUNTTEL = default(decimal?), decimal? vFUST = default(decimal?), NfcomSefazVRetTribTot vRetTribTot = default(NfcomSefazVRetTribTot), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), decimal? vNF = default(decimal?), NfcomSefazIBSCBSTot iBSCBSTot = default(NfcomSefazIBSCBSTot), decimal? vTotDFe = default(decimal?))
+        /// <param name="vTotDFe">Valor total do documento fiscal  (vNF + IBS + CBS)..</param>
+        public NfcomSefazTotal(decimal? vProd = default(decimal?), decimal? vProdLiq = default(decimal?), NfcomSefazICMSTot iCMSTot = default(NfcomSefazICMSTot), decimal? vCOFINS = default(decimal?), decimal? vPIS = default(decimal?), decimal? vFUNTTEL = default(decimal?), decimal? vFUST = default(decimal?), NfcomSefazVRetTribTot vRetTribTot = default(NfcomSefazVRetTribTot), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), decimal? vNF = default(decimal?), NfcomSefazIBSCBSTot iBSCBSTot = default(NfcomSefazIBSCBSTot), decimal? vTotDFe = default(decimal?))
         {
             // to ensure "vProd" is required (not null)
             if (vProd == null)
@@ -110,6 +111,7 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("vNF is a required property for NfcomSefazTotal and cannot be null");
             }
             this.vNF = vNF;
+            this.vProdLiq = vProdLiq;
             this.IBSCBSTot = iBSCBSTot;
             this.vTotDFe = vTotDFe;
         }
@@ -120,6 +122,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Valor Total dos produtos e serviços.</value>
         [DataMember(Name = "vProd", IsRequired = true, EmitDefaultValue = true)]
         public decimal? vProd { get; set; }
+
+        /// <summary>
+        /// Valor Total Liquido dos produtos e serviços sem tributos.
+        /// </summary>
+        /// <value>Valor Total Liquido dos produtos e serviços sem tributos.</value>
+        [DataMember(Name = "vProdLiq", EmitDefaultValue = true)]
+        public decimal? vProdLiq { get; set; }
 
         /// <summary>
         /// Gets or Sets ICMSTot
@@ -189,9 +198,9 @@ namespace ACBrAPI.Sdk.Model
         public NfcomSefazIBSCBSTot IBSCBSTot { get; set; }
 
         /// <summary>
-        /// Valor total do documento fiscal  (vNF + total do IBS + total da CBS).
+        /// Valor total do documento fiscal  (vNF + IBS + CBS).
         /// </summary>
-        /// <value>Valor total do documento fiscal  (vNF + total do IBS + total da CBS).</value>
+        /// <value>Valor total do documento fiscal  (vNF + IBS + CBS).</value>
         [DataMember(Name = "vTotDFe", EmitDefaultValue = true)]
         public decimal? vTotDFe { get; set; }
 
@@ -204,6 +213,7 @@ namespace ACBrAPI.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class NfcomSefazTotal {\n");
             sb.Append("  vProd: ").Append(vProd).Append("\n");
+            sb.Append("  vProdLiq: ").Append(vProdLiq).Append("\n");
             sb.Append("  ICMSTot: ").Append(ICMSTot).Append("\n");
             sb.Append("  vCOFINS: ").Append(vCOFINS).Append("\n");
             sb.Append("  vPIS: ").Append(vPIS).Append("\n");
@@ -254,6 +264,11 @@ namespace ACBrAPI.Sdk.Model
                     this.vProd == input.vProd ||
                     (this.vProd != null &&
                     this.vProd.Equals(input.vProd))
+                ) && 
+                (
+                    this.vProdLiq == input.vProdLiq ||
+                    (this.vProdLiq != null &&
+                    this.vProdLiq.Equals(input.vProdLiq))
                 ) && 
                 (
                     this.ICMSTot == input.ICMSTot ||
@@ -325,6 +340,10 @@ namespace ACBrAPI.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.vProd.GetHashCode();
                 }
+                if (this.vProdLiq != null)
+                {
+                    hashCode = (hashCode * 59) + this.vProdLiq.GetHashCode();
+                }
                 if (this.ICMSTot != null)
                 {
                     hashCode = (hashCode * 59) + this.ICMSTot.GetHashCode();
@@ -384,6 +403,12 @@ namespace ACBrAPI.Sdk.Model
             if (this.vProd < (decimal?)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vProd, must be a value greater than or equal to 0.", new [] { "vProd" });
+            }
+
+            // vProdLiq (decimal?) minimum
+            if (this.vProdLiq < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vProdLiq, must be a value greater than or equal to 0.", new [] { "vProdLiq" });
             }
 
             // vCOFINS (decimal?) minimum

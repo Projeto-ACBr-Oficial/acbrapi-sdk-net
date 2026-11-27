@@ -52,7 +52,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="iCMSSN202">iCMSSN202.</param>
         /// <param name="iCMSSN500">iCMSSN500.</param>
         /// <param name="iCMSSN900">iCMSSN900.</param>
-        public NfeSefazICMS(NfeSefazICMS00 iCMS00 = default(NfeSefazICMS00), NfeSefazICMS02 iCMS02 = default(NfeSefazICMS02), NfeSefazICMS10 iCMS10 = default(NfeSefazICMS10), NfeSefazICMS15 iCMS15 = default(NfeSefazICMS15), NfeSefazICMS20 iCMS20 = default(NfeSefazICMS20), NfeSefazICMS30 iCMS30 = default(NfeSefazICMS30), NfeSefazICMS40 iCMS40 = default(NfeSefazICMS40), NfeSefazICMS51 iCMS51 = default(NfeSefazICMS51), NfeSefazICMS53 iCMS53 = default(NfeSefazICMS53), NfeSefazICMS60 iCMS60 = default(NfeSefazICMS60), NfeSefazICMS61 iCMS61 = default(NfeSefazICMS61), NfeSefazICMS70 iCMS70 = default(NfeSefazICMS70), NfeSefazICMS90 iCMS90 = default(NfeSefazICMS90), NfeSefazICMSPart iCMSPart = default(NfeSefazICMSPart), NfeSefazICMSST iCMSST = default(NfeSefazICMSST), NfeSefazICMSSN101 iCMSSN101 = default(NfeSefazICMSSN101), NfeSefazICMSSN102 iCMSSN102 = default(NfeSefazICMSSN102), NfeSefazICMSSN201 iCMSSN201 = default(NfeSefazICMSSN201), NfeSefazICMSSN202 iCMSSN202 = default(NfeSefazICMSSN202), NfeSefazICMSSN500 iCMSSN500 = default(NfeSefazICMSSN500), NfeSefazICMSSN900 iCMSSN900 = default(NfeSefazICMSSN900))
+        /// <param name="iCMSPrevistoPagtoAntecip">iCMSPrevistoPagtoAntecip.</param>
+        public NfeSefazICMS(NfeSefazICMS00 iCMS00 = default(NfeSefazICMS00), NfeSefazICMS02 iCMS02 = default(NfeSefazICMS02), NfeSefazICMS10 iCMS10 = default(NfeSefazICMS10), NfeSefazICMS15 iCMS15 = default(NfeSefazICMS15), NfeSefazICMS20 iCMS20 = default(NfeSefazICMS20), NfeSefazICMS30 iCMS30 = default(NfeSefazICMS30), NfeSefazICMS40 iCMS40 = default(NfeSefazICMS40), NfeSefazICMS51 iCMS51 = default(NfeSefazICMS51), NfeSefazICMS53 iCMS53 = default(NfeSefazICMS53), NfeSefazICMS60 iCMS60 = default(NfeSefazICMS60), NfeSefazICMS61 iCMS61 = default(NfeSefazICMS61), NfeSefazICMS70 iCMS70 = default(NfeSefazICMS70), NfeSefazICMS90 iCMS90 = default(NfeSefazICMS90), NfeSefazICMSPart iCMSPart = default(NfeSefazICMSPart), NfeSefazICMSST iCMSST = default(NfeSefazICMSST), NfeSefazICMSSN101 iCMSSN101 = default(NfeSefazICMSSN101), NfeSefazICMSSN102 iCMSSN102 = default(NfeSefazICMSSN102), NfeSefazICMSSN201 iCMSSN201 = default(NfeSefazICMSSN201), NfeSefazICMSSN202 iCMSSN202 = default(NfeSefazICMSSN202), NfeSefazICMSSN500 iCMSSN500 = default(NfeSefazICMSSN500), NfeSefazICMSSN900 iCMSSN900 = default(NfeSefazICMSSN900), NfeSefazICMSPrevistoPagtoAntecip iCMSPrevistoPagtoAntecip = default(NfeSefazICMSPrevistoPagtoAntecip))
         {
             this.ICMS00 = iCMS00;
             this.ICMS02 = iCMS02;
@@ -75,6 +76,7 @@ namespace ACBrAPI.Sdk.Model
             this.ICMSSN202 = iCMSSN202;
             this.ICMSSN500 = iCMSSN500;
             this.ICMSSN900 = iCMSSN900;
+            this.ICMSPrevistoPagtoAntecip = iCMSPrevistoPagtoAntecip;
         }
 
         /// <summary>
@@ -204,6 +206,12 @@ namespace ACBrAPI.Sdk.Model
         public NfeSefazICMSSN900 ICMSSN900 { get; set; }
 
         /// <summary>
+        /// Gets or Sets ICMSPrevistoPagtoAntecip
+        /// </summary>
+        [DataMember(Name = "ICMSPrevistoPagtoAntecip", EmitDefaultValue = false)]
+        public NfeSefazICMSPrevistoPagtoAntecip ICMSPrevistoPagtoAntecip { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -232,6 +240,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  ICMSSN202: ").Append(ICMSSN202).Append("\n");
             sb.Append("  ICMSSN500: ").Append(ICMSSN500).Append("\n");
             sb.Append("  ICMSSN900: ").Append(ICMSSN900).Append("\n");
+            sb.Append("  ICMSPrevistoPagtoAntecip: ").Append(ICMSPrevistoPagtoAntecip).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -371,6 +380,11 @@ namespace ACBrAPI.Sdk.Model
                     this.ICMSSN900 == input.ICMSSN900 ||
                     (this.ICMSSN900 != null &&
                     this.ICMSSN900.Equals(input.ICMSSN900))
+                ) && 
+                (
+                    this.ICMSPrevistoPagtoAntecip == input.ICMSPrevistoPagtoAntecip ||
+                    (this.ICMSPrevistoPagtoAntecip != null &&
+                    this.ICMSPrevistoPagtoAntecip.Equals(input.ICMSPrevistoPagtoAntecip))
                 );
         }
 
@@ -466,6 +480,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.ICMSSN900 != null)
                 {
                     hashCode = (hashCode * 59) + this.ICMSSN900.GetHashCode();
+                }
+                if (this.ICMSPrevistoPagtoAntecip != null)
+                {
+                    hashCode = (hashCode * 59) + this.ICMSPrevistoPagtoAntecip.GetHashCode();
                 }
                 return hashCode;
             }

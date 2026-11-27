@@ -9,6 +9,7 @@ Nome | Tipo | Descrição | Comentários
 **desc** | **string** | &#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;xNome&#x60;*. | [optional] 
 **dtIni** | **DateTime?** | Data de início da atividade de evento. Ano, Mês e Dia (AAAA-MM-DD). | 
 **dtFim** | **DateTime?** | Data de fim da atividade de evento. Ano, Mês e Dia (AAAA-MM-DD). | 
+**cMun** | **string** | Código do município da localidade do evento. (Tabela do IBGE).  *Disponível a partir da NT 009 (leiaute 009.1.01).* | [optional] 
 **idAtvEvt** | **string** | Identificação da Atividade de Evento (código identificador de evento determinado pela Administração Tributária Municipal). | [optional] 
 **id** | **string** | &#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;idAtvEvt&#x60;*. | [optional] 
 **end** | [**EnderecoSimples**](EnderecoSimples.md) |  | [optional] 

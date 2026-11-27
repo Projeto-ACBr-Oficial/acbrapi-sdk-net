@@ -41,8 +41,9 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="iM">Inscrição Municipal.    *Caso não seja informado, será utilizado o do cadastro da empresa.*.</param>
         /// <param name="cNAE">CNAE Fiscal.    *Caso não seja informado, será utilizado o do cadastro da empresa.*.</param>
         /// <param name="cRT">Código de Regime Tributário.  Este campo será obrigatoriamente preenchido com:  * 1 - Simples Nacional  * 2 - Simples Nacional - excesso de sublimite de receita bruta  * 3 - Regime Normal  * 4 - Simples Nacional - Microempreendedor individual - MEI    *Caso não seja informado, será utilizado o do cadastro da empresa.*.</param>
+        /// <param name="tpRegimeIBSCBS">Tipo de Regime de Apuração do IBS e da CBS:  * 1 - Contribuinte do Simples Nacional (CRT&#x3D;1 ou 2) com opção pelo regime regular do IBS e da CBS  * 2 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;1-Simples Nacional\&quot; sem regime regular do IBS e da CBS  * 3 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;2-Simples Nacional, excesso sublimite de receita bruta\&quot; sem regime regular do IBS e da CBS  * 4 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo Simples Nacional (CRT&#x3D;1 ou 2), com regime regular do IBS e da CBS.</param>
         /// <param name="iSUFEmit">Inscrição do emitente na Suframa..</param>
-        public NfeSefazEmit(string cNPJ = default(string), string cPF = default(string), string xNome = default(string), string xFant = default(string), NfeSefazEnderEmi enderEmit = default(NfeSefazEnderEmi), string iE = default(string), string iEST = default(string), string iM = default(string), string cNAE = default(string), int? cRT = default(int?), string iSUFEmit = default(string))
+        public NfeSefazEmit(string cNPJ = default(string), string cPF = default(string), string xNome = default(string), string xFant = default(string), NfeSefazEnderEmi enderEmit = default(NfeSefazEnderEmi), string iE = default(string), string iEST = default(string), string iM = default(string), string cNAE = default(string), int? cRT = default(int?), int? tpRegimeIBSCBS = default(int?), string iSUFEmit = default(string))
         {
             this.CNPJ = cNPJ;
             this.CPF = cPF;
@@ -54,6 +55,7 @@ namespace ACBrAPI.Sdk.Model
             this.IM = iM;
             this.CNAE = cNAE;
             this.CRT = cRT;
+            this.tpRegimeIBSCBS = tpRegimeIBSCBS;
             this.ISUFEmit = iSUFEmit;
         }
 
@@ -127,6 +129,13 @@ namespace ACBrAPI.Sdk.Model
         public int? CRT { get; set; }
 
         /// <summary>
+        /// Tipo de Regime de Apuração do IBS e da CBS:  * 1 - Contribuinte do Simples Nacional (CRT&#x3D;1 ou 2) com opção pelo regime regular do IBS e da CBS  * 2 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;1-Simples Nacional\&quot; sem regime regular do IBS e da CBS  * 3 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;2-Simples Nacional, excesso sublimite de receita bruta\&quot; sem regime regular do IBS e da CBS  * 4 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo Simples Nacional (CRT&#x3D;1 ou 2), com regime regular do IBS e da CBS
+        /// </summary>
+        /// <value>Tipo de Regime de Apuração do IBS e da CBS:  * 1 - Contribuinte do Simples Nacional (CRT&#x3D;1 ou 2) com opção pelo regime regular do IBS e da CBS  * 2 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;1-Simples Nacional\&quot; sem regime regular do IBS e da CBS  * 3 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;2-Simples Nacional, excesso sublimite de receita bruta\&quot; sem regime regular do IBS e da CBS  * 4 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo Simples Nacional (CRT&#x3D;1 ou 2), com regime regular do IBS e da CBS</value>
+        [DataMember(Name = "tpRegimeIBSCBS", EmitDefaultValue = true)]
+        public int? tpRegimeIBSCBS { get; set; }
+
+        /// <summary>
         /// Inscrição do emitente na Suframa.
         /// </summary>
         /// <value>Inscrição do emitente na Suframa.</value>
@@ -151,6 +160,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  IM: ").Append(IM).Append("\n");
             sb.Append("  CNAE: ").Append(CNAE).Append("\n");
             sb.Append("  CRT: ").Append(CRT).Append("\n");
+            sb.Append("  tpRegimeIBSCBS: ").Append(tpRegimeIBSCBS).Append("\n");
             sb.Append("  ISUFEmit: ").Append(ISUFEmit).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -238,6 +248,11 @@ namespace ACBrAPI.Sdk.Model
                     this.CRT.Equals(input.CRT))
                 ) && 
                 (
+                    this.tpRegimeIBSCBS == input.tpRegimeIBSCBS ||
+                    (this.tpRegimeIBSCBS != null &&
+                    this.tpRegimeIBSCBS.Equals(input.tpRegimeIBSCBS))
+                ) && 
+                (
                     this.ISUFEmit == input.ISUFEmit ||
                     (this.ISUFEmit != null &&
                     this.ISUFEmit.Equals(input.ISUFEmit))
@@ -292,6 +307,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.CRT != null)
                 {
                     hashCode = (hashCode * 59) + this.CRT.GetHashCode();
+                }
+                if (this.tpRegimeIBSCBS != null)
+                {
+                    hashCode = (hashCode * 59) + this.tpRegimeIBSCBS.GetHashCode();
                 }
                 if (this.ISUFEmit != null)
                 {

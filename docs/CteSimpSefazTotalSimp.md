@@ -5,9 +5,11 @@ Valores Totais do CTe.
 
 Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
-**vTPrest** | **decimal?** | Valor Total da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS. | 
+**vTPrest** | **decimal?** | Valor Total da Prestação do Serviço. | 
+**vTPrestLiq** | **decimal?** | Valor Total Líquido da Prestação do Serviço sem tributos. | [optional] 
 **vTRec** | **decimal?** | Valor total a Receber. | 
-**vTotDFe** | **decimal?** | Valor total do documento fiscal  (vTPrest + total do IBS + total da CBS). | [optional] 
+**IBSCBSTot** | [**CteSimpSefazIBSCBSTotSimp**](CteSimpSefazIBSCBSTotSimp.md) |  | [optional] 
+**vTotDFe** | **decimal?** | Valor total do documento fiscal (vTPrest + IBS + CBS). | [optional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à lista de API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

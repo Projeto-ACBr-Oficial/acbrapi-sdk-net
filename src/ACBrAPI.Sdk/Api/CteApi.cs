@@ -368,6 +368,29 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>ApiResponse of CteCartaCorrecao</returns>
         ApiResponse<CteCartaCorrecao> CriarCartaCorrecaoCteWithHttpInfo(string id, CtePedidoCartaCorrecao body);
         /// <summary>
+        /// Registrar evento do CT-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        DfeEvento CriarEventoCte(string id, CtePedidoEvento body);
+
+        /// <summary>
+        /// Registrar evento do CT-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        ApiResponse<DfeEvento> CriarEventoCteWithHttpInfo(string id, CtePedidoEvento body);
+        /// <summary>
         /// Emitir CT-e
         /// </summary>
         /// <remarks>
@@ -873,6 +896,31 @@ namespace ACBrAPI.Sdk.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CteCartaCorrecao)</returns>
         System.Threading.Tasks.Task<ApiResponse<CteCartaCorrecao>> CriarCartaCorrecaoCteWithHttpInfoAsync(string id, CtePedidoCartaCorrecao body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Registrar evento do CT-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        System.Threading.Tasks.Task<DfeEvento> CriarEventoCteAsync(string id, CtePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Registrar evento do CT-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DfeEvento>> CriarEventoCteWithHttpInfoAsync(string id, CtePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Emitir CT-e
         /// </summary>
@@ -3393,6 +3441,149 @@ namespace ACBrAPI.Sdk.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CriarCartaCorrecaoCte", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento do CT-e Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        public DfeEvento CriarEventoCte(string id, CtePedidoEvento body)
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = CriarEventoCteWithHttpInfo(id, body);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento do CT-e Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        public ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> CriarEventoCteWithHttpInfo(string id, CtePedidoEvento body)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling CteApi->CriarEventoCte");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling CteApi->CriarEventoCte");
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DfeEvento>("/cte/{id}/eventos", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoCte", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento do CT-e Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        public async System.Threading.Tasks.Task<DfeEvento> CriarEventoCteAsync(string id, CtePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = await CriarEventoCteWithHttpInfoAsync(id, body, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento do CT-e Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110160&#x60; | Registro Multimodal | &#x60;registro_multimodal&#x60; |  | &#x60;110180&#x60; | Comprovante de Entrega do CT-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110181&#x60; | Cancelamento do Comprovante de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110190&#x60; | Insucesso na Entrega do CT-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110191&#x60; | Cancelamento do Insucesso de Entrega do CT-e | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento (&#x60;110181&#x60; e &#x60;110191&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /cte/{id}/cancelamento&#x60; e &#x60;POST /cte/{id}/carta-correcao&#x60;.    Após o registro, o XML e o PDF do evento podem ser baixados em &#x60;GET /cte/eventos/{id}/xml&#x60; e &#x60;GET /cte/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único do CT-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        public async System.Threading.Tasks.Task<ACBrAPI.Sdk.Client.ApiResponse<DfeEvento>> CriarEventoCteWithHttpInfoAsync(string id, CtePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling CteApi->CriarEventoCte");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling CteApi->CriarEventoCte");
+
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DfeEvento>("/cte/{id}/eventos", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoCte", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

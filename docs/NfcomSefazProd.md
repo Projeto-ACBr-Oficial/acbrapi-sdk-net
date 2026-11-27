@@ -16,6 +16,8 @@ Nome | Tipo | Descrição | Comentários
 **vDesc** | **decimal?** | Valor do Desconto. | [optional] 
 **vOutro** | **decimal?** | Outras despesas acessórias. | [optional] 
 **vProd** | **decimal?** | Valor total do item. | 
+**vItemLiq** | **decimal?** | Valor unitário do item sem tributos. | [optional] 
+**vProdLiq** | **decimal?** | Valor líquido total do item sem tributos. | [optional] 
 **dExpiracao** | **DateTime?** | Data de expiração de crédito.  Formato AAAA-MM-DD. | [optional] 
 **indDevolucao** | **int?** | Indicador de devolução do valor do item.  * 1 - Devolução do valor do item | [optional] 
 **CNPJCobrTerc** | **string** | CNPJ de cobrança de terceiro.  Informar quando cClass do grupo 110 - Cobrança de terceiros. | [optional] 

@@ -51,6 +51,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="cobr">cobr.</param>
         /// <param name="pag">pag (required).</param>
         /// <param name="infIntermed">infIntermed.</param>
+        /// <param name="gPgtoVinc">gPgtoVinc.</param>
         /// <param name="infAdic">infAdic.</param>
         /// <param name="exporta">exporta.</param>
         /// <param name="compra">compra.</param>
@@ -59,7 +60,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="infSolicNFF">infSolicNFF.</param>
         /// <param name="agropecuario">agropecuario.</param>
         /// <param name="infPAA">infPAA.</param>
-        public NfeSefazInfNFe(string versao = default(string), string id = default(string), NfeSefazIde ide = default(NfeSefazIde), NfeSefazEmit emit = default(NfeSefazEmit), NfeSefazAvulsa avulsa = default(NfeSefazAvulsa), NfeSefazDest dest = default(NfeSefazDest), NfeSefazLocal retirada = default(NfeSefazLocal), NfeSefazLocal entrega = default(NfeSefazLocal), List<NfeSefazAutXML> autXML = default(List<NfeSefazAutXML>), List<NfeSefazDet> det = default(List<NfeSefazDet>), NfeSefazTotal total = default(NfeSefazTotal), NfeSefazTransp transp = default(NfeSefazTransp), NfeSefazCobr cobr = default(NfeSefazCobr), NfeSefazPag pag = default(NfeSefazPag), NfeSefazInfIntermed infIntermed = default(NfeSefazInfIntermed), NfeSefazInfAdic infAdic = default(NfeSefazInfAdic), NfeSefazExporta exporta = default(NfeSefazExporta), NfeSefazCompra compra = default(NfeSefazCompra), NfeSefazCana cana = default(NfeSefazCana), NfeSefazInfRespTec infRespTec = default(NfeSefazInfRespTec), NfeSefazInfSolicNFF infSolicNFF = default(NfeSefazInfSolicNFF), NfeSefazAgropecuario agropecuario = default(NfeSefazAgropecuario), NfeSefazInfPAA infPAA = default(NfeSefazInfPAA))
+        public NfeSefazInfNFe(string versao = default(string), string id = default(string), NfeSefazIde ide = default(NfeSefazIde), NfeSefazEmit emit = default(NfeSefazEmit), NfeSefazAvulsa avulsa = default(NfeSefazAvulsa), NfeSefazDest dest = default(NfeSefazDest), NfeSefazLocal retirada = default(NfeSefazLocal), NfeSefazLocal entrega = default(NfeSefazLocal), List<NfeSefazAutXML> autXML = default(List<NfeSefazAutXML>), List<NfeSefazDet> det = default(List<NfeSefazDet>), NfeSefazTotal total = default(NfeSefazTotal), NfeSefazTransp transp = default(NfeSefazTransp), NfeSefazCobr cobr = default(NfeSefazCobr), NfeSefazPag pag = default(NfeSefazPag), NfeSefazInfIntermed infIntermed = default(NfeSefazInfIntermed), NfeSefazPgtoVinc gPgtoVinc = default(NfeSefazPgtoVinc), NfeSefazInfAdic infAdic = default(NfeSefazInfAdic), NfeSefazExporta exporta = default(NfeSefazExporta), NfeSefazCompra compra = default(NfeSefazCompra), NfeSefazCana cana = default(NfeSefazCana), NfeSefazInfRespTec infRespTec = default(NfeSefazInfRespTec), NfeSefazInfSolicNFF infSolicNFF = default(NfeSefazInfSolicNFF), NfeSefazAgropecuario agropecuario = default(NfeSefazAgropecuario), NfeSefazInfPAA infPAA = default(NfeSefazInfPAA))
         {
             // to ensure "versao" is required (not null)
             if (versao == null)
@@ -111,6 +112,7 @@ namespace ACBrAPI.Sdk.Model
             this.autXML = autXML;
             this.cobr = cobr;
             this.infIntermed = infIntermed;
+            this.gPgtoVinc = gPgtoVinc;
             this.infAdic = infAdic;
             this.exporta = exporta;
             this.compra = compra;
@@ -214,6 +216,12 @@ namespace ACBrAPI.Sdk.Model
         public NfeSefazInfIntermed infIntermed { get; set; }
 
         /// <summary>
+        /// Gets or Sets gPgtoVinc
+        /// </summary>
+        [DataMember(Name = "gPgtoVinc", EmitDefaultValue = false)]
+        public NfeSefazPgtoVinc gPgtoVinc { get; set; }
+
+        /// <summary>
         /// Gets or Sets infAdic
         /// </summary>
         [DataMember(Name = "infAdic", EmitDefaultValue = false)]
@@ -284,6 +292,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  cobr: ").Append(cobr).Append("\n");
             sb.Append("  pag: ").Append(pag).Append("\n");
             sb.Append("  infIntermed: ").Append(infIntermed).Append("\n");
+            sb.Append("  gPgtoVinc: ").Append(gPgtoVinc).Append("\n");
             sb.Append("  infAdic: ").Append(infAdic).Append("\n");
             sb.Append("  exporta: ").Append(exporta).Append("\n");
             sb.Append("  compra: ").Append(compra).Append("\n");
@@ -405,6 +414,11 @@ namespace ACBrAPI.Sdk.Model
                     this.infIntermed.Equals(input.infIntermed))
                 ) && 
                 (
+                    this.gPgtoVinc == input.gPgtoVinc ||
+                    (this.gPgtoVinc != null &&
+                    this.gPgtoVinc.Equals(input.gPgtoVinc))
+                ) && 
+                (
                     this.infAdic == input.infAdic ||
                     (this.infAdic != null &&
                     this.infAdic.Equals(input.infAdic))
@@ -514,6 +528,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.infIntermed != null)
                 {
                     hashCode = (hashCode * 59) + this.infIntermed.GetHashCode();
+                }
+                if (this.gPgtoVinc != null)
+                {
+                    hashCode = (hashCode * 59) + this.gPgtoVinc.GetHashCode();
                 }
                 if (this.infAdic != null)
                 {

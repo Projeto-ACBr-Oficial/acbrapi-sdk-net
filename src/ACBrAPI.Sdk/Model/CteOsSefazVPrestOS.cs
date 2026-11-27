@@ -36,10 +36,11 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CteOsSefazVPrestOS" /> class.
         /// </summary>
-        /// <param name="vTPrest">Valor Total da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS. (required).</param>
+        /// <param name="vTPrest">Valor Total da Prestação do Serviço. (required).</param>
+        /// <param name="vTPrestLiq">Valor Líquido da Prestação SEM tributos..</param>
         /// <param name="vRec">Valor a Receber. (required).</param>
         /// <param name="comp">comp.</param>
-        public CteOsSefazVPrestOS(decimal? vTPrest = default(decimal?), decimal? vRec = default(decimal?), List<CteOsSefazCompOS> comp = default(List<CteOsSefazCompOS>))
+        public CteOsSefazVPrestOS(decimal? vTPrest = default(decimal?), decimal? vTPrestLiq = default(decimal?), decimal? vRec = default(decimal?), List<CteOsSefazCompOS> comp = default(List<CteOsSefazCompOS>))
         {
             // to ensure "vTPrest" is required (not null)
             if (vTPrest == null)
@@ -53,15 +54,23 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("vRec is a required property for CteOsSefazVPrestOS and cannot be null");
             }
             this.vRec = vRec;
+            this.vTPrestLiq = vTPrestLiq;
             this.Comp = comp;
         }
 
         /// <summary>
-        /// Valor Total da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS.
+        /// Valor Total da Prestação do Serviço.
         /// </summary>
-        /// <value>Valor Total da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS.</value>
+        /// <value>Valor Total da Prestação do Serviço.</value>
         [DataMember(Name = "vTPrest", IsRequired = true, EmitDefaultValue = true)]
         public decimal? vTPrest { get; set; }
+
+        /// <summary>
+        /// Valor Líquido da Prestação SEM tributos.
+        /// </summary>
+        /// <value>Valor Líquido da Prestação SEM tributos.</value>
+        [DataMember(Name = "vTPrestLiq", EmitDefaultValue = true)]
+        public decimal? vTPrestLiq { get; set; }
 
         /// <summary>
         /// Valor a Receber.
@@ -85,6 +94,7 @@ namespace ACBrAPI.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class CteOsSefazVPrestOS {\n");
             sb.Append("  vTPrest: ").Append(vTPrest).Append("\n");
+            sb.Append("  vTPrestLiq: ").Append(vTPrestLiq).Append("\n");
             sb.Append("  vRec: ").Append(vRec).Append("\n");
             sb.Append("  Comp: ").Append(Comp).Append("\n");
             sb.Append("}\n");
@@ -128,6 +138,11 @@ namespace ACBrAPI.Sdk.Model
                     this.vTPrest.Equals(input.vTPrest))
                 ) && 
                 (
+                    this.vTPrestLiq == input.vTPrestLiq ||
+                    (this.vTPrestLiq != null &&
+                    this.vTPrestLiq.Equals(input.vTPrestLiq))
+                ) && 
+                (
                     this.vRec == input.vRec ||
                     (this.vRec != null &&
                     this.vRec.Equals(input.vRec))
@@ -153,6 +168,10 @@ namespace ACBrAPI.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.vTPrest.GetHashCode();
                 }
+                if (this.vTPrestLiq != null)
+                {
+                    hashCode = (hashCode * 59) + this.vTPrestLiq.GetHashCode();
+                }
                 if (this.vRec != null)
                 {
                     hashCode = (hashCode * 59) + this.vRec.GetHashCode();
@@ -176,6 +195,12 @@ namespace ACBrAPI.Sdk.Model
             if (this.vTPrest < (decimal?)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vTPrest, must be a value greater than or equal to 0.", new [] { "vTPrest" });
+            }
+
+            // vTPrestLiq (decimal?) minimum
+            if (this.vTPrestLiq < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vTPrestLiq, must be a value greater than or equal to 0.", new [] { "vTPrestLiq" });
             }
 
             // vRec (decimal?) minimum

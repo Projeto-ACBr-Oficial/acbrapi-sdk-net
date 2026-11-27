@@ -44,9 +44,10 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="dContratoFim">Data de término do contrato.  Formato AAAA-MM-DD..</param>
         /// <param name="nroTermPrinc">Número do Terminal Principal do serviço contratado.  Em se tratando de plano de prestação de serviço telefônico corporativo, familiar ou similares, informar o número do terminal telefônico principal do plano..</param>
         /// <param name="cUFPrinc">Código da UF de habilitação do terminal.  Utilizar a  Tabela do IBGE de código de unidades da federação..</param>
+        /// <param name="cMunPrinc">Código do município do terminal..</param>
         /// <param name="nroTermAdic">Número dos Terminais adicionais do serviço contratado..</param>
         /// <param name="cUFAdic">Código da UF de habilitação do terminal..</param>
-        public NfcomSefazAssinante(string iCodAssinante = default(string), int? tpAssinante = default(int?), int? tpServUtil = default(int?), string nContrato = default(string), DateTime? dContratoIni = default(DateTime?), DateTime? dContratoFim = default(DateTime?), string nroTermPrinc = default(string), int? cUFPrinc = default(int?), string nroTermAdic = default(string), int? cUFAdic = default(int?))
+        public NfcomSefazAssinante(string iCodAssinante = default(string), int? tpAssinante = default(int?), int? tpServUtil = default(int?), string nContrato = default(string), DateTime? dContratoIni = default(DateTime?), DateTime? dContratoFim = default(DateTime?), string nroTermPrinc = default(string), int? cUFPrinc = default(int?), string cMunPrinc = default(string), string nroTermAdic = default(string), int? cUFAdic = default(int?))
         {
             // to ensure "iCodAssinante" is required (not null)
             if (iCodAssinante == null)
@@ -71,6 +72,7 @@ namespace ACBrAPI.Sdk.Model
             this.dContratoFim = dContratoFim;
             this.NroTermPrinc = nroTermPrinc;
             this.cUFPrinc = cUFPrinc;
+            this.cMunPrinc = cMunPrinc;
             this.NroTermAdic = nroTermAdic;
             this.cUFAdic = cUFAdic;
         }
@@ -134,6 +136,13 @@ namespace ACBrAPI.Sdk.Model
         public int? cUFPrinc { get; set; }
 
         /// <summary>
+        /// Código do município do terminal.
+        /// </summary>
+        /// <value>Código do município do terminal.</value>
+        [DataMember(Name = "cMunPrinc", EmitDefaultValue = true)]
+        public string cMunPrinc { get; set; }
+
+        /// <summary>
         /// Número dos Terminais adicionais do serviço contratado.
         /// </summary>
         /// <value>Número dos Terminais adicionais do serviço contratado.</value>
@@ -163,6 +172,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  dContratoFim: ").Append(dContratoFim).Append("\n");
             sb.Append("  NroTermPrinc: ").Append(NroTermPrinc).Append("\n");
             sb.Append("  cUFPrinc: ").Append(cUFPrinc).Append("\n");
+            sb.Append("  cMunPrinc: ").Append(cMunPrinc).Append("\n");
             sb.Append("  NroTermAdic: ").Append(NroTermAdic).Append("\n");
             sb.Append("  cUFAdic: ").Append(cUFAdic).Append("\n");
             sb.Append("}\n");
@@ -241,6 +251,11 @@ namespace ACBrAPI.Sdk.Model
                     this.cUFPrinc.Equals(input.cUFPrinc))
                 ) && 
                 (
+                    this.cMunPrinc == input.cMunPrinc ||
+                    (this.cMunPrinc != null &&
+                    this.cMunPrinc.Equals(input.cMunPrinc))
+                ) && 
+                (
                     this.NroTermAdic == input.NroTermAdic ||
                     (this.NroTermAdic != null &&
                     this.NroTermAdic.Equals(input.NroTermAdic))
@@ -292,6 +307,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.cUFPrinc != null)
                 {
                     hashCode = (hashCode * 59) + this.cUFPrinc.GetHashCode();
+                }
+                if (this.cMunPrinc != null)
+                {
+                    hashCode = (hashCode * 59) + this.cMunPrinc.GetHashCode();
                 }
                 if (this.NroTermAdic != null)
                 {

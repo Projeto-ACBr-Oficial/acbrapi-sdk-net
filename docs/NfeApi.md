@@ -28,6 +28,7 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 | [**ConsultarNfe**](NfeApi.md#consultarnfe) | **GET** /nfe/{id} | Consultar NF-e |
 | [**ConsultarStatusSefazNfe**](NfeApi.md#consultarstatussefaznfe) | **GET** /nfe/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
 | [**CriarCartaCorrecaoNfe**](NfeApi.md#criarcartacorrecaonfe) | **POST** /nfe/{id}/carta-correcao | Solicitar correção da NF-e |
+| [**CriarEventoNfe**](NfeApi.md#criareventonfe) | **POST** /nfe/{id}/eventos | Registrar evento da NF-e |
 | [**EmitirLoteNfe**](NfeApi.md#emitirlotenfe) | **POST** /nfe/lotes | Emitir lote de NF-e |
 | [**EmitirNfe**](NfeApi.md#emitirnfe) | **POST** /nfe | Emitir NF-e |
 | [**EnviarEmailNfe**](NfeApi.md#enviaremailnfe) | **POST** /nfe/{id}/email | Enviar e-mail |
@@ -2415,6 +2416,106 @@ catch (ApiException e)
 
 [[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
 
+<a name="criareventonfe"></a>
+# **CriarEventoNfe**
+> DfeEvento CriarEventoNfe (string id, NfePedidoEvento body)
+
+Registrar evento da NF-e
+
+Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | `110001` | Cancelamento de Evento | `cancelamento_evento` |  | `110130` | Comprovante de Entrega da NF-e | `comprovante_entrega` |  | `110131` | Cancelamento do Comprovante de Entrega da NF-e | `cancelamento_evento` |  | `110150` | Ator Interessado na NF-e | `ator_interessado` |  | `110192` | Insucesso na Entrega da NF-e | `insucesso_entrega` |  | `110193` | Cancelamento do Insucesso na Entrega da NF-e | `cancelamento_evento` |  | `110300` | Vinculação de Pagamento | `vinculacao_pagamento` |  | `110750` | Conciliação Financeira (ECONF) | `conciliacao_financeira` |  | `110751` | Cancelamento da Conciliação Financeira | `cancelamento_evento` |  | `111500` | Pedido de Prorrogação do ICMS - 1º prazo | `prorrogacao_icms` |  | `111501` | Pedido de Prorrogação do ICMS - 2º prazo | `prorrogacao_icms` |  | `111502` | Cancelamento do Pedido de Prorrogação - 1º prazo | `cancelamento_evento` |  | `111503` | Cancelamento do Pedido de Prorrogação - 2º prazo | `cancelamento_evento` |  | `112110` | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | `112120` | Importação em ALC/ZFM não convertida em isenção | `importacao_zfm_nao_convertida` |  | `112130` | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | `perecimento_fornecedor` |  | `112140` | Fornecimento não realizado com pagamento antecipado | `fornecimento_nao_realizado` |  | `112150` | Atualização da Data de Previsão de Entrega | `atualizacao_previsao_entrega` |    Os eventos de cancelamento (`110001`, `110131`, `110193`, `110751`, `111502` e `111503`) referenciam o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`). A vinculação de pagamento (`110300`) é cancelada pelo `110001`.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas `POST /nfe/{id}/cancelamento` e `POST /nfe/{id}/carta-correcao`. A manifestação do destinatário (`210200`, `210210`, `210220` e `210240`) é feita em `POST /distribuicao/nfe/manifestacoes`.    Após o registro, o evento pode ser consultado em `GET /nfe/eventos/{id}`, e seu XML e PDF baixados em `GET /nfe/eventos/{id}/xml` e `GET /nfe/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class CriarEventoNfeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new NfeApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único da NF-e gerado pela API.
+            var body = new NfePedidoEvento(); // NfePedidoEvento | Contém o código e os dados do evento.
+
+            try
+            {
+                // Registrar evento da NF-e
+                DfeEvento result = apiInstance.CriarEventoNfe(id, body);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling NfeApi.CriarEventoNfe: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante CriarEventoNfeWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Registrar evento da NF-e
+    ApiResponse<DfeEvento> response = apiInstance.CriarEventoNfeWithHttpInfo(id, body);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar NfeApi.CriarEventoNfeWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único da NF-e gerado pela API. |  |
+| **body** | [**NfePedidoEvento**](NfePedidoEvento.md) | Contém o código e os dados do evento. |  |
+
+### Tipo de retorno
+
+[**DfeEvento**](DfeEvento.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
 <a name="emitirlotenfe"></a>
 # **EmitirLoteNfe**
 > DfeLote EmitirLoteNfe (NfePedidoEmissaoLote body)
@@ -2733,7 +2834,7 @@ catch (ApiException e)
 
 Inutilizar uma sequência de numeração de NF-e
 
-**Informações adicionais**:  - Consumo: 1 unidade por requisição.
+**Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo `mensagem`.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
 
 ### Exemplo
 ```csharp

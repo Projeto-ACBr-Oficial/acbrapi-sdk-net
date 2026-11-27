@@ -14,7 +14,7 @@ Nome | Tipo | Descrição | Comentários
 **nCT** | **int?** | Número do CT-e. | 
 **dhEmi** | **DateTime?** | Data e hora de emissão do CT-e.  Formato AAAA-MM-DDTHH:MM:DD TZD. | 
 **tpImp** | **int?** | Formato de impressão do DACTE:  * 1 - Retrato  * 2 - Paisagem | 
-**tpEmis** | **int?** | Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 3 - Regime Especial NFF  * 4 - EPEC pela SVC  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP | 
+**tpEmis** | **int?** | Forma de emissão do CT-e.  Preencher com:  * 1 - Normal  * 2 - Contingência Offline  * 3 - Regime Especial NFF  * 4 - EPEC - Em desativação  * 7 - Autorização pela SVC-RS  * 8 - Autorização pela SVC-SP | 
 **cDV** | **int?** | Digito Verificador da chave de acesso do CT-e.  Informar o dígito  de controle da chave de acesso do CT-e, que deve ser calculado com a aplicação do algoritmo módulo 11 (base 2,9) da chave de acesso.    *Geramos automaticamente quando nenhum valor é informado.* | [optional] 
 **tpAmb** | **int?** | Tipo do Ambiente:  * 1 - Produção  * 2 - Homologação | [optional] 
 **tpCTe** | **int?** | Tipo do CT-e Simplificado.  Preencher com:  * 5 - CTe Simplificado  * 6 - Substituição CTe Simplificado | 
@@ -34,6 +34,7 @@ Nome | Tipo | Descrição | Comentários
 **gCompraGov** | [**CteSimpSefazCompraGovReduzidoSimp**](CteSimpSefazCompraGovReduzidoSimp.md) |  | [optional] 
 **tpPagAnt** | **int?** | Tipo Pagamento ou Pagamento Antecipado.  Informar:  * 1 - Pagamento Antecipado  * 3 - Fornecimento com pagamento realizado anteriormente  Este campo é opcional e apenas deve ser informado em caso de Antecipação de Pagamento e no CTe de fornecimento associada a esses pagamentos antecipados, demais hipóteses de prestação de serviço sem antecipação não devem preencher. | [optional] 
 **gPagAntecipado** | [**CteSimpSefazGPagAntecipadoSimp**](CteSimpSefazGPagAntecipadoSimp.md) |  | [optional] 
+**gMultaJuros** | [**CteSimpSefazGMultaJurosSimp**](CteSimpSefazGMultaJurosSimp.md) |  | [optional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à lista de API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

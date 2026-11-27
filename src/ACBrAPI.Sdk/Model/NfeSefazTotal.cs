@@ -36,13 +36,14 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="NfeSefazTotal" /> class.
         /// </summary>
+        /// <param name="vProdLiqTot">Valor Total Líquido dos Produtos ou Serviços (sem tributos)..</param>
         /// <param name="iCMSTot">iCMSTot (required).</param>
         /// <param name="iSSQNtot">iSSQNtot.</param>
         /// <param name="retTrib">retTrib.</param>
         /// <param name="iSTot">iSTot.</param>
         /// <param name="iBSCBSTot">iBSCBSTot.</param>
         /// <param name="vNFTot">Valor Total da NF considerando os impostos por fora IBS, CBS e IS..</param>
-        public NfeSefazTotal(NfeSefazICMSTot iCMSTot = default(NfeSefazICMSTot), NfeSefazISSQNtot iSSQNtot = default(NfeSefazISSQNtot), NfeSefazRetTrib retTrib = default(NfeSefazRetTrib), NfeSefazISTot iSTot = default(NfeSefazISTot), NfeSefazIBSCBSMonoTot iBSCBSTot = default(NfeSefazIBSCBSMonoTot), decimal? vNFTot = default(decimal?))
+        public NfeSefazTotal(decimal? vProdLiqTot = default(decimal?), NfeSefazICMSTot iCMSTot = default(NfeSefazICMSTot), NfeSefazISSQNtot iSSQNtot = default(NfeSefazISSQNtot), NfeSefazRetTrib retTrib = default(NfeSefazRetTrib), NfeSefazISTot iSTot = default(NfeSefazISTot), NfeSefazIBSCBSMonoTot iBSCBSTot = default(NfeSefazIBSCBSMonoTot), decimal? vNFTot = default(decimal?))
         {
             // to ensure "iCMSTot" is required (not null)
             if (iCMSTot == null)
@@ -50,12 +51,20 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("iCMSTot is a required property for NfeSefazTotal and cannot be null");
             }
             this.ICMSTot = iCMSTot;
+            this.vProdLiqTot = vProdLiqTot;
             this.ISSQNtot = iSSQNtot;
             this.retTrib = retTrib;
             this.ISTot = iSTot;
             this.IBSCBSTot = iBSCBSTot;
             this.vNFTot = vNFTot;
         }
+
+        /// <summary>
+        /// Valor Total Líquido dos Produtos ou Serviços (sem tributos).
+        /// </summary>
+        /// <value>Valor Total Líquido dos Produtos ou Serviços (sem tributos).</value>
+        [DataMember(Name = "vProdLiqTot", EmitDefaultValue = true)]
+        public decimal? vProdLiqTot { get; set; }
 
         /// <summary>
         /// Gets or Sets ICMSTot
@@ -102,6 +111,7 @@ namespace ACBrAPI.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class NfeSefazTotal {\n");
+            sb.Append("  vProdLiqTot: ").Append(vProdLiqTot).Append("\n");
             sb.Append("  ICMSTot: ").Append(ICMSTot).Append("\n");
             sb.Append("  ISSQNtot: ").Append(ISSQNtot).Append("\n");
             sb.Append("  retTrib: ").Append(retTrib).Append("\n");
@@ -144,6 +154,11 @@ namespace ACBrAPI.Sdk.Model
             }
             return 
                 (
+                    this.vProdLiqTot == input.vProdLiqTot ||
+                    (this.vProdLiqTot != null &&
+                    this.vProdLiqTot.Equals(input.vProdLiqTot))
+                ) && 
+                (
                     this.ICMSTot == input.ICMSTot ||
                     (this.ICMSTot != null &&
                     this.ICMSTot.Equals(input.ICMSTot))
@@ -184,6 +199,10 @@ namespace ACBrAPI.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.vProdLiqTot != null)
+                {
+                    hashCode = (hashCode * 59) + this.vProdLiqTot.GetHashCode();
+                }
                 if (this.ICMSTot != null)
                 {
                     hashCode = (hashCode * 59) + this.ICMSTot.GetHashCode();
@@ -219,6 +238,12 @@ namespace ACBrAPI.Sdk.Model
         /// <returns>Validation Result</returns>
         public IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> Validate(ValidationContext validationContext)
         {
+            // vProdLiqTot (decimal?) minimum
+            if (this.vProdLiqTot < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vProdLiqTot, must be a value greater than or equal to 0.", new [] { "vProdLiqTot" });
+            }
+
             // vNFTot (decimal?) minimum
             if (this.vNFTot < (decimal?)0)
             {

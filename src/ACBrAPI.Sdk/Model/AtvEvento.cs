@@ -40,10 +40,11 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="desc">&#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;xNome&#x60;*..</param>
         /// <param name="dtIni">Data de início da atividade de evento. Ano, Mês e Dia (AAAA-MM-DD). (required).</param>
         /// <param name="dtFim">Data de fim da atividade de evento. Ano, Mês e Dia (AAAA-MM-DD). (required).</param>
+        /// <param name="cMun">Código do município da localidade do evento. (Tabela do IBGE).  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
         /// <param name="idAtvEvt">Identificação da Atividade de Evento (código identificador de evento determinado pela Administração Tributária Municipal)..</param>
         /// <param name="id">&#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;idAtvEvt&#x60;*..</param>
         /// <param name="end">end.</param>
-        public AtvEvento(string xNome = default(string), string desc = default(string), DateTime? dtIni = default(DateTime?), DateTime? dtFim = default(DateTime?), string idAtvEvt = default(string), string id = default(string), EnderecoSimples end = default(EnderecoSimples))
+        public AtvEvento(string xNome = default(string), string desc = default(string), DateTime? dtIni = default(DateTime?), DateTime? dtFim = default(DateTime?), string cMun = default(string), string idAtvEvt = default(string), string id = default(string), EnderecoSimples end = default(EnderecoSimples))
         {
             // to ensure "dtIni" is required (not null)
             if (dtIni == null)
@@ -59,6 +60,7 @@ namespace ACBrAPI.Sdk.Model
             this.dtFim = dtFim;
             this.xNome = xNome;
             this.desc = desc;
+            this.cMun = cMun;
             this.idAtvEvt = idAtvEvt;
             this.id = id;
             this.end = end;
@@ -95,6 +97,13 @@ namespace ACBrAPI.Sdk.Model
         public DateTime? dtFim { get; set; }
 
         /// <summary>
+        /// Código do município da localidade do evento. (Tabela do IBGE).  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>Código do município da localidade do evento. (Tabela do IBGE).  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "cMun", EmitDefaultValue = true)]
+        public string cMun { get; set; }
+
+        /// <summary>
         /// Identificação da Atividade de Evento (código identificador de evento determinado pela Administração Tributária Municipal).
         /// </summary>
         /// <value>Identificação da Atividade de Evento (código identificador de evento determinado pela Administração Tributária Municipal).</value>
@@ -126,6 +135,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  desc: ").Append(desc).Append("\n");
             sb.Append("  dtIni: ").Append(dtIni).Append("\n");
             sb.Append("  dtFim: ").Append(dtFim).Append("\n");
+            sb.Append("  cMun: ").Append(cMun).Append("\n");
             sb.Append("  idAtvEvt: ").Append(idAtvEvt).Append("\n");
             sb.Append("  id: ").Append(id).Append("\n");
             sb.Append("  end: ").Append(end).Append("\n");
@@ -185,6 +195,11 @@ namespace ACBrAPI.Sdk.Model
                     this.dtFim.Equals(input.dtFim))
                 ) && 
                 (
+                    this.cMun == input.cMun ||
+                    (this.cMun != null &&
+                    this.cMun.Equals(input.cMun))
+                ) && 
+                (
                     this.idAtvEvt == input.idAtvEvt ||
                     (this.idAtvEvt != null &&
                     this.idAtvEvt.Equals(input.idAtvEvt))
@@ -225,6 +240,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.dtFim != null)
                 {
                     hashCode = (hashCode * 59) + this.dtFim.GetHashCode();
+                }
+                if (this.cMun != null)
+                {
+                    hashCode = (hashCode * 59) + this.cMun.GetHashCode();
                 }
                 if (this.idAtvEvt != null)
                 {

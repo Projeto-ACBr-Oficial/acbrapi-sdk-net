@@ -43,10 +43,11 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="gIBSCBSMono">gIBSCBSMono.</param>
         /// <param name="gTransfCred">gTransfCred.</param>
         /// <param name="gAjusteCompet">gAjusteCompet.</param>
+        /// <param name="gTribSN">gTribSN.</param>
         /// <param name="gEstornoCred">gEstornoCred.</param>
         /// <param name="gCredPresOper">gCredPresOper.</param>
         /// <param name="gCredPresIBSZFM">gCredPresIBSZFM.</param>
-        public NfeSefazTribNFe(string cST = default(string), string cClassTrib = default(string), int? indDoacao = default(int?), NfeSefazCIBSNFe gIBSCBS = default(NfeSefazCIBSNFe), NfeSefazMonofasia gIBSCBSMono = default(NfeSefazMonofasia), NfeSefazTransfCred gTransfCred = default(NfeSefazTransfCred), NfeSefazAjusteCompet gAjusteCompet = default(NfeSefazAjusteCompet), NfeSefazEstornoCred gEstornoCred = default(NfeSefazEstornoCred), NfeSefazCredPresOper gCredPresOper = default(NfeSefazCredPresOper), NfeSefazCredPresIBSZFM gCredPresIBSZFM = default(NfeSefazCredPresIBSZFM))
+        public NfeSefazTribNFe(string cST = default(string), string cClassTrib = default(string), int? indDoacao = default(int?), NfeSefazCIBSNFe gIBSCBS = default(NfeSefazCIBSNFe), NfeSefazMonofasia gIBSCBSMono = default(NfeSefazMonofasia), NfeSefazTransfCred gTransfCred = default(NfeSefazTransfCred), NfeSefazAjusteCompet gAjusteCompet = default(NfeSefazAjusteCompet), NfeSefazTribSN gTribSN = default(NfeSefazTribSN), NfeSefazEstornoCred gEstornoCred = default(NfeSefazEstornoCred), NfeSefazCredPresOper gCredPresOper = default(NfeSefazCredPresOper), NfeSefazCredPresIBSZFM gCredPresIBSZFM = default(NfeSefazCredPresIBSZFM))
         {
             // to ensure "cST" is required (not null)
             if (cST == null)
@@ -60,6 +61,7 @@ namespace ACBrAPI.Sdk.Model
             this.gIBSCBSMono = gIBSCBSMono;
             this.gTransfCred = gTransfCred;
             this.gAjusteCompet = gAjusteCompet;
+            this.gTribSN = gTribSN;
             this.gEstornoCred = gEstornoCred;
             this.gCredPresOper = gCredPresOper;
             this.gCredPresIBSZFM = gCredPresIBSZFM;
@@ -110,6 +112,12 @@ namespace ACBrAPI.Sdk.Model
         public NfeSefazAjusteCompet gAjusteCompet { get; set; }
 
         /// <summary>
+        /// Gets or Sets gTribSN
+        /// </summary>
+        [DataMember(Name = "gTribSN", EmitDefaultValue = false)]
+        public NfeSefazTribSN gTribSN { get; set; }
+
+        /// <summary>
         /// Gets or Sets gEstornoCred
         /// </summary>
         [DataMember(Name = "gEstornoCred", EmitDefaultValue = false)]
@@ -142,6 +150,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  gIBSCBSMono: ").Append(gIBSCBSMono).Append("\n");
             sb.Append("  gTransfCred: ").Append(gTransfCred).Append("\n");
             sb.Append("  gAjusteCompet: ").Append(gAjusteCompet).Append("\n");
+            sb.Append("  gTribSN: ").Append(gTribSN).Append("\n");
             sb.Append("  gEstornoCred: ").Append(gEstornoCred).Append("\n");
             sb.Append("  gCredPresOper: ").Append(gCredPresOper).Append("\n");
             sb.Append("  gCredPresIBSZFM: ").Append(gCredPresIBSZFM).Append("\n");
@@ -216,6 +225,11 @@ namespace ACBrAPI.Sdk.Model
                     this.gAjusteCompet.Equals(input.gAjusteCompet))
                 ) && 
                 (
+                    this.gTribSN == input.gTribSN ||
+                    (this.gTribSN != null &&
+                    this.gTribSN.Equals(input.gTribSN))
+                ) && 
+                (
                     this.gEstornoCred == input.gEstornoCred ||
                     (this.gEstornoCred != null &&
                     this.gEstornoCred.Equals(input.gEstornoCred))
@@ -268,6 +282,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.gAjusteCompet != null)
                 {
                     hashCode = (hashCode * 59) + this.gAjusteCompet.GetHashCode();
+                }
+                if (this.gTribSN != null)
+                {
+                    hashCode = (hashCode * 59) + this.gTribSN.GetHashCode();
                 }
                 if (this.gEstornoCred != null)
                 {

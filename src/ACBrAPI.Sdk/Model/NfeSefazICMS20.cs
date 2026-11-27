@@ -23,7 +23,7 @@ using OpenAPIDateConverter = ACBrAPI.Sdk.Client.OpenAPIDateConverter;
 namespace ACBrAPI.Sdk.Model
 {
     /// <summary>
-    /// Tributção pelo ICMS  * 20 - Com redução de base de cálculo
+    /// Tributação pelo ICMS  * 20 - Com redução de base de cálculo
     /// </summary>
     [DataContract(Name = "NfeSefazICMS20")]
     public partial class NfeSefazICMS20 : IEquatable<NfeSefazICMS20>, IValidatableObject
@@ -37,7 +37,7 @@ namespace ACBrAPI.Sdk.Model
         /// Initializes a new instance of the <see cref="NfeSefazICMS20" /> class.
         /// </summary>
         /// <param name="orig">Origem da mercadoria:  * 0 - Nacional, exceto as indicadas nos códigos 3, 4, 5 e 8;  * 1 - Estrangeira - Importação direta, exceto a indicada no código 6;  * 2 - Estrangeira - Adquirida no mercado interno, exceto a indicada no código 7;  * 3 - Nacional, mercadoria ou bem com Conteúdo de Importação superior a 40%% e inferior ou igual a 70%%;  * 4 - Nacional, cuja produção tenha sido feita em conformidade com os processos produtivos básicos de que tratam as legislações citadas nos Ajustes;  * 5 - Nacional, mercadoria ou bem com Conteúdo de Importação inferior ou igual a 40%%;  * 6 - Estrangeira - Importação direta, sem similar nacional, constante em lista da CAMEX e gás natural;  * 7 - Estrangeira - Adquirida no mercado interno, sem similar nacional, constante lista CAMEX e gás natural;  * 8 - Nacional, mercadoria ou bem com Conteúdo de Importação superior a 70%%. (required).</param>
-        /// <param name="cST">Tributção pelo ICMS  * 20 - Com redução de base de cálculo (required).</param>
+        /// <param name="cST">Tributação pelo ICMS  * 20 - Com redução de base de cálculo (required).</param>
         /// <param name="modBC">Modalidade de determinação da BC do ICMS:  * 0 - Margem Valor Agregado (%%)  * 1 - Pauta (valor)  * 2 - Preço Tabelado Máximo (valor)  * 3 - Valor da Operação (required).</param>
         /// <param name="pRedBC">Percentual de redução da BC. (required).</param>
         /// <param name="vBC">Valor da BC do ICMS. (required).</param>
@@ -109,9 +109,9 @@ namespace ACBrAPI.Sdk.Model
         public int? orig { get; set; }
 
         /// <summary>
-        /// Tributção pelo ICMS  * 20 - Com redução de base de cálculo
+        /// Tributação pelo ICMS  * 20 - Com redução de base de cálculo
         /// </summary>
-        /// <value>Tributção pelo ICMS  * 20 - Com redução de base de cálculo</value>
+        /// <value>Tributação pelo ICMS  * 20 - Com redução de base de cálculo</value>
         [DataMember(Name = "CST", IsRequired = true, EmitDefaultValue = true)]
         public string CST { get; set; }
 

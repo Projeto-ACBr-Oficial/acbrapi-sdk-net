@@ -40,8 +40,9 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="cClassTrib">cClassTrib.</param>
         /// <param name="indDoacao">Indica se a operação é de doação..</param>
         /// <param name="gIBSCBS">gIBSCBS.</param>
+        /// <param name="gTribSN">gTribSN.</param>
         /// <param name="gEstornoCred">gEstornoCred.</param>
-        public NfcomSefazTribNFCom(string cST = default(string), string cClassTrib = default(string), int? indDoacao = default(int?), NfcomSefazCIBS gIBSCBS = default(NfcomSefazCIBS), NfcomSefazEstornoCred gEstornoCred = default(NfcomSefazEstornoCred))
+        public NfcomSefazTribNFCom(string cST = default(string), string cClassTrib = default(string), int? indDoacao = default(int?), NfcomSefazCIBS gIBSCBS = default(NfcomSefazCIBS), NfcomSefazTribSN gTribSN = default(NfcomSefazTribSN), NfcomSefazEstornoCred gEstornoCred = default(NfcomSefazEstornoCred))
         {
             // to ensure "cST" is required (not null)
             if (cST == null)
@@ -52,6 +53,7 @@ namespace ACBrAPI.Sdk.Model
             this.cClassTrib = cClassTrib;
             this.indDoacao = indDoacao;
             this.gIBSCBS = gIBSCBS;
+            this.gTribSN = gTribSN;
             this.gEstornoCred = gEstornoCred;
         }
 
@@ -82,6 +84,12 @@ namespace ACBrAPI.Sdk.Model
         public NfcomSefazCIBS gIBSCBS { get; set; }
 
         /// <summary>
+        /// Gets or Sets gTribSN
+        /// </summary>
+        [DataMember(Name = "gTribSN", EmitDefaultValue = false)]
+        public NfcomSefazTribSN gTribSN { get; set; }
+
+        /// <summary>
         /// Gets or Sets gEstornoCred
         /// </summary>
         [DataMember(Name = "gEstornoCred", EmitDefaultValue = false)]
@@ -99,6 +107,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  cClassTrib: ").Append(cClassTrib).Append("\n");
             sb.Append("  indDoacao: ").Append(indDoacao).Append("\n");
             sb.Append("  gIBSCBS: ").Append(gIBSCBS).Append("\n");
+            sb.Append("  gTribSN: ").Append(gTribSN).Append("\n");
             sb.Append("  gEstornoCred: ").Append(gEstornoCred).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -156,6 +165,11 @@ namespace ACBrAPI.Sdk.Model
                     this.gIBSCBS.Equals(input.gIBSCBS))
                 ) && 
                 (
+                    this.gTribSN == input.gTribSN ||
+                    (this.gTribSN != null &&
+                    this.gTribSN.Equals(input.gTribSN))
+                ) && 
+                (
                     this.gEstornoCred == input.gEstornoCred ||
                     (this.gEstornoCred != null &&
                     this.gEstornoCred.Equals(input.gEstornoCred))
@@ -186,6 +200,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.gIBSCBS != null)
                 {
                     hashCode = (hashCode * 59) + this.gIBSCBS.GetHashCode();
+                }
+                if (this.gTribSN != null)
+                {
+                    hashCode = (hashCode * 59) + this.gTribSN.GetHashCode();
                 }
                 if (this.gEstornoCred != null)
                 {

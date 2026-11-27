@@ -545,6 +545,29 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>ApiResponse of DfeCartaCorrecao</returns>
         ApiResponse<DfeCartaCorrecao> CriarCartaCorrecaoNfeWithHttpInfo(string id, NfePedidoCartaCorrecao body);
         /// <summary>
+        /// Registrar evento da NF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        DfeEvento CriarEventoNfe(string id, NfePedidoEvento body);
+
+        /// <summary>
+        /// Registrar evento da NF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        ApiResponse<DfeEvento> CriarEventoNfeWithHttpInfo(string id, NfePedidoEvento body);
+        /// <summary>
         /// Emitir lote de NF-e
         /// </summary>
         /// <remarks>
@@ -629,7 +652,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NF-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -640,7 +663,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NF-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -1366,6 +1389,31 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>Task of ApiResponse (DfeCartaCorrecao)</returns>
         System.Threading.Tasks.Task<ApiResponse<DfeCartaCorrecao>> CriarCartaCorrecaoNfeWithHttpInfoAsync(string id, NfePedidoCartaCorrecao body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
+        /// Registrar evento da NF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        System.Threading.Tasks.Task<DfeEvento> CriarEventoNfeAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Registrar evento da NF-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DfeEvento>> CriarEventoNfeWithHttpInfoAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
         /// Emitir lote de NF-e
         /// </summary>
         /// <remarks>
@@ -1456,7 +1504,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NF-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -1468,7 +1516,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NF-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -5131,6 +5179,149 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
+        /// Registrar evento da NF-e Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        public DfeEvento CriarEventoNfe(string id, NfePedidoEvento body)
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = CriarEventoNfeWithHttpInfo(id, body);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento da NF-e Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        public ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> CriarEventoNfeWithHttpInfo(string id, NfePedidoEvento body)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfeApi->CriarEventoNfe");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling NfeApi->CriarEventoNfe");
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DfeEvento>("/nfe/{id}/eventos", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoNfe", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento da NF-e Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        public async System.Threading.Tasks.Task<DfeEvento> CriarEventoNfeAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = await CriarEventoNfeWithHttpInfoAsync(id, body, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento da NF-e Registra na SEFAZ um evento vinculado à NF-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento | &#x60;cancelamento_evento&#x60; |  | &#x60;110130&#x60; | Comprovante de Entrega da NF-e | &#x60;comprovante_entrega&#x60; |  | &#x60;110131&#x60; | Cancelamento do Comprovante de Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110150&#x60; | Ator Interessado na NF-e | &#x60;ator_interessado&#x60; |  | &#x60;110192&#x60; | Insucesso na Entrega da NF-e | &#x60;insucesso_entrega&#x60; |  | &#x60;110193&#x60; | Cancelamento do Insucesso na Entrega da NF-e | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |  | &#x60;111500&#x60; | Pedido de Prorrogação do ICMS - 1º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111501&#x60; | Pedido de Prorrogação do ICMS - 2º prazo | &#x60;prorrogacao_icms&#x60; |  | &#x60;111502&#x60; | Cancelamento do Pedido de Prorrogação - 1º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;111503&#x60; | Cancelamento do Pedido de Prorrogação - 2º prazo | &#x60;cancelamento_evento&#x60; |  | &#x60;112110&#x60; | Informação de efetivo pagamento integral para liberar crédito presumido do adquirente | - |  | &#x60;112120&#x60; | Importação em ALC/ZFM não convertida em isenção | &#x60;importacao_zfm_nao_convertida&#x60; |  | &#x60;112130&#x60; | Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor | &#x60;perecimento_fornecedor&#x60; |  | &#x60;112140&#x60; | Fornecimento não realizado com pagamento antecipado | &#x60;fornecimento_nao_realizado&#x60; |  | &#x60;112150&#x60; | Atualização da Data de Previsão de Entrega | &#x60;atualizacao_previsao_entrega&#x60; |    Os eventos de cancelamento (&#x60;110001&#x60;, &#x60;110131&#x60;, &#x60;110193&#x60;, &#x60;110751&#x60;, &#x60;111502&#x60; e &#x60;111503&#x60;) referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;). A vinculação de pagamento (&#x60;110300&#x60;) é cancelada pelo &#x60;110001&#x60;.    Para cancelar a NF-e ou emitir a carta de correção, continue usando as rotas &#x60;POST /nfe/{id}/cancelamento&#x60; e &#x60;POST /nfe/{id}/carta-correcao&#x60;. A manifestação do destinatário (&#x60;210200&#x60;, &#x60;210210&#x60;, &#x60;210220&#x60; e &#x60;210240&#x60;) é feita em &#x60;POST /distribuicao/nfe/manifestacoes&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfe/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfe/eventos/{id}/xml&#x60; e &#x60;GET /nfe/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NF-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        public async System.Threading.Tasks.Task<ACBrAPI.Sdk.Client.ApiResponse<DfeEvento>> CriarEventoNfeWithHttpInfoAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfeApi->CriarEventoNfe");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling NfeApi->CriarEventoNfe");
+
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DfeEvento>("/nfe/{id}/eventos", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoNfe", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Emitir lote de NF-e **Informações adicionais**:  - Consumo: 1 unidade por NF-e.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5620,7 +5811,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NF-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NF-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -5632,7 +5823,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NF-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NF-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -5682,7 +5873,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NF-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NF-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -5695,7 +5886,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NF-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NF-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>

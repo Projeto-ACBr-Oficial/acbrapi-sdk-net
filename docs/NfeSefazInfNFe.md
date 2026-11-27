@@ -20,6 +20,7 @@ Nome | Tipo | Descrição | Comentários
 **cobr** | [**NfeSefazCobr**](NfeSefazCobr.md) |  | [optional] 
 **pag** | [**NfeSefazPag**](NfeSefazPag.md) |  | 
 **infIntermed** | [**NfeSefazInfIntermed**](NfeSefazInfIntermed.md) |  | [optional] 
+**gPgtoVinc** | [**NfeSefazPgtoVinc**](NfeSefazPgtoVinc.md) |  | [optional] 
 **infAdic** | [**NfeSefazInfAdic**](NfeSefazInfAdic.md) |  | [optional] 
 **exporta** | [**NfeSefazExporta**](NfeSefazExporta.md) |  | [optional] 
 **compra** | [**NfeSefazCompra**](NfeSefazCompra.md) |  | [optional] 

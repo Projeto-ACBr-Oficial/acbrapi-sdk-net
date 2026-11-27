@@ -38,7 +38,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="iCMS90">iCMS90.</param>
         /// <param name="iCMSOutraUF">iCMSOutraUF.</param>
         /// <param name="iCMSSN">iCMSSN.</param>
-        public CteSimpSefazImpSimp(CteSimpSefazICMS00Simp iCMS00 = default(CteSimpSefazICMS00Simp), CteSimpSefazICMS20Simp iCMS20 = default(CteSimpSefazICMS20Simp), CteSimpSefazICMS45Simp iCMS45 = default(CteSimpSefazICMS45Simp), CteSimpSefazICMS60Simp iCMS60 = default(CteSimpSefazICMS60Simp), CteSimpSefazICMS90Simp iCMS90 = default(CteSimpSefazICMS90Simp), CteSimpSefazICMSOutraUFSimp iCMSOutraUF = default(CteSimpSefazICMSOutraUFSimp), CteSimpSefazICMSSNSimp iCMSSN = default(CteSimpSefazICMSSNSimp))
+        /// <param name="gICMSPrevistoPagtoAntecip">gICMSPrevistoPagtoAntecip.</param>
+        public CteSimpSefazImpSimp(CteSimpSefazICMS00Simp iCMS00 = default(CteSimpSefazICMS00Simp), CteSimpSefazICMS20Simp iCMS20 = default(CteSimpSefazICMS20Simp), CteSimpSefazICMS45Simp iCMS45 = default(CteSimpSefazICMS45Simp), CteSimpSefazICMS60Simp iCMS60 = default(CteSimpSefazICMS60Simp), CteSimpSefazICMS90Simp iCMS90 = default(CteSimpSefazICMS90Simp), CteSimpSefazICMSOutraUFSimp iCMSOutraUF = default(CteSimpSefazICMSOutraUFSimp), CteSimpSefazICMSSNSimp iCMSSN = default(CteSimpSefazICMSSNSimp), CteSimpSefazGICMSPrevistoPagtoAntecipSimp gICMSPrevistoPagtoAntecip = default(CteSimpSefazGICMSPrevistoPagtoAntecipSimp))
         {
             this.ICMS00 = iCMS00;
             this.ICMS20 = iCMS20;
@@ -47,6 +48,7 @@ namespace ACBrAPI.Sdk.Model
             this.ICMS90 = iCMS90;
             this.ICMSOutraUF = iCMSOutraUF;
             this.ICMSSN = iCMSSN;
+            this.gICMSPrevistoPagtoAntecip = gICMSPrevistoPagtoAntecip;
         }
 
         /// <summary>
@@ -92,6 +94,12 @@ namespace ACBrAPI.Sdk.Model
         public CteSimpSefazICMSSNSimp ICMSSN { get; set; }
 
         /// <summary>
+        /// Gets or Sets gICMSPrevistoPagtoAntecip
+        /// </summary>
+        [DataMember(Name = "gICMSPrevistoPagtoAntecip", EmitDefaultValue = false)]
+        public CteSimpSefazGICMSPrevistoPagtoAntecipSimp gICMSPrevistoPagtoAntecip { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -106,6 +114,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  ICMS90: ").Append(ICMS90).Append("\n");
             sb.Append("  ICMSOutraUF: ").Append(ICMSOutraUF).Append("\n");
             sb.Append("  ICMSSN: ").Append(ICMSSN).Append("\n");
+            sb.Append("  gICMSPrevistoPagtoAntecip: ").Append(gICMSPrevistoPagtoAntecip).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -175,6 +184,11 @@ namespace ACBrAPI.Sdk.Model
                     this.ICMSSN == input.ICMSSN ||
                     (this.ICMSSN != null &&
                     this.ICMSSN.Equals(input.ICMSSN))
+                ) && 
+                (
+                    this.gICMSPrevistoPagtoAntecip == input.gICMSPrevistoPagtoAntecip ||
+                    (this.gICMSPrevistoPagtoAntecip != null &&
+                    this.gICMSPrevistoPagtoAntecip.Equals(input.gICMSPrevistoPagtoAntecip))
                 );
         }
 
@@ -214,6 +228,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.ICMSSN != null)
                 {
                     hashCode = (hashCode * 59) + this.ICMSSN.GetHashCode();
+                }
+                if (this.gICMSPrevistoPagtoAntecip != null)
+                {
+                    hashCode = (hashCode * 59) + this.gICMSPrevistoPagtoAntecip.GetHashCode();
                 }
                 return hashCode;
             }

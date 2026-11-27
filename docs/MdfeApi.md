@@ -22,6 +22,7 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 | [**ConsultarMdfe**](MdfeApi.md#consultarmdfe) | **GET** /mdfe/{id} | Consultar manifesto |
 | [**ConsultarMdfeNaoEncerrados**](MdfeApi.md#consultarmdfenaoencerrados) | **GET** /mdfe/nao-encerrados | Consulta MDF-e não encerrados |
 | [**ConsultarStatusSefazMdfe**](MdfeApi.md#consultarstatussefazmdfe) | **GET** /mdfe/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
+| [**CriarEventoMdfe**](MdfeApi.md#criareventomdfe) | **POST** /mdfe/{id}/eventos | Registrar evento do MDF-e |
 | [**EmitirLoteMdfe**](MdfeApi.md#emitirlotemdfe) | **POST** /mdfe/lotes | Emitir lote de MDF-e |
 | [**EmitirMdfe**](MdfeApi.md#emitirmdfe) | **POST** /mdfe | Emitir MDF-e |
 | [**EncerrarMdfe**](MdfeApi.md#encerrarmdfe) | **POST** /mdfe/{id}/encerramento | Encerrar um MDF-e autorizado |
@@ -1775,6 +1776,106 @@ catch (ApiException e)
 ### Headers da requisição HTTP
 
  - **Content-Type**: Não especificado
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+<a name="criareventomdfe"></a>
+# **CriarEventoMdfe**
+> DfeEvento CriarEventoMdfe (string id, MdfePedidoEvento body)
+
+Registrar evento do MDF-e
+
+Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | `110116` | Pagamento da Operação de Transporte | `pagamento_operacao` |  | `110118` | Alteração do Pagamento do Serviço | `alteracao_pagamento` |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (`110116`) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (`tpProp` = 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (`110118`) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo `infPag` da emissão do MDF-e rodoviário, sem o campo `indAltoDesemp`.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em `GET /mdfe/eventos/{id}`, e seu XML baixado em `GET /mdfe/eventos/{id}/xml`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class CriarEventoMdfeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new MdfeApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único do MDF-e gerado pela API.
+            var body = new MdfePedidoEvento(); // MdfePedidoEvento | Contém o código e os dados do evento.
+
+            try
+            {
+                // Registrar evento do MDF-e
+                DfeEvento result = apiInstance.CriarEventoMdfe(id, body);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling MdfeApi.CriarEventoMdfe: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante CriarEventoMdfeWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Registrar evento do MDF-e
+    ApiResponse<DfeEvento> response = apiInstance.CriarEventoMdfeWithHttpInfo(id, body);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar MdfeApi.CriarEventoMdfeWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único do MDF-e gerado pela API. |  |
+| **body** | [**MdfePedidoEvento**](MdfePedidoEvento.md) | Contém o código e os dados do evento. |  |
+
+### Tipo de retorno
+
+[**DfeEvento**](DfeEvento.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

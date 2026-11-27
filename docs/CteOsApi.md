@@ -21,6 +21,7 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 | [**ConsultarEventoCteOs**](CteOsApi.md#consultareventocteos) | **GET** /cteos/eventos/{id} | Consultar evento |
 | [**ConsultarStatusSefazCteOs**](CteOsApi.md#consultarstatussefazcteos) | **GET** /cteos/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
 | [**CriarCartaCorrecaoCteOs**](CteOsApi.md#criarcartacorrecaocteos) | **POST** /cteos/{id}/carta-correcao | Solicitar correção do CT-e OS |
+| [**CriarEventoCteOs**](CteOsApi.md#criareventocteos) | **POST** /cteos/{id}/eventos | Registrar evento do CT-e OS |
 | [**EmitirCteOs**](CteOsApi.md#emitircteos) | **POST** /cteos | Emitir CT-e OS |
 | [**ListarCteOs**](CteOsApi.md#listarcteos) | **GET** /cteos | Listar CT-e OS |
 | [**SincronizarCteOs**](CteOsApi.md#sincronizarcteos) | **POST** /cteos/{id}/sincronizar | Sincroniza dados no CT-e OS a partir da SEFAZ |
@@ -1667,6 +1668,106 @@ catch (ApiException e)
 ### Tipo de retorno
 
 [**CteOsCartaCorrecao**](CteOsCartaCorrecao.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+<a name="criareventocteos"></a>
+# **CriarEventoCteOs**
+> DfeEvento CriarEventoCteOs (string id, CteOsPedidoEvento body)
+
+Registrar evento do CT-e OS
+
+Registra na SEFAZ um evento do emitente vinculado ao CT-e OS, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, órgão, versão e descrição) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | `110170` | Informações da GTV | `gtv` |    Para cancelar o CT-e OS ou emitir a carta de correção, continue usando as rotas `POST /cteos/{id}/cancelamento` e `POST /cteos/{id}/carta-correcao`.    Após o registro, o evento pode ser consultado em `GET /cteos/eventos/{id}`, e seu XML e PDF baixados em `GET /cteos/eventos/{id}/xml` e `GET /cteos/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class CriarEventoCteOsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new CteOsApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único do CT-e OS gerado pela API.
+            var body = new CteOsPedidoEvento(); // CteOsPedidoEvento | Contém o código e os dados do evento.
+
+            try
+            {
+                // Registrar evento do CT-e OS
+                DfeEvento result = apiInstance.CriarEventoCteOs(id, body);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling CteOsApi.CriarEventoCteOs: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante CriarEventoCteOsWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Registrar evento do CT-e OS
+    ApiResponse<DfeEvento> response = apiInstance.CriarEventoCteOsWithHttpInfo(id, body);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar CteOsApi.CriarEventoCteOsWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único do CT-e OS gerado pela API. |  |
+| **body** | [**CteOsPedidoEvento**](CteOsPedidoEvento.md) | Contém o código e os dados do evento. |  |
+
+### Tipo de retorno
+
+[**DfeEvento**](DfeEvento.md)
 
 ### Autorização
 

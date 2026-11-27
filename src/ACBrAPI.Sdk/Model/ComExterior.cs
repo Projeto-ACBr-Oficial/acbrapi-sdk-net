@@ -39,14 +39,19 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="mdPrestacao">Modo de Prestação:  * 0 - Desconhecido (tipo não informado na nota de origem)  * 1 - Transfronteiriço  * 2 - Consumo no Brasil  * 3 - Movimento Temporário de Pessoas Físicas  * 4 - Consumo no Exterior (required).</param>
         /// <param name="vincPrest">Vínculo entre as partes no negócio:  * 0 - Sem vínculo com o Tomador/Prestador  * 1 - Controlada  * 2 - Controladora  * 3 - Coligada  * 4 - Matriz  * 5 - Filial ou sucursal  * 6 - Outro vínculo  * 9 - Desconhecido (tipo não informado na nota de origem) (required).</param>
         /// <param name="tpMoeda">Identifica a moeda da transação comercial. (required).</param>
-        /// <param name="vServMoeda">Valor do serviço prestado expresso em moeda estrangeira especificada em tpmoeda. (required).</param>
+        /// <param name="nFatura">Número da identificação da fatura de serviços ou do documento que comprove a transação (DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, Art. 74 § 1º ).  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="vFatura">Valor total da fatura de serviços ou do documento que comprove a transação, expresso na moeda identificada em tpMoeda (DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, Art. 74, §1º).  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="vServMoeda">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.vFatura&#x60;*.  Valor do serviço prestado expresso em moeda estrangeira especificada em tpmoeda..</param>
         /// <param name="mecAFComexP">Mecanismo de apoio/fomento ao Comércio Exterior utilizado pelo prestador do serviço:  * 00 - Desconhecido (tipo não informado na nota de origem)  * 01 - Nenhum  * 02 - ACC - Adiantamento sobre Contrato de Câmbio - Redução a Zero do IR e do IOF  * 03 - ACE - Adiantamento sobre Cambiais Entregues - Redução a Zero do IR e do IOF  * 04 - BNDES-Exim Pós-Embarque - Serviços  * 05 - BNDES-Exim Pré-Embarque - Serviços  * 06 - FGE - Fundo de Garantia à Exportação  * 07 - PROEX - EQUALIZAÇÃO  * 08 - PROEX - Financiamento (required).</param>
         /// <param name="mecAFComexT">Mecanismo de apoio/fomento ao Comércio Exterior utilizado pelo tomador do serviço:  * 00 - Desconhecido (tipo não informado na nota de origem)  * 01 - Nenhum  * 02 - Adm. Pública e Repr. Internacional  * 03 - Alugueis e Arrend. Mercantil de maquinas, equip., embarc. e aeronaves  * 04 - Arrendamento Mercantil de aeronave para empresa de transporte aéreo público  * 05 - Comissão a agentes externos na exportação  * 06 - Despesas de armazenagem, mov. e transporte de carga no exterior  * 07 - Eventos FIFA (subsidiária)  * 08 - Eventos FIFA  * 09 - Fretes, arrendamentos de embarcações ou aeronaves e outros  * 10 - Material Aeronáutico  * 11 - Promoção de Bens no Exterior  * 12 - Promoção de Dest. Turísticos Brasileiros  * 13 - Promoção do Brasil no Exterior  * 14 - Promoção Serviços no Exterior  * 15 - RECINE  * 16 - RECOPA  * 17 - Registro e Manutenção de marcas, patentes e cultivares  * 18 - REICOMP  * 19 - REIDI  * 20 - REPENEC  * 21 - REPES  * 22 - RETAERO  * 23 - RETID  * 24 - Royalties, Assistência Técnica, Científica e Assemelhados  * 25 - Serviços de avaliação da conformidade vinculados aos Acordos da OMC  * 26 - ZPE (required).</param>
         /// <param name="movTempBens">Vínculo da Operação à Movimentação Temporária de Bens:  * 0 - Desconhecido (tipo não informado na nota de origem)  * 1 - Não  * 2 - Vinculada - Declaração de Importação  * 3 - Vinculada - Declaração de Exportação (required).</param>
-        /// <param name="nDI">Número da Declaração de Importação (DI/DSI/DA/DRI-E) averbado..</param>
-        /// <param name="nRE">Número do Registro de Exportação (RE) averbado..</param>
+        /// <param name="nDUIMP">Número da Declaração Única de Importação (DUIMP).  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="nDUE">Número da Declaração Única de Exportação (DU-E).  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        /// <param name="nDI">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.nDUIMP&#x60; (Declaração Única de Importação)*.  Número da Declaração de Importação (DI/DSI/DA/DRI-E) averbado..</param>
+        /// <param name="nRE">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.nDUE&#x60; (Declaração Única de Exportação)*.  Número do Registro de Exportação (RE) averbado..</param>
         /// <param name="mdic">Compartilhar as informações da NFS-e gerada a partir desta DPS com a Secretaria de Comércio Exterior:  * 0 - Não enviar para o MDIC  * 1 - Enviar para o MDIC (required).</param>
-        public ComExterior(int? mdPrestacao = default(int?), int? vincPrest = default(int?), string tpMoeda = default(string), decimal? vServMoeda = default(decimal?), string mecAFComexP = default(string), string mecAFComexT = default(string), int? movTempBens = default(int?), string nDI = default(string), string nRE = default(string), int? mdic = default(int?))
+        /// <param name="nContCambio">Número da identificação do contrato de câmbio ou do documento que comprove o pagamento (Art. 74, § 1º, do DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, que Regulamenta a Contribuição Social sobre Bens e Serviços - CBS e dá outras providências.).  *Disponível a partir da NT 009 (leiaute 009.1.01).*.</param>
+        public ComExterior(int? mdPrestacao = default(int?), int? vincPrest = default(int?), string tpMoeda = default(string), string nFatura = default(string), decimal? vFatura = default(decimal?), decimal? vServMoeda = default(decimal?), string mecAFComexP = default(string), string mecAFComexT = default(string), int? movTempBens = default(int?), string nDUIMP = default(string), string nDUE = default(string), string nDI = default(string), string nRE = default(string), int? mdic = default(int?), string nContCambio = default(string))
         {
             // to ensure "mdPrestacao" is required (not null)
             if (mdPrestacao == null)
@@ -66,12 +71,6 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("tpMoeda is a required property for ComExterior and cannot be null");
             }
             this.tpMoeda = tpMoeda;
-            // to ensure "vServMoeda" is required (not null)
-            if (vServMoeda == null)
-            {
-                throw new ArgumentNullException("vServMoeda is a required property for ComExterior and cannot be null");
-            }
-            this.vServMoeda = vServMoeda;
             // to ensure "mecAFComexP" is required (not null)
             if (mecAFComexP == null)
             {
@@ -96,8 +95,14 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("mdic is a required property for ComExterior and cannot be null");
             }
             this.mdic = mdic;
+            this.nFatura = nFatura;
+            this.vFatura = vFatura;
+            this.vServMoeda = vServMoeda;
+            this.nDUIMP = nDUIMP;
+            this.nDUE = nDUE;
             this.nDI = nDI;
             this.nRE = nRE;
+            this.nContCambio = nContCambio;
         }
 
         /// <summary>
@@ -122,10 +127,24 @@ namespace ACBrAPI.Sdk.Model
         public string tpMoeda { get; set; }
 
         /// <summary>
-        /// Valor do serviço prestado expresso em moeda estrangeira especificada em tpmoeda.
+        /// Número da identificação da fatura de serviços ou do documento que comprove a transação (DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, Art. 74 § 1º ).  *Disponível a partir da NT 009 (leiaute 009.1.01).*
         /// </summary>
-        /// <value>Valor do serviço prestado expresso em moeda estrangeira especificada em tpmoeda.</value>
-        [DataMember(Name = "vServMoeda", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>Número da identificação da fatura de serviços ou do documento que comprove a transação (DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, Art. 74 § 1º ).  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "nFatura", EmitDefaultValue = true)]
+        public string nFatura { get; set; }
+
+        /// <summary>
+        /// Valor total da fatura de serviços ou do documento que comprove a transação, expresso na moeda identificada em tpMoeda (DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, Art. 74, §1º).  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>Valor total da fatura de serviços ou do documento que comprove a transação, expresso na moeda identificada em tpMoeda (DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, Art. 74, §1º).  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "vFatura", EmitDefaultValue = true)]
+        public decimal? vFatura { get; set; }
+
+        /// <summary>
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.vFatura&#x60;*.  Valor do serviço prestado expresso em moeda estrangeira especificada em tpmoeda.
+        /// </summary>
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.vFatura&#x60;*.  Valor do serviço prestado expresso em moeda estrangeira especificada em tpmoeda.</value>
+        [DataMember(Name = "vServMoeda", EmitDefaultValue = true)]
         public decimal? vServMoeda { get; set; }
 
         /// <summary>
@@ -150,16 +169,30 @@ namespace ACBrAPI.Sdk.Model
         public int? movTempBens { get; set; }
 
         /// <summary>
-        /// Número da Declaração de Importação (DI/DSI/DA/DRI-E) averbado.
+        /// Número da Declaração Única de Importação (DUIMP).  *Disponível a partir da NT 009 (leiaute 009.1.01).*
         /// </summary>
-        /// <value>Número da Declaração de Importação (DI/DSI/DA/DRI-E) averbado.</value>
+        /// <value>Número da Declaração Única de Importação (DUIMP).  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "nDUIMP", EmitDefaultValue = true)]
+        public string nDUIMP { get; set; }
+
+        /// <summary>
+        /// Número da Declaração Única de Exportação (DU-E).  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>Número da Declaração Única de Exportação (DU-E).  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "nDUE", EmitDefaultValue = true)]
+        public string nDUE { get; set; }
+
+        /// <summary>
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.nDUIMP&#x60; (Declaração Única de Importação)*.  Número da Declaração de Importação (DI/DSI/DA/DRI-E) averbado.
+        /// </summary>
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.nDUIMP&#x60; (Declaração Única de Importação)*.  Número da Declaração de Importação (DI/DSI/DA/DRI-E) averbado.</value>
         [DataMember(Name = "nDI", EmitDefaultValue = true)]
         public string nDI { get; set; }
 
         /// <summary>
-        /// Número do Registro de Exportação (RE) averbado.
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.nDUE&#x60; (Declaração Única de Exportação)*.  Número do Registro de Exportação (RE) averbado.
         /// </summary>
-        /// <value>Número do Registro de Exportação (RE) averbado.</value>
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;serv.comExt.nDUE&#x60; (Declaração Única de Exportação)*.  Número do Registro de Exportação (RE) averbado.</value>
         [DataMember(Name = "nRE", EmitDefaultValue = true)]
         public string nRE { get; set; }
 
@@ -169,6 +202,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Compartilhar as informações da NFS-e gerada a partir desta DPS com a Secretaria de Comércio Exterior:  * 0 - Não enviar para o MDIC  * 1 - Enviar para o MDIC</value>
         [DataMember(Name = "mdic", IsRequired = true, EmitDefaultValue = true)]
         public int? mdic { get; set; }
+
+        /// <summary>
+        /// Número da identificação do contrato de câmbio ou do documento que comprove o pagamento (Art. 74, § 1º, do DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, que Regulamenta a Contribuição Social sobre Bens e Serviços - CBS e dá outras providências.).  *Disponível a partir da NT 009 (leiaute 009.1.01).*
+        /// </summary>
+        /// <value>Número da identificação do contrato de câmbio ou do documento que comprove o pagamento (Art. 74, § 1º, do DECRETO Nº 12.955, DE 29 DE ABRIL DE 2026, que Regulamenta a Contribuição Social sobre Bens e Serviços - CBS e dá outras providências.).  *Disponível a partir da NT 009 (leiaute 009.1.01).*</value>
+        [DataMember(Name = "nContCambio", EmitDefaultValue = true)]
+        public string nContCambio { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -181,13 +221,18 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  mdPrestacao: ").Append(mdPrestacao).Append("\n");
             sb.Append("  vincPrest: ").Append(vincPrest).Append("\n");
             sb.Append("  tpMoeda: ").Append(tpMoeda).Append("\n");
+            sb.Append("  nFatura: ").Append(nFatura).Append("\n");
+            sb.Append("  vFatura: ").Append(vFatura).Append("\n");
             sb.Append("  vServMoeda: ").Append(vServMoeda).Append("\n");
             sb.Append("  mecAFComexP: ").Append(mecAFComexP).Append("\n");
             sb.Append("  mecAFComexT: ").Append(mecAFComexT).Append("\n");
             sb.Append("  movTempBens: ").Append(movTempBens).Append("\n");
+            sb.Append("  nDUIMP: ").Append(nDUIMP).Append("\n");
+            sb.Append("  nDUE: ").Append(nDUE).Append("\n");
             sb.Append("  nDI: ").Append(nDI).Append("\n");
             sb.Append("  nRE: ").Append(nRE).Append("\n");
             sb.Append("  mdic: ").Append(mdic).Append("\n");
+            sb.Append("  nContCambio: ").Append(nContCambio).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -239,6 +284,16 @@ namespace ACBrAPI.Sdk.Model
                     this.tpMoeda.Equals(input.tpMoeda))
                 ) && 
                 (
+                    this.nFatura == input.nFatura ||
+                    (this.nFatura != null &&
+                    this.nFatura.Equals(input.nFatura))
+                ) && 
+                (
+                    this.vFatura == input.vFatura ||
+                    (this.vFatura != null &&
+                    this.vFatura.Equals(input.vFatura))
+                ) && 
+                (
                     this.vServMoeda == input.vServMoeda ||
                     (this.vServMoeda != null &&
                     this.vServMoeda.Equals(input.vServMoeda))
@@ -259,6 +314,16 @@ namespace ACBrAPI.Sdk.Model
                     this.movTempBens.Equals(input.movTempBens))
                 ) && 
                 (
+                    this.nDUIMP == input.nDUIMP ||
+                    (this.nDUIMP != null &&
+                    this.nDUIMP.Equals(input.nDUIMP))
+                ) && 
+                (
+                    this.nDUE == input.nDUE ||
+                    (this.nDUE != null &&
+                    this.nDUE.Equals(input.nDUE))
+                ) && 
+                (
                     this.nDI == input.nDI ||
                     (this.nDI != null &&
                     this.nDI.Equals(input.nDI))
@@ -272,6 +337,11 @@ namespace ACBrAPI.Sdk.Model
                     this.mdic == input.mdic ||
                     (this.mdic != null &&
                     this.mdic.Equals(input.mdic))
+                ) && 
+                (
+                    this.nContCambio == input.nContCambio ||
+                    (this.nContCambio != null &&
+                    this.nContCambio.Equals(input.nContCambio))
                 );
         }
 
@@ -296,6 +366,14 @@ namespace ACBrAPI.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.tpMoeda.GetHashCode();
                 }
+                if (this.nFatura != null)
+                {
+                    hashCode = (hashCode * 59) + this.nFatura.GetHashCode();
+                }
+                if (this.vFatura != null)
+                {
+                    hashCode = (hashCode * 59) + this.vFatura.GetHashCode();
+                }
                 if (this.vServMoeda != null)
                 {
                     hashCode = (hashCode * 59) + this.vServMoeda.GetHashCode();
@@ -312,6 +390,14 @@ namespace ACBrAPI.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.movTempBens.GetHashCode();
                 }
+                if (this.nDUIMP != null)
+                {
+                    hashCode = (hashCode * 59) + this.nDUIMP.GetHashCode();
+                }
+                if (this.nDUE != null)
+                {
+                    hashCode = (hashCode * 59) + this.nDUE.GetHashCode();
+                }
                 if (this.nDI != null)
                 {
                     hashCode = (hashCode * 59) + this.nDI.GetHashCode();
@@ -323,6 +409,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.mdic != null)
                 {
                     hashCode = (hashCode * 59) + this.mdic.GetHashCode();
+                }
+                if (this.nContCambio != null)
+                {
+                    hashCode = (hashCode * 59) + this.nContCambio.GetHashCode();
                 }
                 return hashCode;
             }
@@ -341,10 +431,46 @@ namespace ACBrAPI.Sdk.Model
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for tpMoeda, length must be less than 3.", new [] { "tpMoeda" });
             }
 
+            // nFatura (string) maxLength
+            if (this.nFatura != null && this.nFatura.Length > 20)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for nFatura, length must be less than 20.", new [] { "nFatura" });
+            }
+
+            // vFatura (decimal?) minimum
+            if (this.vFatura < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vFatura, must be a value greater than or equal to 0.", new [] { "vFatura" });
+            }
+
             // vServMoeda (decimal?) minimum
             if (this.vServMoeda < (decimal?)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vServMoeda, must be a value greater than or equal to 0.", new [] { "vServMoeda" });
+            }
+
+            // nDUIMP (string) maxLength
+            if (this.nDUIMP != null && this.nDUIMP.Length > 15)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for nDUIMP, length must be less than 15.", new [] { "nDUIMP" });
+            }
+
+            // nDUIMP (string) minLength
+            if (this.nDUIMP != null && this.nDUIMP.Length < 15)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for nDUIMP, length must be greater than 15.", new [] { "nDUIMP" });
+            }
+
+            // nDUE (string) maxLength
+            if (this.nDUE != null && this.nDUE.Length > 14)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for nDUE, length must be less than 14.", new [] { "nDUE" });
+            }
+
+            // nDUE (string) minLength
+            if (this.nDUE != null && this.nDUE.Length < 14)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for nDUE, length must be greater than 14.", new [] { "nDUE" });
             }
 
             // nDI (string) maxLength
@@ -369,6 +495,12 @@ namespace ACBrAPI.Sdk.Model
             if (this.nRE != null && this.nRE.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for nRE, length must be greater than 1.", new [] { "nRE" });
+            }
+
+            // nContCambio (string) maxLength
+            if (this.nContCambio != null && this.nContCambio.Length > 20)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for nContCambio, length must be less than 20.", new [] { "nContCambio" });
             }
 
             yield break;

@@ -54,6 +54,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="qCom">Quantidade Comercial  do produto, alterado para aceitar de 0 a 4 casas decimais e 11 inteiros. (required).</param>
         /// <param name="vUnCom">Valor unitário de comercialização  - alterado para aceitar 0 a 10 casas decimais e 11 inteiros. (required).</param>
         /// <param name="vProd">Valor bruto do produto ou serviço. (required).</param>
+        /// <param name="vUnComLiq">Valor Líquido Unitário do Produto ou Serviço (sem tributos)..</param>
+        /// <param name="vProdLiq">Valor Líquido do Produto ou Serviço (sem tributos)..</param>
         /// <param name="cEANTrib">GTIN (Global Trade Item Number) da unidade tributável, antigo código EAN ou código de barras. (required).</param>
         /// <param name="cBarraTrib">Código de barras da unidade tributável diferente do padrão GTIN..</param>
         /// <param name="uTrib">Unidade Tributável. (required).</param>
@@ -65,6 +67,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="vOutro">Outras despesas acessórias..</param>
         /// <param name="indTot">Este campo deverá ser preenchido com:  * 0 - o valor do item (vProd) não compõe o valor total da NF-e (vProd)  * 1 - o valor do item (vProd) compõe o valor total da NF-e (vProd) (required).</param>
         /// <param name="indBemMovelUsado">Indicador de fornecimento de bem móvel usado: 1-Bem Móvel Usado..</param>
+        /// <param name="cAtivSN">Código de atividade do Simples Nacional:  * 01 - Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte - Anexo I  * 02 - Operações com os demais bens materiais, sem incidência de ICMS - Anexo I  * 03 - Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus - Anexo II  * 04 - Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS - Anexo II  * 90 - Operações não Tributáveis  Observação: informar somente quando o emitente for optante do Simples Nacional ou estiver com opção pendente..</param>
         /// <param name="dI">dI.</param>
         /// <param name="detExport">detExport.</param>
         /// <param name="xPed">pedido de compra - Informação de interesse do emissor para controle do B2B..</param>
@@ -78,7 +81,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="arma">arma.</param>
         /// <param name="comb">comb.</param>
         /// <param name="nRECOPI">Número do RECOPI..</param>
-        public NfeSefazProd(string cProd = default(string), string cEAN = default(string), string cBarra = default(string), string xProd = default(string), string nCM = default(string), List<string> nVE = default(List<string>), string cEST = default(string), string indEscala = default(string), string cNPJFab = default(string), string cBenef = default(string), List<NfeSefazGCred> gCred = default(List<NfeSefazGCred>), int? tpCredPresIBSZFM = default(int?), string eXTIPI = default(string), string cFOP = default(string), string uCom = default(string), decimal? qCom = default(decimal?), decimal? vUnCom = default(decimal?), decimal? vProd = default(decimal?), string cEANTrib = default(string), string cBarraTrib = default(string), string uTrib = default(string), decimal? qTrib = default(decimal?), decimal? vUnTrib = default(decimal?), decimal? vFrete = default(decimal?), decimal? vSeg = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), int? indTot = default(int?), int? indBemMovelUsado = default(int?), List<NfeSefazDI> dI = default(List<NfeSefazDI>), List<NfeSefazDetExport> detExport = default(List<NfeSefazDetExport>), string xPed = default(string), int? nItemPed = default(int?), string nFCI = default(string), List<NfeSefazRastro> rastro = default(List<NfeSefazRastro>), NfeSefazInfProdNFF infProdNFF = default(NfeSefazInfProdNFF), NfeSefazInfProdEmb infProdEmb = default(NfeSefazInfProdEmb), NfeSefazVeicProd veicProd = default(NfeSefazVeicProd), NfeSefazMed med = default(NfeSefazMed), List<NfeSefazArma> arma = default(List<NfeSefazArma>), NfeSefazComb comb = default(NfeSefazComb), string nRECOPI = default(string))
+        public NfeSefazProd(string cProd = default(string), string cEAN = default(string), string cBarra = default(string), string xProd = default(string), string nCM = default(string), List<string> nVE = default(List<string>), string cEST = default(string), string indEscala = default(string), string cNPJFab = default(string), string cBenef = default(string), List<NfeSefazGCred> gCred = default(List<NfeSefazGCred>), int? tpCredPresIBSZFM = default(int?), string eXTIPI = default(string), string cFOP = default(string), string uCom = default(string), decimal? qCom = default(decimal?), decimal? vUnCom = default(decimal?), decimal? vProd = default(decimal?), decimal? vUnComLiq = default(decimal?), decimal? vProdLiq = default(decimal?), string cEANTrib = default(string), string cBarraTrib = default(string), string uTrib = default(string), decimal? qTrib = default(decimal?), decimal? vUnTrib = default(decimal?), decimal? vFrete = default(decimal?), decimal? vSeg = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), int? indTot = default(int?), int? indBemMovelUsado = default(int?), string cAtivSN = default(string), List<NfeSefazDI> dI = default(List<NfeSefazDI>), List<NfeSefazDetExport> detExport = default(List<NfeSefazDetExport>), string xPed = default(string), int? nItemPed = default(int?), string nFCI = default(string), List<NfeSefazRastro> rastro = default(List<NfeSefazRastro>), NfeSefazInfProdNFF infProdNFF = default(NfeSefazInfProdNFF), NfeSefazInfProdEmb infProdEmb = default(NfeSefazInfProdEmb), NfeSefazVeicProd veicProd = default(NfeSefazVeicProd), NfeSefazMed med = default(NfeSefazMed), List<NfeSefazArma> arma = default(List<NfeSefazArma>), NfeSefazComb comb = default(NfeSefazComb), string nRECOPI = default(string))
         {
             // to ensure "cProd" is required (not null)
             if (cProd == null)
@@ -173,12 +176,15 @@ namespace ACBrAPI.Sdk.Model
             this.gCred = gCred;
             this.tpCredPresIBSZFM = tpCredPresIBSZFM;
             this.EXTIPI = eXTIPI;
+            this.vUnComLiq = vUnComLiq;
+            this.vProdLiq = vProdLiq;
             this.cBarraTrib = cBarraTrib;
             this.vFrete = vFrete;
             this.vSeg = vSeg;
             this.vDesc = vDesc;
             this.vOutro = vOutro;
             this.indBemMovelUsado = indBemMovelUsado;
+            this.cAtivSN = cAtivSN;
             this.DI = dI;
             this.detExport = detExport;
             this.xPed = xPed;
@@ -318,6 +324,20 @@ namespace ACBrAPI.Sdk.Model
         public decimal? vProd { get; set; }
 
         /// <summary>
+        /// Valor Líquido Unitário do Produto ou Serviço (sem tributos).
+        /// </summary>
+        /// <value>Valor Líquido Unitário do Produto ou Serviço (sem tributos).</value>
+        [DataMember(Name = "vUnComLiq", EmitDefaultValue = true)]
+        public decimal? vUnComLiq { get; set; }
+
+        /// <summary>
+        /// Valor Líquido do Produto ou Serviço (sem tributos).
+        /// </summary>
+        /// <value>Valor Líquido do Produto ou Serviço (sem tributos).</value>
+        [DataMember(Name = "vProdLiq", EmitDefaultValue = true)]
+        public decimal? vProdLiq { get; set; }
+
+        /// <summary>
         /// GTIN (Global Trade Item Number) da unidade tributável, antigo código EAN ou código de barras.
         /// </summary>
         /// <value>GTIN (Global Trade Item Number) da unidade tributável, antigo código EAN ou código de barras.</value>
@@ -393,6 +413,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Indicador de fornecimento de bem móvel usado: 1-Bem Móvel Usado.</value>
         [DataMember(Name = "indBemMovelUsado", EmitDefaultValue = true)]
         public int? indBemMovelUsado { get; set; }
+
+        /// <summary>
+        /// Código de atividade do Simples Nacional:  * 01 - Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte - Anexo I  * 02 - Operações com os demais bens materiais, sem incidência de ICMS - Anexo I  * 03 - Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus - Anexo II  * 04 - Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS - Anexo II  * 90 - Operações não Tributáveis  Observação: informar somente quando o emitente for optante do Simples Nacional ou estiver com opção pendente.
+        /// </summary>
+        /// <value>Código de atividade do Simples Nacional:  * 01 - Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte - Anexo I  * 02 - Operações com os demais bens materiais, sem incidência de ICMS - Anexo I  * 03 - Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus - Anexo II  * 04 - Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS - Anexo II  * 90 - Operações não Tributáveis  Observação: informar somente quando o emitente for optante do Simples Nacional ou estiver com opção pendente.</value>
+        [DataMember(Name = "cAtivSN", EmitDefaultValue = true)]
+        public string cAtivSN { get; set; }
 
         /// <summary>
         /// Gets or Sets DI
@@ -502,6 +529,8 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  qCom: ").Append(qCom).Append("\n");
             sb.Append("  vUnCom: ").Append(vUnCom).Append("\n");
             sb.Append("  vProd: ").Append(vProd).Append("\n");
+            sb.Append("  vUnComLiq: ").Append(vUnComLiq).Append("\n");
+            sb.Append("  vProdLiq: ").Append(vProdLiq).Append("\n");
             sb.Append("  cEANTrib: ").Append(cEANTrib).Append("\n");
             sb.Append("  cBarraTrib: ").Append(cBarraTrib).Append("\n");
             sb.Append("  uTrib: ").Append(uTrib).Append("\n");
@@ -513,6 +542,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  vOutro: ").Append(vOutro).Append("\n");
             sb.Append("  indTot: ").Append(indTot).Append("\n");
             sb.Append("  indBemMovelUsado: ").Append(indBemMovelUsado).Append("\n");
+            sb.Append("  cAtivSN: ").Append(cAtivSN).Append("\n");
             sb.Append("  DI: ").Append(DI).Append("\n");
             sb.Append("  detExport: ").Append(detExport).Append("\n");
             sb.Append("  xPed: ").Append(xPed).Append("\n");
@@ -654,6 +684,16 @@ namespace ACBrAPI.Sdk.Model
                     this.vProd.Equals(input.vProd))
                 ) && 
                 (
+                    this.vUnComLiq == input.vUnComLiq ||
+                    (this.vUnComLiq != null &&
+                    this.vUnComLiq.Equals(input.vUnComLiq))
+                ) && 
+                (
+                    this.vProdLiq == input.vProdLiq ||
+                    (this.vProdLiq != null &&
+                    this.vProdLiq.Equals(input.vProdLiq))
+                ) && 
+                (
                     this.cEANTrib == input.cEANTrib ||
                     (this.cEANTrib != null &&
                     this.cEANTrib.Equals(input.cEANTrib))
@@ -707,6 +747,11 @@ namespace ACBrAPI.Sdk.Model
                     this.indBemMovelUsado == input.indBemMovelUsado ||
                     (this.indBemMovelUsado != null &&
                     this.indBemMovelUsado.Equals(input.indBemMovelUsado))
+                ) && 
+                (
+                    this.cAtivSN == input.cAtivSN ||
+                    (this.cAtivSN != null &&
+                    this.cAtivSN.Equals(input.cAtivSN))
                 ) && 
                 (
                     this.DI == input.DI ||
@@ -860,6 +905,14 @@ namespace ACBrAPI.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.vProd.GetHashCode();
                 }
+                if (this.vUnComLiq != null)
+                {
+                    hashCode = (hashCode * 59) + this.vUnComLiq.GetHashCode();
+                }
+                if (this.vProdLiq != null)
+                {
+                    hashCode = (hashCode * 59) + this.vProdLiq.GetHashCode();
+                }
                 if (this.cEANTrib != null)
                 {
                     hashCode = (hashCode * 59) + this.cEANTrib.GetHashCode();
@@ -903,6 +956,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.indBemMovelUsado != null)
                 {
                     hashCode = (hashCode * 59) + this.indBemMovelUsado.GetHashCode();
+                }
+                if (this.cAtivSN != null)
+                {
+                    hashCode = (hashCode * 59) + this.cAtivSN.GetHashCode();
                 }
                 if (this.DI != null)
                 {
@@ -1037,6 +1094,18 @@ namespace ACBrAPI.Sdk.Model
             if (this.vProd < (decimal?)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vProd, must be a value greater than or equal to 0.", new [] { "vProd" });
+            }
+
+            // vUnComLiq (decimal?) minimum
+            if (this.vUnComLiq < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vUnComLiq, must be a value greater than or equal to 0.", new [] { "vUnComLiq" });
+            }
+
+            // vProdLiq (decimal?) minimum
+            if (this.vProdLiq < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vProdLiq, must be a value greater than or equal to 0.", new [] { "vProdLiq" });
             }
 
             // cBarraTrib (string) maxLength

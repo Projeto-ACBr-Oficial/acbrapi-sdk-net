@@ -47,11 +47,13 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="vDesc">Valor do Desconto..</param>
         /// <param name="vOutro">Outras despesas acessórias..</param>
         /// <param name="vProd">Valor total do item. (required).</param>
+        /// <param name="vItemLiq">Valor unitário do item sem tributos..</param>
+        /// <param name="vProdLiq">Valor líquido total do item sem tributos..</param>
         /// <param name="dExpiracao">Data de expiração de crédito.  Formato AAAA-MM-DD..</param>
         /// <param name="indDevolucao">Indicador de devolução do valor do item.  * 1 - Devolução do valor do item.</param>
         /// <param name="cNPJCobrTerc">CNPJ de cobrança de terceiro.  Informar quando cClass do grupo 110 - Cobrança de terceiros..</param>
         /// <param name="gPagAntecipado">gPagAntecipado.</param>
-        public NfcomSefazProd(string cProd = default(string), string xProd = default(string), string cClass = default(string), string cFOP = default(string), string cNPJLD = default(string), int? uMed = default(int?), decimal? qFaturada = default(decimal?), decimal? vItem = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), decimal? vProd = default(decimal?), DateTime? dExpiracao = default(DateTime?), int? indDevolucao = default(int?), string cNPJCobrTerc = default(string), NfcomSefazGPagAntecipado gPagAntecipado = default(NfcomSefazGPagAntecipado))
+        public NfcomSefazProd(string cProd = default(string), string xProd = default(string), string cClass = default(string), string cFOP = default(string), string cNPJLD = default(string), int? uMed = default(int?), decimal? qFaturada = default(decimal?), decimal? vItem = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), decimal? vProd = default(decimal?), decimal? vItemLiq = default(decimal?), decimal? vProdLiq = default(decimal?), DateTime? dExpiracao = default(DateTime?), int? indDevolucao = default(int?), string cNPJCobrTerc = default(string), NfcomSefazGPagAntecipado gPagAntecipado = default(NfcomSefazGPagAntecipado))
         {
             // to ensure "cProd" is required (not null)
             if (cProd == null)
@@ -99,6 +101,8 @@ namespace ACBrAPI.Sdk.Model
             this.CNPJLD = cNPJLD;
             this.vDesc = vDesc;
             this.vOutro = vOutro;
+            this.vItemLiq = vItemLiq;
+            this.vProdLiq = vProdLiq;
             this.dExpiracao = dExpiracao;
             this.indDevolucao = indDevolucao;
             this.CNPJCobrTerc = cNPJCobrTerc;
@@ -183,6 +187,20 @@ namespace ACBrAPI.Sdk.Model
         public decimal? vProd { get; set; }
 
         /// <summary>
+        /// Valor unitário do item sem tributos.
+        /// </summary>
+        /// <value>Valor unitário do item sem tributos.</value>
+        [DataMember(Name = "vItemLiq", EmitDefaultValue = true)]
+        public decimal? vItemLiq { get; set; }
+
+        /// <summary>
+        /// Valor líquido total do item sem tributos.
+        /// </summary>
+        /// <value>Valor líquido total do item sem tributos.</value>
+        [DataMember(Name = "vProdLiq", EmitDefaultValue = true)]
+        public decimal? vProdLiq { get; set; }
+
+        /// <summary>
         /// Data de expiração de crédito.  Formato AAAA-MM-DD.
         /// </summary>
         /// <value>Data de expiração de crédito.  Formato AAAA-MM-DD.</value>
@@ -229,6 +247,8 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  vDesc: ").Append(vDesc).Append("\n");
             sb.Append("  vOutro: ").Append(vOutro).Append("\n");
             sb.Append("  vProd: ").Append(vProd).Append("\n");
+            sb.Append("  vItemLiq: ").Append(vItemLiq).Append("\n");
+            sb.Append("  vProdLiq: ").Append(vProdLiq).Append("\n");
             sb.Append("  dExpiracao: ").Append(dExpiracao).Append("\n");
             sb.Append("  indDevolucao: ").Append(indDevolucao).Append("\n");
             sb.Append("  CNPJCobrTerc: ").Append(CNPJCobrTerc).Append("\n");
@@ -324,6 +344,16 @@ namespace ACBrAPI.Sdk.Model
                     this.vProd.Equals(input.vProd))
                 ) && 
                 (
+                    this.vItemLiq == input.vItemLiq ||
+                    (this.vItemLiq != null &&
+                    this.vItemLiq.Equals(input.vItemLiq))
+                ) && 
+                (
+                    this.vProdLiq == input.vProdLiq ||
+                    (this.vProdLiq != null &&
+                    this.vProdLiq.Equals(input.vProdLiq))
+                ) && 
+                (
                     this.dExpiracao == input.dExpiracao ||
                     (this.dExpiracao != null &&
                     this.dExpiracao.Equals(input.dExpiracao))
@@ -397,6 +427,14 @@ namespace ACBrAPI.Sdk.Model
                 if (this.vProd != null)
                 {
                     hashCode = (hashCode * 59) + this.vProd.GetHashCode();
+                }
+                if (this.vItemLiq != null)
+                {
+                    hashCode = (hashCode * 59) + this.vItemLiq.GetHashCode();
+                }
+                if (this.vProdLiq != null)
+                {
+                    hashCode = (hashCode * 59) + this.vProdLiq.GetHashCode();
                 }
                 if (this.dExpiracao != null)
                 {
@@ -489,6 +527,18 @@ namespace ACBrAPI.Sdk.Model
             if (this.vProd < (decimal?)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vProd, must be a value greater than or equal to 0.", new [] { "vProd" });
+            }
+
+            // vItemLiq (decimal?) minimum
+            if (this.vItemLiq < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vItemLiq, must be a value greater than or equal to 0.", new [] { "vItemLiq" });
+            }
+
+            // vProdLiq (decimal?) minimum
+            if (this.vProdLiq < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vProdLiq, must be a value greater than or equal to 0.", new [] { "vProdLiq" });
             }
 
             yield break;

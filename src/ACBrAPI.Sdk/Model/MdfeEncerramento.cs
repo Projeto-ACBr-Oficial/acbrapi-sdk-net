@@ -114,7 +114,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="motivoStatus">Descrição literal do status do registro do Evento..</param>
         /// <param name="numeroProtocolo">Número do Protocolo de registro do Evento..</param>
         /// <param name="codigoMensagem">Código da Mensagem..</param>
-        /// <param name="mensagem">Mensagem da SEFAZ para o emissor..</param>
+        /// <param name="mensagem">Mensagem da SEFAZ para o emissor ou, na inutilização, aviso da API (ex.: serviço  de inutilização desativado pela SEFAZ na UF do emitente)..</param>
         /// <param name="tipoEvento">tipoEvento.</param>
         public MdfeEncerramento(DateTime dataEncerramento = default(DateTime), string uf = default(string), string codigoMunicipio = default(string), string id = default(string), AmbienteEnum? ambiente = default(AmbienteEnum?), StatusEnum? status = default(StatusEnum?), DfeAutorEvento autor = default(DfeAutorEvento), string chaveAcesso = default(string), DateTime dataEvento = default(DateTime), int numeroSequencial = default(int), DateTime? dataRecebimento = default(DateTime?), int codigoStatus = default(int), string motivoStatus = default(string), string numeroProtocolo = default(string), int codigoMensagem = default(int), string mensagem = default(string), string tipoEvento = default(string))
         {
@@ -229,9 +229,9 @@ namespace ACBrAPI.Sdk.Model
         public int codigo_mensagem { get; set; }
 
         /// <summary>
-        /// Mensagem da SEFAZ para o emissor.
+        /// Mensagem da SEFAZ para o emissor ou, na inutilização, aviso da API (ex.: serviço  de inutilização desativado pela SEFAZ na UF do emitente).
         /// </summary>
-        /// <value>Mensagem da SEFAZ para o emissor.</value>
+        /// <value>Mensagem da SEFAZ para o emissor ou, na inutilização, aviso da API (ex.: serviço  de inutilização desativado pela SEFAZ na UF do emitente).</value>
         [DataMember(Name = "mensagem", EmitDefaultValue = false)]
         public string mensagem { get; set; }
 

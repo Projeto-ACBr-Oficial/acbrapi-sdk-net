@@ -301,6 +301,27 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>ApiResponse of EmailStatusResponse</returns>
         ApiResponse<EmailStatusResponse> EnviarEmailNfseWithHttpInfo(string id, bool? logotipo = default(bool?), string mensagemRodape = default(string), DfePedidoEnvioEmail body = default(DfePedidoEnvioEmail));
         /// <summary>
+        /// Listar eventos da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <returns>NfseEventoListagem</returns>
+        NfseEventoListagem ListarEventosNfse(string id);
+
+        /// <summary>
+        /// Listar eventos da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <returns>ApiResponse of NfseEventoListagem</returns>
+        ApiResponse<NfseEventoListagem> ListarEventosNfseWithHttpInfo(string id);
+        /// <summary>
         /// Listar lotes de NFS-e
         /// </summary>
         /// <remarks>
@@ -389,6 +410,29 @@ namespace ACBrAPI.Sdk.Api
         /// <param name="body"> (optional)</param>
         /// <returns>ApiResponse of NfseSincronizacao</returns>
         ApiResponse<NfseSincronizacao> SincronizarNfseWithHttpInfo(string id, NfsePedidoSincronizacao body = default(NfsePedidoSincronizacao));
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>NfseAnaliseFiscal</returns>
+        NfseAnaliseFiscal SolicitarAnaliseFiscalCancelamentoNfse(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal));
+
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>ApiResponse of NfseAnaliseFiscal</returns>
+        ApiResponse<NfseAnaliseFiscal> SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfo(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal));
         #endregion Synchronous Operations
     }
 
@@ -708,6 +752,29 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>Task of ApiResponse (EmailStatusResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<EmailStatusResponse>> EnviarEmailNfseWithHttpInfoAsync(string id, bool? logotipo = default(bool?), string mensagemRodape = default(string), DfePedidoEnvioEmail body = default(DfePedidoEnvioEmail), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
+        /// Listar eventos da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of NfseEventoListagem</returns>
+        System.Threading.Tasks.Task<NfseEventoListagem> ListarEventosNfseAsync(string id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Listar eventos da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (NfseEventoListagem)</returns>
+        System.Threading.Tasks.Task<ApiResponse<NfseEventoListagem>> ListarEventosNfseWithHttpInfoAsync(string id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
         /// Listar lotes de NFS-e
         /// </summary>
         /// <remarks>
@@ -802,6 +869,31 @@ namespace ACBrAPI.Sdk.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NfseSincronizacao)</returns>
         System.Threading.Tasks.Task<ApiResponse<NfseSincronizacao>> SincronizarNfseWithHttpInfoAsync(string id, NfsePedidoSincronizacao body = default(NfsePedidoSincronizacao), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of NfseAnaliseFiscal</returns>
+        System.Threading.Tasks.Task<NfseAnaliseFiscal> SolicitarAnaliseFiscalCancelamentoNfseAsync(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e
+        /// </summary>
+        /// <remarks>
+        /// Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (NfseAnaliseFiscal)</returns>
+        System.Threading.Tasks.Task<ApiResponse<NfseAnaliseFiscal>> SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfoAsync(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -2721,6 +2813,133 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
+        /// Listar eventos da NFS-e Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <returns>NfseEventoListagem</returns>
+        public NfseEventoListagem ListarEventosNfse(string id)
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<NfseEventoListagem> localVarResponse = ListarEventosNfseWithHttpInfo(id);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Listar eventos da NFS-e Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <returns>ApiResponse of NfseEventoListagem</returns>
+        public ACBrAPI.Sdk.Client.ApiResponse<NfseEventoListagem> ListarEventosNfseWithHttpInfo(string id)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfseApi->ListarEventosNfse");
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<NfseEventoListagem>("/nfse/{id}/eventos", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListarEventosNfse", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Listar eventos da NFS-e Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of NfseEventoListagem</returns>
+        public async System.Threading.Tasks.Task<NfseEventoListagem> ListarEventosNfseAsync(string id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<NfseEventoListagem> localVarResponse = await ListarEventosNfseWithHttpInfoAsync(id, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Listar eventos da NFS-e Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (NfseEventoListagem)</returns>
+        public async System.Threading.Tasks.Task<ACBrAPI.Sdk.Client.ApiResponse<NfseEventoListagem>> ListarEventosNfseWithHttpInfoAsync(string id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfseApi->ListarEventosNfse");
+
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<NfseEventoListagem>("/nfse/{id}/eventos", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListarEventosNfse", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Listar lotes de NFS-e Retorna a lista dos lotes de acordo com os critérios de busca utilizados. Os lotes são retornados ordenados pela data da criação, com os mais recentes aparecendo primeiro.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3251,6 +3470,141 @@ namespace ACBrAPI.Sdk.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SincronizarNfse", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>NfseAnaliseFiscal</returns>
+        public NfseAnaliseFiscal SolicitarAnaliseFiscalCancelamentoNfse(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<NfseAnaliseFiscal> localVarResponse = SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfo(id, body);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>ApiResponse of NfseAnaliseFiscal</returns>
+        public ACBrAPI.Sdk.Client.ApiResponse<NfseAnaliseFiscal> SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfo(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfseApi->SolicitarAnaliseFiscalCancelamentoNfse");
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<NfseAnaliseFiscal>("/nfse/{id}/cancelamento/analise-fiscal", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SolicitarAnaliseFiscalCancelamentoNfse", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of NfseAnaliseFiscal</returns>
+        public async System.Threading.Tasks.Task<NfseAnaliseFiscal> SolicitarAnaliseFiscalCancelamentoNfseAsync(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<NfseAnaliseFiscal> localVarResponse = await SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfoAsync(id, body, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Solicitar análise fiscal para cancelamento da NFS-e Registra o evento &#x60;101103&#x60; (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor &#x60;nacional&#x60;).    Com o evento registrado, a solicitação fica &#x60;em_analise&#x60; e a nota continua  &#x60;autorizada&#x60;. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * &#x60;105104&#x60; - Cancelamento deferido por análise fiscal: a nota passa a    &#x60;cancelada&#x60; na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * &#x60;105105&#x60; - Cancelamento indeferido por análise fiscal: a nota continua    &#x60;autorizada&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFS-e gerado pela API.</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (NfseAnaliseFiscal)</returns>
+        public async System.Threading.Tasks.Task<ACBrAPI.Sdk.Client.ApiResponse<NfseAnaliseFiscal>> SolicitarAnaliseFiscalCancelamentoNfseWithHttpInfoAsync(string id, NfsePedidoAnaliseFiscal body = default(NfsePedidoAnaliseFiscal), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfseApi->SolicitarAnaliseFiscalCancelamentoNfse");
+
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<NfseAnaliseFiscal>("/nfse/{id}/cancelamento/analise-fiscal", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SolicitarAnaliseFiscalCancelamentoNfse", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

@@ -49,7 +49,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="infCteComp">infCteComp.</param>
         /// <param name="autXML">autXML.</param>
         /// <param name="infRespTec">infRespTec.</param>
-        /// <param name="tpPagAnt">Tipo Pagamento ou Pagamento Antecipado.  Informar:  * 1 - Pagamento Antecipado  * 3 - Fornecimento com pagamento realizado anteriormente  Este campo é opcional e apenas deve ser informado quando pagamento que ocorre antes da prestação do serviço e na DFe de fornecimento associada a esses pagamentos, demais hipóteses de prestação de serviço sem antecipação não devem preencher..</param>
+        /// <param name="tpPagAnt">&#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;ide.tpPagAnt&#x60;*..</param>
         /// <param name="gPagAntecipado">gPagAntecipado.</param>
         public CteOsSefazInfCteOS(string versao = default(string), string id = default(string), CteOsSefazIdeOS ide = default(CteOsSefazIdeOS), CteOsSefazComplOS compl = default(CteOsSefazComplOS), CteOsSefazEmitOS emit = default(CteOsSefazEmitOS), CteOsSefazTomaOS toma = default(CteOsSefazTomaOS), CteOsSefazVPrestOS vPrest = default(CteOsSefazVPrestOS), CteOsSefazInfCteImpOS imp = default(CteOsSefazInfCteImpOS), CteOsSefazPgtoVincOS pgtoVinc = default(CteOsSefazPgtoVincOS), CteOsSefazInfCTeNormOS infCTeNorm = default(CteOsSefazInfCTeNormOS), List<CteOsSefazInfCteCompOS> infCteComp = default(List<CteOsSefazInfCteCompOS>), List<CteOsSefazAutXMLOS> autXML = default(List<CteOsSefazAutXMLOS>), CteOsSefazRespTecOS infRespTec = default(CteOsSefazRespTecOS), int? tpPagAnt = default(int?), CteOsSefazGPagAntecipadoOS gPagAntecipado = default(CteOsSefazGPagAntecipadoOS))
         {
@@ -176,9 +176,9 @@ namespace ACBrAPI.Sdk.Model
         public CteOsSefazRespTecOS infRespTec { get; set; }
 
         /// <summary>
-        /// Tipo Pagamento ou Pagamento Antecipado.  Informar:  * 1 - Pagamento Antecipado  * 3 - Fornecimento com pagamento realizado anteriormente  Este campo é opcional e apenas deve ser informado quando pagamento que ocorre antes da prestação do serviço e na DFe de fornecimento associada a esses pagamentos, demais hipóteses de prestação de serviço sem antecipação não devem preencher.
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;ide.tpPagAnt&#x60;*.
         /// </summary>
-        /// <value>Tipo Pagamento ou Pagamento Antecipado.  Informar:  * 1 - Pagamento Antecipado  * 3 - Fornecimento com pagamento realizado anteriormente  Este campo é opcional e apenas deve ser informado quando pagamento que ocorre antes da prestação do serviço e na DFe de fornecimento associada a esses pagamentos, demais hipóteses de prestação de serviço sem antecipação não devem preencher.</value>
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;ide.tpPagAnt&#x60;*.</value>
         [DataMember(Name = "tpPagAnt", EmitDefaultValue = true)]
         public int? tpPagAnt { get; set; }
 

@@ -37,7 +37,7 @@ namespace ACBrAPI.Sdk.Model
         /// Initializes a new instance of the <see cref="CteSefazDevTrib" /> class.
         /// </summary>
         /// <param name="pDevTrib">Percentual de devolução do tributo, conforme LC 214/25 art. 118..</param>
-        /// <param name="vDevTrib">Valor do tributo devolvido. (“cashback” de desconto na própria Nota Fiscal / Fatura). (required).</param>
+        /// <param name="vDevTrib">Valor do tributo devolvido (\&quot;cashback\&quot; de desconto na própria Nota Fiscal / Fatura). (required).</param>
         public CteSefazDevTrib(decimal? pDevTrib = default(decimal?), decimal? vDevTrib = default(decimal?))
         {
             // to ensure "vDevTrib" is required (not null)
@@ -57,9 +57,9 @@ namespace ACBrAPI.Sdk.Model
         public decimal? pDevTrib { get; set; }
 
         /// <summary>
-        /// Valor do tributo devolvido. (“cashback” de desconto na própria Nota Fiscal / Fatura).
+        /// Valor do tributo devolvido (\&quot;cashback\&quot; de desconto na própria Nota Fiscal / Fatura).
         /// </summary>
-        /// <value>Valor do tributo devolvido. (“cashback” de desconto na própria Nota Fiscal / Fatura).</value>
+        /// <value>Valor do tributo devolvido (\&quot;cashback\&quot; de desconto na própria Nota Fiscal / Fatura).</value>
         [DataMember(Name = "vDevTrib", IsRequired = true, EmitDefaultValue = true)]
         public decimal? vDevTrib { get; set; }
 

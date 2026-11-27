@@ -12,6 +12,7 @@ Nome | Tipo | Descrição | Comentários
 **gIBSCBSMono** | [**NfeSefazMonofasia**](NfeSefazMonofasia.md) |  | [optional] 
 **gTransfCred** | [**NfeSefazTransfCred**](NfeSefazTransfCred.md) |  | [optional] 
 **gAjusteCompet** | [**NfeSefazAjusteCompet**](NfeSefazAjusteCompet.md) |  | [optional] 
+**gTribSN** | [**NfeSefazTribSN**](NfeSefazTribSN.md) |  | [optional] 
 **gEstornoCred** | [**NfeSefazEstornoCred**](NfeSefazEstornoCred.md) |  | [optional] 
 **gCredPresOper** | [**NfeSefazCredPresOper**](NfeSefazCredPresOper.md) |  | [optional] 
 **gCredPresIBSZFM** | [**NfeSefazCredPresIBSZFM**](NfeSefazCredPresIBSZFM.md) |  | [optional] 

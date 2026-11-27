@@ -34,11 +34,13 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="pAjusteBCISSQN">Valor percentual padrão para ajuste dos valores de base de cálculo do ISSQN..</param>
         /// <param name="vAjusteBCISSQN">Valor monetário padrão para ajuste dos valores de base de cálculo do ISSQN..</param>
         /// <param name="documentos">documentos.</param>
-        public InfoAjusteBC(decimal? pAjusteBCISSQN = default(decimal?), decimal? vAjusteBCISSQN = default(decimal?), ListaDocAjusteBC documentos = default(ListaDocAjusteBC))
+        /// <param name="vAjusteBCIBSCBSComExt">Valor monetário padrão para ajuste dos valores de base de cálculo do IBS/CBS nos casos de Comércio Exterior..</param>
+        public InfoAjusteBC(decimal? pAjusteBCISSQN = default(decimal?), decimal? vAjusteBCISSQN = default(decimal?), ListaDocAjusteBC documentos = default(ListaDocAjusteBC), decimal? vAjusteBCIBSCBSComExt = default(decimal?))
         {
             this.pAjusteBCISSQN = pAjusteBCISSQN;
             this.vAjusteBCISSQN = vAjusteBCISSQN;
             this.documentos = documentos;
+            this.vAjusteBCIBSCBSComExt = vAjusteBCIBSCBSComExt;
         }
 
         /// <summary>
@@ -62,6 +64,13 @@ namespace ACBrAPI.Sdk.Model
         public ListaDocAjusteBC documentos { get; set; }
 
         /// <summary>
+        /// Valor monetário padrão para ajuste dos valores de base de cálculo do IBS/CBS nos casos de Comércio Exterior.
+        /// </summary>
+        /// <value>Valor monetário padrão para ajuste dos valores de base de cálculo do IBS/CBS nos casos de Comércio Exterior.</value>
+        [DataMember(Name = "vAjusteBCIBSCBSComExt", EmitDefaultValue = true)]
+        public decimal? vAjusteBCIBSCBSComExt { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -72,6 +81,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  pAjusteBCISSQN: ").Append(pAjusteBCISSQN).Append("\n");
             sb.Append("  vAjusteBCISSQN: ").Append(vAjusteBCISSQN).Append("\n");
             sb.Append("  documentos: ").Append(documentos).Append("\n");
+            sb.Append("  vAjusteBCIBSCBSComExt: ").Append(vAjusteBCIBSCBSComExt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -121,6 +131,11 @@ namespace ACBrAPI.Sdk.Model
                     this.documentos == input.documentos ||
                     (this.documentos != null &&
                     this.documentos.Equals(input.documentos))
+                ) && 
+                (
+                    this.vAjusteBCIBSCBSComExt == input.vAjusteBCIBSCBSComExt ||
+                    (this.vAjusteBCIBSCBSComExt != null &&
+                    this.vAjusteBCIBSCBSComExt.Equals(input.vAjusteBCIBSCBSComExt))
                 );
         }
 
@@ -144,6 +159,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.documentos != null)
                 {
                     hashCode = (hashCode * 59) + this.documentos.GetHashCode();
+                }
+                if (this.vAjusteBCIBSCBSComExt != null)
+                {
+                    hashCode = (hashCode * 59) + this.vAjusteBCIBSCBSComExt.GetHashCode();
                 }
                 return hashCode;
             }

@@ -11,6 +11,7 @@ Nome | Tipo | Descrição | Comentários
 **ICMS51** | [**NfcomSefazICMS51**](NfcomSefazICMS51.md) |  | [optional] 
 **ICMS90** | [**NfcomSefazICMS90**](NfcomSefazICMS90.md) |  | [optional] 
 **ICMSSN** | [**NfcomSefazICMSSN**](NfcomSefazICMSSN.md) |  | [optional] 
+**gICMSPrevistoPagtoAntecip** | [**NfcomSefazGICMSPrevistoPagtoAntecip**](NfcomSefazGICMSPrevistoPagtoAntecip.md) |  | [optional] 
 **ICMSUFDest** | [**List&lt;NfcomSefazICMSUFDest&gt;**](NfcomSefazICMSUFDest.md) |  | [optional] 
 **indSemCST** | **int?** | Sem Situação Tributária para o ICMS.  Informar para itens que não tenham nenhuma relação com o ICMS.  Quando informado o item NÃO PODE ter CFOP informado  Se informado esse grupo o schema não permite informar nenhum dos grupos de ICMSXX. | [optional] 
 **PIS** | [**NfcomSefazPIS**](NfcomSefazPIS.md) |  | [optional] 

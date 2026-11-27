@@ -41,7 +41,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="infAdFisco">Informações adicionais de interesse do Fisco.  Norma referenciada, informações complementares, etc..</param>
         /// <param name="iCMSUFFim">iCMSUFFim.</param>
         /// <param name="iBSCBS">iBSCBS.</param>
-        /// <param name="vTotDFe">Valor total do documento fiscal  (vTPrest + total do IBS + total da CBS)..</param>
+        /// <param name="vTotDFe">Valor total do documento fiscal (vTPrest + IBS + CBS)..</param>
         public CteSefazInfCteImp(CteSefazImp iCMS = default(CteSefazImp), decimal? vTotTrib = default(decimal?), string infAdFisco = default(string), CteSefazICMSUFFim iCMSUFFim = default(CteSefazICMSUFFim), CteSefazTribCTe iBSCBS = default(CteSefazTribCTe), decimal? vTotDFe = default(decimal?))
         {
             // to ensure "iCMS" is required (not null)
@@ -90,9 +90,9 @@ namespace ACBrAPI.Sdk.Model
         public CteSefazTribCTe IBSCBS { get; set; }
 
         /// <summary>
-        /// Valor total do documento fiscal  (vTPrest + total do IBS + total da CBS).
+        /// Valor total do documento fiscal (vTPrest + IBS + CBS).
         /// </summary>
-        /// <value>Valor total do documento fiscal  (vTPrest + total do IBS + total da CBS).</value>
+        /// <value>Valor total do documento fiscal (vTPrest + IBS + CBS).</value>
         [DataMember(Name = "vTotDFe", EmitDefaultValue = true)]
         public decimal? vTotDFe { get; set; }
 

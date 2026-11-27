@@ -21,6 +21,7 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 | [**ConsultarEventoCte**](CteApi.md#consultareventocte) | **GET** /cte/eventos/{id} | Consultar evento |
 | [**ConsultarStatusSefazCte**](CteApi.md#consultarstatussefazcte) | **GET** /cte/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora |
 | [**CriarCartaCorrecaoCte**](CteApi.md#criarcartacorrecaocte) | **POST** /cte/{id}/carta-correcao | Solicitar correção do CT-e |
+| [**CriarEventoCte**](CteApi.md#criareventocte) | **POST** /cte/{id}/eventos | Registrar evento do CT-e |
 | [**EmitirCte**](CteApi.md#emitircte) | **POST** /cte | Emitir CT-e |
 | [**EmitirCteSimp**](CteApi.md#emitirctesimp) | **POST** /cte/simp | Emitir CT-e Simplificado |
 | [**ListarCte**](CteApi.md#listarcte) | **GET** /cte | Listar CT-e |
@@ -1668,6 +1669,106 @@ catch (ApiException e)
 ### Tipo de retorno
 
 [**CteCartaCorrecao**](CteCartaCorrecao.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers da requisição HTTP
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### Detalhes da resposta HTTP
+| Código status | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+<a name="criareventocte"></a>
+# **CriarEventoCte**
+> DfeEvento CriarEventoCte (string id, CtePedidoEvento body)
+
+Registrar evento do CT-e
+
+Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | `110160` | Registro Multimodal | `registro_multimodal` |  | `110180` | Comprovante de Entrega do CT-e | `comprovante_entrega` |  | `110181` | Cancelamento do Comprovante de Entrega do CT-e | `cancelamento_evento` |  | `110190` | Insucesso na Entrega do CT-e | `insucesso_entrega` |  | `110191` | Cancelamento do Insucesso de Entrega do CT-e | `cancelamento_evento` |    Os eventos de cancelamento (`110181` e `110191`) referenciam o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas `POST /cte/{id}/cancelamento` e `POST /cte/{id}/carta-correcao`.    Após o registro, o XML e o PDF do evento podem ser baixados em `GET /cte/eventos/{id}/xml` e `GET /cte/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using ACBrAPI.Sdk.Api;
+using ACBrAPI.Sdk.Client;
+using ACBrAPI.Sdk.Model;
+
+namespace Example
+{
+    public class CriarEventoCteExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://prod.acbr.api.br";
+            // Configure OAuth2 access token for authorization: oauth2
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new CteApi(httpClient, config, httpClientHandler);
+            var id = "id_example";  // string | ID único do CT-e gerado pela API.
+            var body = new CtePedidoEvento(); // CtePedidoEvento | Contém o código e os dados do evento.
+
+            try
+            {
+                // Registrar evento do CT-e
+                DfeEvento result = apiInstance.CriarEventoCte(id, body);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling CteApi.CriarEventoCte: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Usando a variante CriarEventoCteWithHttpInfo
+Esses métodos retornam um objeto ApiResponse que contêm os dados da resposta, o código de status e os headers HTTP.
+
+```csharp
+try
+{
+    // Registrar evento do CT-e
+    ApiResponse<DfeEvento> response = apiInstance.CriarEventoCteWithHttpInfo(id, body);
+    Debug.Write("Código de status: " + response.StatusCode);
+    Debug.Write("Headers da resposta: " + response.Headers);
+    Debug.Write("Conteúdo da resposta: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exceção ao chamar CteApi.CriarEventoCteWithHttpInfo: " + e.Message);
+    Debug.Print("Código de status: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parâmetros
+
+| Nome | Tipo | Descrição | Comentários |
+|------|------|-------------|-------|
+| **id** | **string** | ID único do CT-e gerado pela API. |  |
+| **body** | [**CtePedidoEvento**](CtePedidoEvento.md) | Contém o código e os dados do evento. |  |
+
+### Tipo de retorno
+
+[**DfeEvento**](DfeEvento.md)
 
 ### Autorização
 

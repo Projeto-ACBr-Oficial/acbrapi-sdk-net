@@ -100,6 +100,7 @@ namespace ACBrAPI.Sdk.Model
         /// Initializes a new instance of the <see cref="DfeAutorizacao" /> class.
         /// </summary>
         /// <param name="digestValue">Digest Value do DF-e processado. Utilizado para conferir a integridade do DF-e original..</param>
+        /// <param name="alertas">Lista de mensagens (alertas) da SEFAZ retornadas no protocolo de autorização.    A partir da NT 2026.002 o protocolo da NF-e/NFC-e pode trazer até 5 pares  cMsg/xMsg, por exemplo quando o uso é autorizado com alerta (&#x60;codigo_status&#x60; 120).  Os campos &#x60;codigo_mensagem&#x60; e &#x60;mensagem&#x60; continuam trazendo apenas o primeiro par.    Omitido quando o protocolo não traz mensagens..</param>
         /// <param name="id">ID único gerado pela API para este evento..</param>
         /// <param name="ambiente">Identificação do ambiente..</param>
         /// <param name="status">Status do Evento..</param>
@@ -112,11 +113,12 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="motivoStatus">Descrição literal do status do registro do Evento..</param>
         /// <param name="numeroProtocolo">Número do Protocolo de registro do Evento..</param>
         /// <param name="codigoMensagem">Código da Mensagem..</param>
-        /// <param name="mensagem">Mensagem da SEFAZ para o emissor..</param>
+        /// <param name="mensagem">Mensagem da SEFAZ para o emissor ou, na inutilização, aviso da API (ex.: serviço  de inutilização desativado pela SEFAZ na UF do emitente)..</param>
         /// <param name="tipoEvento">tipoEvento.</param>
-        public DfeAutorizacao(string digestValue = default(string), string id = default(string), AmbienteEnum? ambiente = default(AmbienteEnum?), StatusEnum? status = default(StatusEnum?), DfeAutorEvento autor = default(DfeAutorEvento), string chaveAcesso = default(string), DateTime dataEvento = default(DateTime), int numeroSequencial = default(int), DateTime? dataRecebimento = default(DateTime?), int codigoStatus = default(int), string motivoStatus = default(string), string numeroProtocolo = default(string), int codigoMensagem = default(int), string mensagem = default(string), string tipoEvento = default(string))
+        public DfeAutorizacao(string digestValue = default(string), List<DfeAlerta> alertas = default(List<DfeAlerta>), string id = default(string), AmbienteEnum? ambiente = default(AmbienteEnum?), StatusEnum? status = default(StatusEnum?), DfeAutorEvento autor = default(DfeAutorEvento), string chaveAcesso = default(string), DateTime dataEvento = default(DateTime), int numeroSequencial = default(int), DateTime? dataRecebimento = default(DateTime?), int codigoStatus = default(int), string motivoStatus = default(string), string numeroProtocolo = default(string), int codigoMensagem = default(int), string mensagem = default(string), string tipoEvento = default(string))
         {
             this.digest_value = digestValue;
+            this.alertas = alertas;
             this.id = id;
             this.ambiente = ambiente;
             this.status = status;
@@ -139,6 +141,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Digest Value do DF-e processado. Utilizado para conferir a integridade do DF-e original.</value>
         [DataMember(Name = "digest_value", EmitDefaultValue = false)]
         public string digest_value { get; set; }
+
+        /// <summary>
+        /// Lista de mensagens (alertas) da SEFAZ retornadas no protocolo de autorização.    A partir da NT 2026.002 o protocolo da NF-e/NFC-e pode trazer até 5 pares  cMsg/xMsg, por exemplo quando o uso é autorizado com alerta (&#x60;codigo_status&#x60; 120).  Os campos &#x60;codigo_mensagem&#x60; e &#x60;mensagem&#x60; continuam trazendo apenas o primeiro par.    Omitido quando o protocolo não traz mensagens.
+        /// </summary>
+        /// <value>Lista de mensagens (alertas) da SEFAZ retornadas no protocolo de autorização.    A partir da NT 2026.002 o protocolo da NF-e/NFC-e pode trazer até 5 pares  cMsg/xMsg, por exemplo quando o uso é autorizado com alerta (&#x60;codigo_status&#x60; 120).  Os campos &#x60;codigo_mensagem&#x60; e &#x60;mensagem&#x60; continuam trazendo apenas o primeiro par.    Omitido quando o protocolo não traz mensagens.</value>
+        [DataMember(Name = "alertas", EmitDefaultValue = false)]
+        public List<DfeAlerta> alertas { get; set; }
 
         /// <summary>
         /// ID único gerado pela API para este evento.
@@ -210,9 +219,9 @@ namespace ACBrAPI.Sdk.Model
         public int codigo_mensagem { get; set; }
 
         /// <summary>
-        /// Mensagem da SEFAZ para o emissor.
+        /// Mensagem da SEFAZ para o emissor ou, na inutilização, aviso da API (ex.: serviço  de inutilização desativado pela SEFAZ na UF do emitente).
         /// </summary>
-        /// <value>Mensagem da SEFAZ para o emissor.</value>
+        /// <value>Mensagem da SEFAZ para o emissor ou, na inutilização, aviso da API (ex.: serviço  de inutilização desativado pela SEFAZ na UF do emitente).</value>
         [DataMember(Name = "mensagem", EmitDefaultValue = false)]
         public string mensagem { get; set; }
 
@@ -231,6 +240,7 @@ namespace ACBrAPI.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class DfeAutorizacao {\n");
             sb.Append("  digest_value: ").Append(digest_value).Append("\n");
+            sb.Append("  alertas: ").Append(alertas).Append("\n");
             sb.Append("  id: ").Append(id).Append("\n");
             sb.Append("  ambiente: ").Append(ambiente).Append("\n");
             sb.Append("  status: ").Append(status).Append("\n");
@@ -284,6 +294,12 @@ namespace ACBrAPI.Sdk.Model
                     this.digest_value == input.digest_value ||
                     (this.digest_value != null &&
                     this.digest_value.Equals(input.digest_value))
+                ) && 
+                (
+                    this.alertas == input.alertas ||
+                    this.alertas != null &&
+                    input.alertas != null &&
+                    this.alertas.SequenceEqual(input.alertas)
                 ) && 
                 (
                     this.id == input.id ||
@@ -364,6 +380,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.digest_value != null)
                 {
                     hashCode = (hashCode * 59) + this.digest_value.GetHashCode();
+                }
+                if (this.alertas != null)
+                {
+                    hashCode = (hashCode * 59) + this.alertas.GetHashCode();
                 }
                 if (this.id != null)
                 {

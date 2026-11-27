@@ -42,12 +42,13 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="tpOper">Tipo de Operação com Entes Governamentais ou outros serviços sobre bens imóveis:  * 1 - Fornecimento com pagamento posterior;  * 2 - Recebimento do pagamento com fornecimento já realizado;  * 3 - Fornecimento com pagamento já realizado;  * 4 - Recebimento do pagamento com fornecimento posterior;  * 5 - Fornecimento e recebimento do pagamento concomitantes..</param>
         /// <param name="gRefNFSe">gRefNFSe.</param>
         /// <param name="tpEnteGov">Tipo de ente governamental  Para administração pública direta e suas autarquias e fundações:  * 1 - União;  * 2 - Estado;  * 3 - Distrito Federal;  * 4 - Município..</param>
-        /// <param name="indDest">A respeito do Destinatário dos serviços:  * 0 - O destinatário - o próprio tomador/adquirente identificado na NFS-e (tomador &#x3D; adquirente &#x3D; destinatário);  * 1 - O destinatário não - o próprio adquirente, podendo ser outra pessoa, física ou jurídica (ou equiparada), ou um estabelecimento diferente do indicado como tomador (tomador &#x3D; adquirente !&#x3D; destinatário). (required).</param>
+        /// <param name="indDest">&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;infDPS.indDest&#x60;*.  A respeito do Destinatário dos serviços:  * 0 - O destinatário - o próprio tomador/adquirente identificado na NFS-e (tomador &#x3D; adquirente &#x3D; destinatário);  * 1 - O destinatário não - o próprio adquirente, podendo ser outra pessoa, física ou jurídica (ou equiparada), ou um estabelecimento diferente do indicado como tomador (tomador &#x3D; adquirente !&#x3D; destinatário)..</param>
         /// <param name="dest">dest.</param>
         /// <param name="imovel">imovel.</param>
         /// <param name="bensMoveis">bensMoveis.</param>
+        /// <param name="condominios">condominios.</param>
         /// <param name="valores">valores (required).</param>
-        public RTCInfoIBSCBS(int? finNFSe = default(int?), int? indFinal = default(int?), string cIndOp = default(string), int? tpOper = default(int?), InfoRefNFSe gRefNFSe = default(InfoRefNFSe), int? tpEnteGov = default(int?), int? indDest = default(int?), RTCInfoDest dest = default(RTCInfoDest), RTCInfoImovel imovel = default(RTCInfoImovel), List<RTCInfoBensMoveis> bensMoveis = default(List<RTCInfoBensMoveis>), RTCInfoValoresIBSCBS valores = default(RTCInfoValoresIBSCBS))
+        public RTCInfoIBSCBS(int? finNFSe = default(int?), int? indFinal = default(int?), string cIndOp = default(string), int? tpOper = default(int?), InfoRefNFSe gRefNFSe = default(InfoRefNFSe), int? tpEnteGov = default(int?), int? indDest = default(int?), RTCInfoDest dest = default(RTCInfoDest), RTCInfoImovel imovel = default(RTCInfoImovel), List<RTCInfoBensMoveis> bensMoveis = default(List<RTCInfoBensMoveis>), RTCInfoCondominios condominios = default(RTCInfoCondominios), RTCInfoValoresIBSCBS valores = default(RTCInfoValoresIBSCBS))
         {
             // to ensure "indFinal" is required (not null)
             if (indFinal == null)
@@ -55,12 +56,6 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("indFinal is a required property for RTCInfoIBSCBS and cannot be null");
             }
             this.indFinal = indFinal;
-            // to ensure "indDest" is required (not null)
-            if (indDest == null)
-            {
-                throw new ArgumentNullException("indDest is a required property for RTCInfoIBSCBS and cannot be null");
-            }
-            this.indDest = indDest;
             // to ensure "valores" is required (not null)
             if (valores == null)
             {
@@ -72,9 +67,11 @@ namespace ACBrAPI.Sdk.Model
             this.tpOper = tpOper;
             this.gRefNFSe = gRefNFSe;
             this.tpEnteGov = tpEnteGov;
+            this.indDest = indDest;
             this.dest = dest;
             this.imovel = imovel;
             this.bensMoveis = bensMoveis;
+            this.condominios = condominios;
         }
 
         /// <summary>
@@ -119,10 +116,10 @@ namespace ACBrAPI.Sdk.Model
         public int? tpEnteGov { get; set; }
 
         /// <summary>
-        /// A respeito do Destinatário dos serviços:  * 0 - O destinatário - o próprio tomador/adquirente identificado na NFS-e (tomador &#x3D; adquirente &#x3D; destinatário);  * 1 - O destinatário não - o próprio adquirente, podendo ser outra pessoa, física ou jurídica (ou equiparada), ou um estabelecimento diferente do indicado como tomador (tomador &#x3D; adquirente !&#x3D; destinatário).
+        /// &#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;infDPS.indDest&#x60;*.  A respeito do Destinatário dos serviços:  * 0 - O destinatário - o próprio tomador/adquirente identificado na NFS-e (tomador &#x3D; adquirente &#x3D; destinatário);  * 1 - O destinatário não - o próprio adquirente, podendo ser outra pessoa, física ou jurídica (ou equiparada), ou um estabelecimento diferente do indicado como tomador (tomador &#x3D; adquirente !&#x3D; destinatário).
         /// </summary>
-        /// <value>A respeito do Destinatário dos serviços:  * 0 - O destinatário - o próprio tomador/adquirente identificado na NFS-e (tomador &#x3D; adquirente &#x3D; destinatário);  * 1 - O destinatário não - o próprio adquirente, podendo ser outra pessoa, física ou jurídica (ou equiparada), ou um estabelecimento diferente do indicado como tomador (tomador &#x3D; adquirente !&#x3D; destinatário).</value>
-        [DataMember(Name = "indDest", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>&#x60;Deprecated&#x60;    **Propriedade depreciada** a partir da NT 009 (leiaute 009.1.01).    *Utilize &#x60;infDPS.indDest&#x60;*.  A respeito do Destinatário dos serviços:  * 0 - O destinatário - o próprio tomador/adquirente identificado na NFS-e (tomador &#x3D; adquirente &#x3D; destinatário);  * 1 - O destinatário não - o próprio adquirente, podendo ser outra pessoa, física ou jurídica (ou equiparada), ou um estabelecimento diferente do indicado como tomador (tomador &#x3D; adquirente !&#x3D; destinatário).</value>
+        [DataMember(Name = "indDest", EmitDefaultValue = true)]
         public int? indDest { get; set; }
 
         /// <summary>
@@ -142,6 +139,12 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         [DataMember(Name = "bensMoveis", EmitDefaultValue = false)]
         public List<RTCInfoBensMoveis> bensMoveis { get; set; }
+
+        /// <summary>
+        /// Gets or Sets condominios
+        /// </summary>
+        [DataMember(Name = "condominios", EmitDefaultValue = false)]
+        public RTCInfoCondominios condominios { get; set; }
 
         /// <summary>
         /// Gets or Sets valores
@@ -167,6 +170,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  dest: ").Append(dest).Append("\n");
             sb.Append("  imovel: ").Append(imovel).Append("\n");
             sb.Append("  bensMoveis: ").Append(bensMoveis).Append("\n");
+            sb.Append("  condominios: ").Append(condominios).Append("\n");
             sb.Append("  valores: ").Append(valores).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -255,6 +259,11 @@ namespace ACBrAPI.Sdk.Model
                     this.bensMoveis.SequenceEqual(input.bensMoveis)
                 ) && 
                 (
+                    this.condominios == input.condominios ||
+                    (this.condominios != null &&
+                    this.condominios.Equals(input.condominios))
+                ) && 
+                (
                     this.valores == input.valores ||
                     (this.valores != null &&
                     this.valores.Equals(input.valores))
@@ -309,6 +318,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.bensMoveis != null)
                 {
                     hashCode = (hashCode * 59) + this.bensMoveis.GetHashCode();
+                }
+                if (this.condominios != null)
+                {
+                    hashCode = (hashCode * 59) + this.condominios.GetHashCode();
                 }
                 if (this.valores != null)
                 {

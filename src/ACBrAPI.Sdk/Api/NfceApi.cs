@@ -461,6 +461,29 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>ApiResponse of DfeSefazStatus</returns>
         ApiResponse<DfeSefazStatus> ConsultarStatusSefazNfceWithHttpInfo(string cpfCnpj, string autorizador = default(string));
         /// <summary>
+        /// Registrar evento da NFC-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        DfeEvento CriarEventoNfce(string id, NfePedidoEvento body);
+
+        /// <summary>
+        /// Registrar evento da NFC-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        ApiResponse<DfeEvento> CriarEventoNfceWithHttpInfo(string id, NfePedidoEvento body);
+        /// <summary>
         /// Emitir lote de NFC-e
         /// </summary>
         /// <remarks>
@@ -543,7 +566,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NFC-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -554,7 +577,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NFC-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -1182,6 +1205,31 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>Task of ApiResponse (DfeSefazStatus)</returns>
         System.Threading.Tasks.Task<ApiResponse<DfeSefazStatus>> ConsultarStatusSefazNfceWithHttpInfoAsync(string cpfCnpj, string autorizador = default(string), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
+        /// Registrar evento da NFC-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        System.Threading.Tasks.Task<DfeEvento> CriarEventoNfceAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Registrar evento da NFC-e
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DfeEvento>> CriarEventoNfceWithHttpInfoAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
         /// Emitir lote de NFC-e
         /// </summary>
         /// <remarks>
@@ -1270,7 +1318,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NFC-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -1282,7 +1330,7 @@ namespace ACBrAPI.Sdk.Api
         /// Inutilizar uma sequência de numeração de NFC-e
         /// </summary>
         /// <remarks>
-        /// **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </remarks>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -4393,6 +4441,149 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
+        /// Registrar evento da NFC-e Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        public DfeEvento CriarEventoNfce(string id, NfePedidoEvento body)
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = CriarEventoNfceWithHttpInfo(id, body);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento da NFC-e Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        public ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> CriarEventoNfceWithHttpInfo(string id, NfePedidoEvento body)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfceApi->CriarEventoNfce");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling NfceApi->CriarEventoNfce");
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DfeEvento>("/nfce/{id}/eventos", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoNfce", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento da NFC-e Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        public async System.Threading.Tasks.Task<DfeEvento> CriarEventoNfceAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = await CriarEventoNfceWithHttpInfoAsync(id, body, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento da NFC-e Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (&#x60;tipo_evento&#x60;) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota &#x60;POST /nfe/{id}/eventos&#x60;.    Os campos de controle do evento (&#x60;nSeqEvento&#x60;, &#x60;dhEvento&#x60;, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;110001&#x60; | Cancelamento de Evento (da vinculação de pagamento) | &#x60;cancelamento_evento&#x60; |  | &#x60;110300&#x60; | Vinculação de Pagamento | &#x60;vinculacao_pagamento&#x60; |  | &#x60;110750&#x60; | Conciliação Financeira (ECONF) | &#x60;conciliacao_financeira&#x60; |  | &#x60;110751&#x60; | Cancelamento da Conciliação Financeira | &#x60;cancelamento_evento&#x60; |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Para cancelar a NFC-e, continue usando a rota &#x60;POST /nfce/{id}/cancelamento&#x60;.    Após o registro, o evento pode ser consultado em &#x60;GET /nfce/eventos/{id}&#x60;, e seu XML e PDF baixados em &#x60;GET /nfce/eventos/{id}/xml&#x60; e &#x60;GET /nfce/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">ID único da NFC-e gerado pela API.</param>
+        /// <param name="body">Contém o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        public async System.Threading.Tasks.Task<ACBrAPI.Sdk.Client.ApiResponse<DfeEvento>> CriarEventoNfceWithHttpInfoAsync(string id, NfePedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling NfceApi->CriarEventoNfce");
+
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling NfceApi->CriarEventoNfce");
+
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", ACBrAPI.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DfeEvento>("/nfce/{id}/eventos", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoNfce", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Emitir lote de NFC-e **Informações adicionais**:  - Consumo: 1 unidade por NFC-e.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4870,7 +5061,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NFC-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NFC-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -4882,7 +5073,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NFC-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NFC-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -4932,7 +5123,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NFC-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NFC-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -4945,7 +5136,7 @@ namespace ACBrAPI.Sdk.Api
         }
 
         /// <summary>
-        /// Inutilizar uma sequência de numeração de NFC-e **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// Inutilizar uma sequência de numeração de NFC-e **Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo &#x60;mensagem&#x60;.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
         /// </summary>
         /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
