@@ -144,6 +144,8 @@ catch (ApiException e)
 
 Baixar PDF do cancelamento
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 ```csharp
 using System.Collections.Generic;
@@ -239,6 +241,8 @@ catch (ApiException e)
 > FileParameter BaixarPdfEventoNfce (string id)
 
 Baixar PDF do evento
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 ```csharp
@@ -336,6 +340,8 @@ catch (ApiException e)
 
 Baixar PDF da inutilização
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 ```csharp
 using System.Collections.Generic;
@@ -431,6 +437,8 @@ catch (ApiException e)
 > FileParameter BaixarPdfNfce (string id, bool? logotipo = null, bool? nomeFantasia = null, string mensagemRodape = null, bool? resumido = null, bool? qrcodeLateral = null, int? largura = null, string margem = null)
 
 Baixar PDF do DANFCE
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 ```csharp

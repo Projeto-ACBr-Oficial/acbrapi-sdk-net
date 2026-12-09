@@ -33,6 +33,8 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 
 Baixar PDF do cancelamento
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 ```csharp
 using System.Collections.Generic;
@@ -129,6 +131,8 @@ catch (ApiException e)
 
 Baixar PDF da carta de correção
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 ```csharp
 using System.Collections.Generic;
@@ -224,6 +228,8 @@ catch (ApiException e)
 > FileParameter BaixarPdfCte (string id, bool? logotipo = null)
 
 Baixar PDF do DACTE
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 ```csharp
@@ -322,6 +328,8 @@ catch (ApiException e)
 > FileParameter BaixarPdfEventoCte (string id)
 
 Baixar PDF do evento
+
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
 
 ### Exemplo
 ```csharp

@@ -40,7 +40,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="vDescCondIncond">vDescCondIncond.</param>
         /// <param name="vAjusteBC">vAjusteBC.</param>
         /// <param name="vDedRed">vDedRed.</param>
-        /// <param name="trib">trib (required).</param>
+        /// <param name="trib">trib.</param>
         public InfoValores(VServPrest vServPrest = default(VServPrest), VDescCondIncond vDescCondIncond = default(VDescCondIncond), InfoAjusteBC vAjusteBC = default(InfoAjusteBC), InfoDedRed vDedRed = default(InfoDedRed), InfoTributacao trib = default(InfoTributacao))
         {
             // to ensure "vServPrest" is required (not null)
@@ -49,15 +49,10 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("vServPrest is a required property for InfoValores and cannot be null");
             }
             this.vServPrest = vServPrest;
-            // to ensure "trib" is required (not null)
-            if (trib == null)
-            {
-                throw new ArgumentNullException("trib is a required property for InfoValores and cannot be null");
-            }
-            this.trib = trib;
             this.vDescCondIncond = vDescCondIncond;
             this.vAjusteBC = vAjusteBC;
             this.vDedRed = vDedRed;
+            this.trib = trib;
         }
 
         /// <summary>
@@ -87,7 +82,7 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Gets or Sets trib
         /// </summary>
-        [DataMember(Name = "trib", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "trib", EmitDefaultValue = false)]
         public InfoTributacao trib { get; set; }
 
         /// <summary>

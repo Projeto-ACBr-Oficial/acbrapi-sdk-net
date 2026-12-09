@@ -9,7 +9,7 @@ Nome | Tipo | Descrição | Comentários
 **vDescCondIncond** | [**VDescCondIncond**](VDescCondIncond.md) |  | [optional] 
 **vAjusteBC** | [**InfoAjusteBC**](InfoAjusteBC.md) |  | [optional] 
 **vDedRed** | [**InfoDedRed**](InfoDedRed.md) |  | [optional] 
-**trib** | [**InfoTributacao**](InfoTributacao.md) |  | 
+**trib** | [**InfoTributacao**](InfoTributacao.md) |  | [optional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à lista de API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

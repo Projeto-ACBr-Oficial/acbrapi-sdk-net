@@ -37,9 +37,9 @@ namespace ACBrAPI.Sdk.Model
         /// Initializes a new instance of the <see cref="RTCDescontoCondominio" /> class.
         /// </summary>
         /// <param name="tpDesconto">Tipo do desconto:  * 1 - Desconto Incondicionado  * 2 - Desconto Condicionado (required).</param>
-        /// <param name="vDesconto">Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado. (required).</param>
         /// <param name="xTpDesconto">Descrição do tipo do desconto aplicado pelo Condomínio. (required).</param>
-        public RTCDescontoCondominio(int? tpDesconto = default(int?), decimal? vDesconto = default(decimal?), string xTpDesconto = default(string))
+        /// <param name="vDesconto">Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado. (required).</param>
+        public RTCDescontoCondominio(int? tpDesconto = default(int?), string xTpDesconto = default(string), decimal? vDesconto = default(decimal?))
         {
             // to ensure "tpDesconto" is required (not null)
             if (tpDesconto == null)
@@ -47,18 +47,18 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("tpDesconto is a required property for RTCDescontoCondominio and cannot be null");
             }
             this.tpDesconto = tpDesconto;
-            // to ensure "vDesconto" is required (not null)
-            if (vDesconto == null)
-            {
-                throw new ArgumentNullException("vDesconto is a required property for RTCDescontoCondominio and cannot be null");
-            }
-            this.vDesconto = vDesconto;
             // to ensure "xTpDesconto" is required (not null)
             if (xTpDesconto == null)
             {
                 throw new ArgumentNullException("xTpDesconto is a required property for RTCDescontoCondominio and cannot be null");
             }
             this.xTpDesconto = xTpDesconto;
+            // to ensure "vDesconto" is required (not null)
+            if (vDesconto == null)
+            {
+                throw new ArgumentNullException("vDesconto is a required property for RTCDescontoCondominio and cannot be null");
+            }
+            this.vDesconto = vDesconto;
         }
 
         /// <summary>
@@ -69,18 +69,18 @@ namespace ACBrAPI.Sdk.Model
         public int? tpDesconto { get; set; }
 
         /// <summary>
-        /// Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.
-        /// </summary>
-        /// <value>Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.</value>
-        [DataMember(Name = "vDesconto", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? vDesconto { get; set; }
-
-        /// <summary>
         /// Descrição do tipo do desconto aplicado pelo Condomínio.
         /// </summary>
         /// <value>Descrição do tipo do desconto aplicado pelo Condomínio.</value>
         [DataMember(Name = "xTpDesconto", IsRequired = true, EmitDefaultValue = true)]
         public string xTpDesconto { get; set; }
+
+        /// <summary>
+        /// Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.
+        /// </summary>
+        /// <value>Valor do desconto em R$.  Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.</value>
+        [DataMember(Name = "vDesconto", IsRequired = true, EmitDefaultValue = true)]
+        public decimal? vDesconto { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -91,8 +91,8 @@ namespace ACBrAPI.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class RTCDescontoCondominio {\n");
             sb.Append("  tpDesconto: ").Append(tpDesconto).Append("\n");
-            sb.Append("  vDesconto: ").Append(vDesconto).Append("\n");
             sb.Append("  xTpDesconto: ").Append(xTpDesconto).Append("\n");
+            sb.Append("  vDesconto: ").Append(vDesconto).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -134,14 +134,14 @@ namespace ACBrAPI.Sdk.Model
                     this.tpDesconto.Equals(input.tpDesconto))
                 ) && 
                 (
-                    this.vDesconto == input.vDesconto ||
-                    (this.vDesconto != null &&
-                    this.vDesconto.Equals(input.vDesconto))
-                ) && 
-                (
                     this.xTpDesconto == input.xTpDesconto ||
                     (this.xTpDesconto != null &&
                     this.xTpDesconto.Equals(input.xTpDesconto))
+                ) && 
+                (
+                    this.vDesconto == input.vDesconto ||
+                    (this.vDesconto != null &&
+                    this.vDesconto.Equals(input.vDesconto))
                 );
         }
 
@@ -158,13 +158,13 @@ namespace ACBrAPI.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.tpDesconto.GetHashCode();
                 }
-                if (this.vDesconto != null)
-                {
-                    hashCode = (hashCode * 59) + this.vDesconto.GetHashCode();
-                }
                 if (this.xTpDesconto != null)
                 {
                     hashCode = (hashCode * 59) + this.xTpDesconto.GetHashCode();
+                }
+                if (this.vDesconto != null)
+                {
+                    hashCode = (hashCode * 59) + this.vDesconto.GetHashCode();
                 }
                 return hashCode;
             }
@@ -177,12 +177,6 @@ namespace ACBrAPI.Sdk.Model
         /// <returns>Validation Result</returns>
         public IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> Validate(ValidationContext validationContext)
         {
-            // vDesconto (decimal?) minimum
-            if (this.vDesconto < (decimal?)0)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vDesconto, must be a value greater than or equal to 0.", new [] { "vDesconto" });
-            }
-
             // xTpDesconto (string) maxLength
             if (this.xTpDesconto != null && this.xTpDesconto.Length > 150)
             {
@@ -193,6 +187,12 @@ namespace ACBrAPI.Sdk.Model
             if (this.xTpDesconto != null && this.xTpDesconto.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for xTpDesconto, length must be greater than 1.", new [] { "xTpDesconto" });
+            }
+
+            // vDesconto (decimal?) minimum
+            if (this.vDesconto < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for vDesconto, must be a value greater than or equal to 0.", new [] { "vDesconto" });
             }
 
             yield break;

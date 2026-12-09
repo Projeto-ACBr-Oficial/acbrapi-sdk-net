@@ -11,7 +11,7 @@ info:
     \ de corpo**\r\n- `grant_type=client_credentials&client_id=SEU_CLIENT_ID&client_secret=SEU_CLIENT_SECRET&scope=empresa%20nfe`\r\
     \n\r\n**Uso do token nas requisições**\r\n- `Authorization: Bearer SEU_ACCESS_TOKEN`"
   title: ACBr API
-  version: 3.1.20
+  version: 3.1.21
 servers:
 - url: https://prod.acbr.api.br/
 security:
@@ -361,6 +361,8 @@ paths:
       - Cte
   /cte/eventos/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfEventoCte
       parameters:
       - description: ID único do evento gerado pela API.
@@ -531,6 +533,8 @@ paths:
       x-codegen-request-body-name: body
   /cte/{id}/cancelamento/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCancelamentoCte
       parameters:
       - description: ID único do CT-e gerado pela API.
@@ -624,6 +628,8 @@ paths:
       x-codegen-request-body-name: body
   /cte/{id}/carta-correcao/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCartaCorrecaoCte
       parameters:
       - description: ID único do CT-e gerado pela API.
@@ -713,6 +719,8 @@ paths:
       x-codegen-request-body-name: body
   /cte/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCte
       parameters:
       - description: ID único do CT-e gerado pela API.
@@ -957,6 +965,8 @@ paths:
       - CteOs
   /cteos/eventos/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfEventoCteOs
       parameters:
       - description: ID único do evento gerado pela API.
@@ -1105,6 +1115,8 @@ paths:
       x-codegen-request-body-name: body
   /cteos/{id}/cancelamento/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCancelamentoCteOs
       parameters:
       - description: ID único do CT-e OS gerado pela API.
@@ -1198,6 +1210,8 @@ paths:
       x-codegen-request-body-name: body
   /cteos/{id}/carta-correcao/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCartaCorrecaoCteOs
       parameters:
       - description: ID único do CT-e OS gerado pela API.
@@ -1281,6 +1295,8 @@ paths:
       x-codegen-request-body-name: body
   /cteos/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCteOs
       parameters:
       - description: ID único do CT-e OS gerado pela API.
@@ -1629,6 +1645,8 @@ paths:
       - Dce
   /dce/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfDce
       parameters:
       - description: ID único da DC-e gerado pela API.
@@ -2029,7 +2047,9 @@ paths:
   /distribuicao/nfe/documentos/{id}/pdf:
     get:
       description: "Utilize esse endpoint para obter o PDF do documento.\r\n\r\nSchemas\
-        \ suportados:\r\n* procNFe_v4.00.xsd"
+        \ suportados:\r\n* procNFe_v4.00.xsd\r\n\r\n**Informações adicionais**:\r\n\
+        - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisiç\
+        ão."
       operationId: BaixarPdfDocumentoDistribuicaoNfe
       parameters:
       - description: ID único do documento gerado pela API.
@@ -3260,6 +3280,8 @@ paths:
       - Mdfe
   /mdfe/eventos/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfEventoMdfe
       parameters:
       - description: ID único do evento gerado pela API.
@@ -3529,6 +3551,8 @@ paths:
       x-codegen-request-body-name: body
   /mdfe/{id}/cancelamento/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCancelamentoMdfe
       parameters:
       - description: ID único do MDF-e gerado pela API.
@@ -3621,6 +3645,8 @@ paths:
       x-codegen-request-body-name: body
   /mdfe/{id}/encerramento/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfEncerramentoMdfe
       parameters:
       - description: ID único do MDF-e gerado pela API.
@@ -3771,6 +3797,8 @@ paths:
       x-codegen-request-body-name: body
   /mdfe/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfMdfe
       parameters:
       - description: ID único do MDF-e gerado pela API.
@@ -4061,6 +4089,8 @@ paths:
       - Nfce
   /nfce/eventos/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfEventoNfce
       parameters:
       - description: ID único do evento gerado pela API.
@@ -4153,6 +4183,8 @@ paths:
       - Nfce
   /nfce/inutilizacoes/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfInutilizacaoNfce
       parameters:
       - description: ID único do evento gerado pela API.
@@ -4531,6 +4563,8 @@ paths:
       x-codegen-request-body-name: body
   /nfce/{id}/cancelamento/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCancelamentoNfce
       parameters:
       - description: ID único da NFC-e gerado pela API.
@@ -4771,6 +4805,8 @@ paths:
       x-codegen-request-body-name: body
   /nfce/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfNfce
       parameters:
       - description: ID único da NFC-e gerado pela API.
@@ -5313,6 +5349,8 @@ paths:
       x-codegen-request-body-name: body
   /nfcom/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfNfcom
       parameters:
       - description: ID único da NFCom gerado pela API.
@@ -5627,6 +5665,8 @@ paths:
       - Nfe
   /nfe/eventos/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfEventoNfe
       parameters:
       - description: ID único do evento gerado pela API.
@@ -5719,6 +5759,8 @@ paths:
       - Nfe
   /nfe/inutilizacoes/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfInutilizacaoNfe
       parameters:
       - description: ID único do evento gerado pela API.
@@ -6095,6 +6137,8 @@ paths:
       x-codegen-request-body-name: body
   /nfe/{id}/cancelamento/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCancelamentoNfe
       parameters:
       - description: ID único da NF-e gerado pela API.
@@ -6189,6 +6233,8 @@ paths:
       x-codegen-request-body-name: body
   /nfe/{id}/carta-correcao/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfCartaCorrecaoNfe
       parameters:
       - description: ID único da NF-e gerado pela API.
@@ -6395,6 +6441,8 @@ paths:
       x-codegen-request-body-name: body
   /nfe/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfNfe
       parameters:
       - description: ID único da NF-e gerado pela API.
@@ -7029,6 +7077,8 @@ paths:
       - Nfse
   /nfse/{id}/pdf:
     get:
+      description: "**Informações adicionais**:\r\n- Consumo: Primeira requisição\
+        \ isenta, posteriores 0,1 unidade por requisição."
       operationId: BaixarPdfNfse
       parameters:
       - description: ID único da NFS-e gerado pela API.
@@ -21799,7 +21849,6 @@ components:
         trib:
           $ref: '#/components/schemas/InfoTributacao'
       required:
-      - trib
       - vServPrest
       type: object
     VServPrest:
@@ -24462,7 +24511,7 @@ components:
         gAjusteBCLocImoveis:
           items:
             $ref: '#/components/schemas/RTCValoresBCImoveis'
-          maxItems: 1000
+          maxItems: 10
           type: array
       type: object
     EnderImovel:
@@ -24823,6 +24872,12 @@ components:
             \ - Desconto Condicionado"
           nullable: true
           type: integer
+        xTpDesconto:
+          description: Descrição do tipo do desconto aplicado pelo Condomínio.
+          maxLength: 150
+          minLength: 1
+          nullable: true
+          type: string
         vDesconto:
           description: "Valor do desconto em R$.\r\nOs valores informados em vDesconto\
             \ devem corresponder aos valores de vDescIncond e vDescCond, conforme\
@@ -24830,12 +24885,6 @@ components:
           minimum: 0
           nullable: true
           type: number
-        xTpDesconto:
-          description: Descrição do tipo do desconto aplicado pelo Condomínio.
-          maxLength: 150
-          minLength: 1
-          nullable: true
-          type: string
       required:
       - tpDesconto
       - vDesconto

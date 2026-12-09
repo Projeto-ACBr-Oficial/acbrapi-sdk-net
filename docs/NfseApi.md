@@ -29,6 +29,8 @@ Todas as URIs relativas a *https://prod.acbr.api.br*
 
 Baixar PDF do DANFSE
 
+**Informações adicionais**:  - Consumo: Primeira requisição isenta, posteriores 0,1 unidade por requisição.
+
 ### Exemplo
 ```csharp
 using System.Collections.Generic;
