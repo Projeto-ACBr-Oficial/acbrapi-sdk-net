@@ -5,6 +5,7 @@
 Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
 **vBC** | **decimal?** | Valor do BC. | 
+**gRedBC** | [**NfeSefazGRedBC**](NfeSefazGRedBC.md) |  | [optional] 
 **gIBSUF** | [**NfeSefazGIBSUF**](NfeSefazGIBSUF.md) |  | 
 **gIBSMun** | [**NfeSefazGIBSMun**](NfeSefazGIBSMun.md) |  | 
 **vIBS** | **decimal?** | Valor do IBS. | 

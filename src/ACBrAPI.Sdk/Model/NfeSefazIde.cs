@@ -54,8 +54,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="cDV">Digito Verificador da Chave de Acesso da NF-e.    *Geramos automaticamente quando nenhum valor é informado.*.</param>
         /// <param name="tpAmb">Identificação do Ambiente:  * 1 - Produção  * 2 - Homologação.</param>
         /// <param name="finNFe">Finalidade da emissão da NF-e:  * 1 - NFe normal  * 2 - NFe complementar  * 3 - NFe de ajuste  * 4 - Devolução/Retorno  * 5 - Nota de crédito  * 6 - Nota de débito (required).</param>
-        /// <param name="tpNFDebito">Tipo de Nota de Débito..</param>
-        /// <param name="tpNFCredito">Tipo de Nota de Crédito..</param>
+        /// <param name="tpNFDebito">Tipo de Nota de Débito:  * 01 - Transferência de créditos para Cooperativas  * 02 - Anulação de Crédito por Saídas Imunes/Isentas  * 03 - Débitos de notas fiscais não processadas na apuração  * 04 - Multa e juros  * 05 - Transferência de crédito na sucessão  * 06 - Pagamento antecipado  * 07 - Perda em estoque (perecimento, perda, furto, roubo)  * 08 - Desenquadramento do SN  * 09 - Retorno por recusa parcial na entrega (emitida pelo destinatário)    Informar somente quando &#x60;finNFe&#x60; &#x3D; 6 (Nota de débito)..</param>
+        /// <param name="tpNFCredito">Tipo de Nota de Crédito:  * 01 - Multa e juros  * 02 - Apropriação de crédito presumido de IBS sobre o saldo devedor na ZFM (art. 450, § 1º, LC 214/25)  * 03 - Retorno por recusa na entrega ou por não localização do destinatário na tentativa de entrega  * 04 - Redução de valores ou quantidades  * 05 - Transferência de crédito na sucessão  * 06 - Retorno por recusa parcial na entrega    Informar somente quando &#x60;finNFe&#x60; &#x3D; 5 (Nota de crédito)..</param>
         /// <param name="indFinal">Indica operação com consumidor final:  * 0 - Não  * 1 - Consumidor Final (required).</param>
         /// <param name="indPres">Indicador de presença do comprador no estabelecimento comercial no momento da operação:  * 0 - Não se aplica (ex.: Nota Fiscal complementar ou de ajuste)  * 1 - Operação presencial  * 2 - Não presencial, internet  * 3 - Não presencial, teleatendimento  * 4 - NFC-e entrega em domicílio  * 5 - Operação presencial, fora do estabelecimento  * 9 - Não presencial, outros (required).</param>
         /// <param name="indIntermed">Indicador de intermediador/marketplace  * 0 - Operação sem intermediador (em site ou plataforma própria)  * 1 - Operação em site ou plataforma de terceiros (intermediadores/marketplace).</param>
@@ -305,16 +305,16 @@ namespace ACBrAPI.Sdk.Model
         public int? finNFe { get; set; }
 
         /// <summary>
-        /// Tipo de Nota de Débito.
+        /// Tipo de Nota de Débito:  * 01 - Transferência de créditos para Cooperativas  * 02 - Anulação de Crédito por Saídas Imunes/Isentas  * 03 - Débitos de notas fiscais não processadas na apuração  * 04 - Multa e juros  * 05 - Transferência de crédito na sucessão  * 06 - Pagamento antecipado  * 07 - Perda em estoque (perecimento, perda, furto, roubo)  * 08 - Desenquadramento do SN  * 09 - Retorno por recusa parcial na entrega (emitida pelo destinatário)    Informar somente quando &#x60;finNFe&#x60; &#x3D; 6 (Nota de débito).
         /// </summary>
-        /// <value>Tipo de Nota de Débito.</value>
+        /// <value>Tipo de Nota de Débito:  * 01 - Transferência de créditos para Cooperativas  * 02 - Anulação de Crédito por Saídas Imunes/Isentas  * 03 - Débitos de notas fiscais não processadas na apuração  * 04 - Multa e juros  * 05 - Transferência de crédito na sucessão  * 06 - Pagamento antecipado  * 07 - Perda em estoque (perecimento, perda, furto, roubo)  * 08 - Desenquadramento do SN  * 09 - Retorno por recusa parcial na entrega (emitida pelo destinatário)    Informar somente quando &#x60;finNFe&#x60; &#x3D; 6 (Nota de débito).</value>
         [DataMember(Name = "tpNFDebito", EmitDefaultValue = true)]
         public string tpNFDebito { get; set; }
 
         /// <summary>
-        /// Tipo de Nota de Crédito.
+        /// Tipo de Nota de Crédito:  * 01 - Multa e juros  * 02 - Apropriação de crédito presumido de IBS sobre o saldo devedor na ZFM (art. 450, § 1º, LC 214/25)  * 03 - Retorno por recusa na entrega ou por não localização do destinatário na tentativa de entrega  * 04 - Redução de valores ou quantidades  * 05 - Transferência de crédito na sucessão  * 06 - Retorno por recusa parcial na entrega    Informar somente quando &#x60;finNFe&#x60; &#x3D; 5 (Nota de crédito).
         /// </summary>
-        /// <value>Tipo de Nota de Crédito.</value>
+        /// <value>Tipo de Nota de Crédito:  * 01 - Multa e juros  * 02 - Apropriação de crédito presumido de IBS sobre o saldo devedor na ZFM (art. 450, § 1º, LC 214/25)  * 03 - Retorno por recusa na entrega ou por não localização do destinatário na tentativa de entrega  * 04 - Redução de valores ou quantidades  * 05 - Transferência de crédito na sucessão  * 06 - Retorno por recusa parcial na entrega    Informar somente quando &#x60;finNFe&#x60; &#x3D; 5 (Nota de crédito).</value>
         [DataMember(Name = "tpNFCredito", EmitDefaultValue = true)]
         public string tpNFCredito { get; set; }
 

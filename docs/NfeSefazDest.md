@@ -15,6 +15,8 @@ Nome | Tipo | Descrição | Comentários
 **ISUF** | **string** | Inscrição na SUFRAMA (Obrigatório nas operações com as áreas com benefícios de incentivos fiscais sob controle da SUFRAMA) PL_005d - 11/08/09 - alterado para aceitar 8 ou 9 dígitos. | [optional] 
 **IM** | **string** | Inscrição Municipal do tomador do serviço. | [optional] 
 **email** | **string** | Informar o e-mail do destinatário. O campo pode ser utilizado para informar o e-mail  de recepção da NF-e indicada pelo destinatário. | [optional] 
+**cCIBObra** | **string** | Código do CIB-Obras (Cadastro Imobiliário Brasileiro para Obras, do Sinter) ou número do CNO (Cadastro Nacional de Obras), com 12 caracteres. | [optional] 
+**gIdentificacaoAdicional** | [**NfeSefazIdentificacaoAdicional**](NfeSefazIdentificacaoAdicional.md) |  | [optional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à lista de API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

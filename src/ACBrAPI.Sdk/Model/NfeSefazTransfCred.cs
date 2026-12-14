@@ -36,10 +36,17 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="NfeSefazTransfCred" /> class.
         /// </summary>
+        /// <param name="competApur">Ano e mês referência do período de apuração (AAAA-MM).    Obrigatório a partir do PL_010i (NT 2025.002 v1.60). Informar período atual ou retroativo. (required).</param>
         /// <param name="vIBS">Valor do IBS a ser transferido. (required).</param>
         /// <param name="vCBS">Valor da CBS a ser transferida. (required).</param>
-        public NfeSefazTransfCred(decimal? vIBS = default(decimal?), decimal? vCBS = default(decimal?))
+        public NfeSefazTransfCred(string competApur = default(string), decimal? vIBS = default(decimal?), decimal? vCBS = default(decimal?))
         {
+            // to ensure "competApur" is required (not null)
+            if (competApur == null)
+            {
+                throw new ArgumentNullException("competApur is a required property for NfeSefazTransfCred and cannot be null");
+            }
+            this.competApur = competApur;
             // to ensure "vIBS" is required (not null)
             if (vIBS == null)
             {
@@ -53,6 +60,13 @@ namespace ACBrAPI.Sdk.Model
             }
             this.vCBS = vCBS;
         }
+
+        /// <summary>
+        /// Ano e mês referência do período de apuração (AAAA-MM).    Obrigatório a partir do PL_010i (NT 2025.002 v1.60). Informar período atual ou retroativo.
+        /// </summary>
+        /// <value>Ano e mês referência do período de apuração (AAAA-MM).    Obrigatório a partir do PL_010i (NT 2025.002 v1.60). Informar período atual ou retroativo.</value>
+        [DataMember(Name = "competApur", IsRequired = true, EmitDefaultValue = true)]
+        public string competApur { get; set; }
 
         /// <summary>
         /// Valor do IBS a ser transferido.
@@ -76,6 +90,7 @@ namespace ACBrAPI.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class NfeSefazTransfCred {\n");
+            sb.Append("  competApur: ").Append(competApur).Append("\n");
             sb.Append("  vIBS: ").Append(vIBS).Append("\n");
             sb.Append("  vCBS: ").Append(vCBS).Append("\n");
             sb.Append("}\n");
@@ -114,6 +129,11 @@ namespace ACBrAPI.Sdk.Model
             }
             return 
                 (
+                    this.competApur == input.competApur ||
+                    (this.competApur != null &&
+                    this.competApur.Equals(input.competApur))
+                ) && 
+                (
                     this.vIBS == input.vIBS ||
                     (this.vIBS != null &&
                     this.vIBS.Equals(input.vIBS))
@@ -134,6 +154,10 @@ namespace ACBrAPI.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.competApur != null)
+                {
+                    hashCode = (hashCode * 59) + this.competApur.GetHashCode();
+                }
                 if (this.vIBS != null)
                 {
                     hashCode = (hashCode * 59) + this.vIBS.GetHashCode();

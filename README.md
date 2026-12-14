@@ -3,8 +3,8 @@
 Biblioteca para uso da [ACBr API](https://www.acbr.api.br) com Microsoft .NET.
 Consultar também a [documentação oficial da ACBr API](https://dev.acbr.api.br/docs).
 
-- Versão da API: 3.1.21
-- Versão do SDK: 3.1.21
+- Versão da API: 3.1.22
+- Versão do SDK: 3.1.22
 
 <a name="frameworks-supported"></a>
 ## Frameworks suportadas
@@ -1004,6 +1004,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.NfeSefazDest](docs/NfeSefazDest.md)
  - [Model.NfeSefazDet](docs/NfeSefazDet.md)
  - [Model.NfeSefazDetExport](docs/NfeSefazDetExport.md)
+ - [Model.NfeSefazDetGPagAntecipado](docs/NfeSefazDetGPagAntecipado.md)
  - [Model.NfeSefazDetPag](docs/NfeSefazDetPag.md)
  - [Model.NfeSefazDevTrib](docs/NfeSefazDevTrib.md)
  - [Model.NfeSefazDif](docs/NfeSefazDif.md)
@@ -1012,7 +1013,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.NfeSefazEncerrante](docs/NfeSefazEncerrante.md)
  - [Model.NfeSefazEnderEmi](docs/NfeSefazEnderEmi.md)
  - [Model.NfeSefazEndereco](docs/NfeSefazEndereco.md)
- - [Model.NfeSefazEstornoCred](docs/NfeSefazEstornoCred.md)
+ - [Model.NfeSefazEstornoCredNFe](docs/NfeSefazEstornoCredNFe.md)
  - [Model.NfeSefazExportInd](docs/NfeSefazExportInd.md)
  - [Model.NfeSefazExporta](docs/NfeSefazExporta.md)
  - [Model.NfeSefazFat](docs/NfeSefazFat.md)
@@ -1029,6 +1030,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.NfeSefazGCBSMonoAdValoremGMonoReten](docs/NfeSefazGCBSMonoAdValoremGMonoReten.md)
  - [Model.NfeSefazGCBSMonoAdValoremGpBioDiferenca](docs/NfeSefazGCBSMonoAdValoremGpBioDiferenca.md)
  - [Model.NfeSefazGCBSSN](docs/NfeSefazGCBSSN.md)
+ - [Model.NfeSefazGContranotaPR](docs/NfeSefazGContranotaPR.md)
  - [Model.NfeSefazGCred](docs/NfeSefazGCred.md)
  - [Model.NfeSefazGEstornoCred](docs/NfeSefazGEstornoCred.md)
  - [Model.NfeSefazGIBS](docs/NfeSefazGIBS.md)
@@ -1049,6 +1051,8 @@ Classe | Método | Endpoint | Descrição
  - [Model.NfeSefazGMonoReten](docs/NfeSefazGMonoReten.md)
  - [Model.NfeSefazGPagAntecipado](docs/NfeSefazGPagAntecipado.md)
  - [Model.NfeSefazGPgto](docs/NfeSefazGPgto.md)
+ - [Model.NfeSefazGRedBC](docs/NfeSefazGRedBC.md)
+ - [Model.NfeSefazGRefNFe](docs/NfeSefazGRefNFe.md)
  - [Model.NfeSefazGTribSN](docs/NfeSefazGTribSN.md)
  - [Model.NfeSefazGpBioDiferenca](docs/NfeSefazGpBioDiferenca.md)
  - [Model.NfeSefazGuiaTransito](docs/NfeSefazGuiaTransito.md)
@@ -1087,6 +1091,8 @@ Classe | Método | Endpoint | Descrição
  - [Model.NfeSefazISSQNtot](docs/NfeSefazISSQNtot.md)
  - [Model.NfeSefazISTot](docs/NfeSefazISTot.md)
  - [Model.NfeSefazIde](docs/NfeSefazIde.md)
+ - [Model.NfeSefazIdentProd](docs/NfeSefazIdentProd.md)
+ - [Model.NfeSefazIdentificacaoAdicional](docs/NfeSefazIdentificacaoAdicional.md)
  - [Model.NfeSefazImposto](docs/NfeSefazImposto.md)
  - [Model.NfeSefazImpostoDevol](docs/NfeSefazImpostoDevol.md)
  - [Model.NfeSefazImpostoDevolIPI](docs/NfeSefazImpostoDevolIPI.md)

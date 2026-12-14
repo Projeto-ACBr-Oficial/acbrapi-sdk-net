@@ -23,7 +23,7 @@ using OpenAPIDateConverter = ACBrAPI.Sdk.Client.OpenAPIDateConverter;
 namespace ACBrAPI.Sdk.Model
 {
     /// <summary>
-    /// Referenciamento de item de outros DFe.
+    /// Referenciamento de item de outros DFe.  Informe como lista (até 99 itens). Por compatibilidade, um objeto único (formato anterior ao PL_010i) continua aceito e é tratado como lista de um item; esse formato está obsoleto.
     /// </summary>
     [DataContract(Name = "NfeSefazDFeReferenciado")]
     public partial class NfeSefazDFeReferenciado : IEquatable<NfeSefazDFeReferenciado>, IValidatableObject
@@ -38,7 +38,8 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         /// <param name="chaveAcesso">Chave de Acesso do DFe referenciado. (required).</param>
         /// <param name="nItem">Número do item do documento referenciado. Corresponde ao atributo nItem do elemento det do documento original..</param>
-        public NfeSefazDFeReferenciado(string chaveAcesso = default(string), int? nItem = default(int?))
+        /// <param name="indRefPerda">Indicador do tributo a ser estornado do DF-e referenciado:  * 1 - IBS/CBS  * 2 - ICMS  * 3 - IBS/CBS e ICMS.</param>
+        public NfeSefazDFeReferenciado(string chaveAcesso = default(string), int? nItem = default(int?), int? indRefPerda = default(int?))
         {
             // to ensure "chaveAcesso" is required (not null)
             if (chaveAcesso == null)
@@ -47,6 +48,7 @@ namespace ACBrAPI.Sdk.Model
             }
             this.chaveAcesso = chaveAcesso;
             this.nItem = nItem;
+            this.indRefPerda = indRefPerda;
         }
 
         /// <summary>
@@ -64,6 +66,13 @@ namespace ACBrAPI.Sdk.Model
         public int? nItem { get; set; }
 
         /// <summary>
+        /// Indicador do tributo a ser estornado do DF-e referenciado:  * 1 - IBS/CBS  * 2 - ICMS  * 3 - IBS/CBS e ICMS
+        /// </summary>
+        /// <value>Indicador do tributo a ser estornado do DF-e referenciado:  * 1 - IBS/CBS  * 2 - ICMS  * 3 - IBS/CBS e ICMS</value>
+        [DataMember(Name = "indRefPerda", EmitDefaultValue = true)]
+        public int? indRefPerda { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -73,6 +82,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("class NfeSefazDFeReferenciado {\n");
             sb.Append("  chaveAcesso: ").Append(chaveAcesso).Append("\n");
             sb.Append("  nItem: ").Append(nItem).Append("\n");
+            sb.Append("  indRefPerda: ").Append(indRefPerda).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -117,6 +127,11 @@ namespace ACBrAPI.Sdk.Model
                     this.nItem == input.nItem ||
                     (this.nItem != null &&
                     this.nItem.Equals(input.nItem))
+                ) && 
+                (
+                    this.indRefPerda == input.indRefPerda ||
+                    (this.indRefPerda != null &&
+                    this.indRefPerda.Equals(input.indRefPerda))
                 );
         }
 
@@ -136,6 +151,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.nItem != null)
                 {
                     hashCode = (hashCode * 59) + this.nItem.GetHashCode();
+                }
+                if (this.indRefPerda != null)
+                {
+                    hashCode = (hashCode * 59) + this.indRefPerda.GetHashCode();
                 }
                 return hashCode;
             }

@@ -43,7 +43,9 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="cRT">Código de Regime Tributário.  Este campo será obrigatoriamente preenchido com:  * 1 - Simples Nacional  * 2 - Simples Nacional - excesso de sublimite de receita bruta  * 3 - Regime Normal  * 4 - Simples Nacional - Microempreendedor individual - MEI    *Caso não seja informado, será utilizado o do cadastro da empresa.*.</param>
         /// <param name="tpRegimeIBSCBS">Tipo de Regime de Apuração do IBS e da CBS:  * 1 - Contribuinte do Simples Nacional (CRT&#x3D;1 ou 2) com opção pelo regime regular do IBS e da CBS  * 2 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;1-Simples Nacional\&quot; sem regime regular do IBS e da CBS  * 3 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo CRT&#x3D;\&quot;2-Simples Nacional, excesso sublimite de receita bruta\&quot; sem regime regular do IBS e da CBS  * 4 - Contribuinte do Regime Normal (CRT&#x3D;3) com opção pendente pelo Simples Nacional (CRT&#x3D;1 ou 2), com regime regular do IBS e da CBS.</param>
         /// <param name="iSUFEmit">Inscrição do emitente na Suframa..</param>
-        public NfeSefazEmit(string cNPJ = default(string), string cPF = default(string), string xNome = default(string), string xFant = default(string), NfeSefazEnderEmi enderEmit = default(NfeSefazEnderEmi), string iE = default(string), string iEST = default(string), string iM = default(string), string cNAE = default(string), int? cRT = default(int?), int? tpRegimeIBSCBS = default(int?), string iSUFEmit = default(string))
+        /// <param name="gIdentificacaoAdicional">gIdentificacaoAdicional.</param>
+        /// <param name="gContranotaPR">gContranotaPR.</param>
+        public NfeSefazEmit(string cNPJ = default(string), string cPF = default(string), string xNome = default(string), string xFant = default(string), NfeSefazEnderEmi enderEmit = default(NfeSefazEnderEmi), string iE = default(string), string iEST = default(string), string iM = default(string), string cNAE = default(string), int? cRT = default(int?), int? tpRegimeIBSCBS = default(int?), string iSUFEmit = default(string), NfeSefazIdentificacaoAdicional gIdentificacaoAdicional = default(NfeSefazIdentificacaoAdicional), NfeSefazGContranotaPR gContranotaPR = default(NfeSefazGContranotaPR))
         {
             this.CNPJ = cNPJ;
             this.CPF = cPF;
@@ -57,6 +59,8 @@ namespace ACBrAPI.Sdk.Model
             this.CRT = cRT;
             this.tpRegimeIBSCBS = tpRegimeIBSCBS;
             this.ISUFEmit = iSUFEmit;
+            this.gIdentificacaoAdicional = gIdentificacaoAdicional;
+            this.gContranotaPR = gContranotaPR;
         }
 
         /// <summary>
@@ -143,6 +147,18 @@ namespace ACBrAPI.Sdk.Model
         public string ISUFEmit { get; set; }
 
         /// <summary>
+        /// Gets or Sets gIdentificacaoAdicional
+        /// </summary>
+        [DataMember(Name = "gIdentificacaoAdicional", EmitDefaultValue = false)]
+        public NfeSefazIdentificacaoAdicional gIdentificacaoAdicional { get; set; }
+
+        /// <summary>
+        /// Gets or Sets gContranotaPR
+        /// </summary>
+        [DataMember(Name = "gContranotaPR", EmitDefaultValue = false)]
+        public NfeSefazGContranotaPR gContranotaPR { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -162,6 +178,8 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  CRT: ").Append(CRT).Append("\n");
             sb.Append("  tpRegimeIBSCBS: ").Append(tpRegimeIBSCBS).Append("\n");
             sb.Append("  ISUFEmit: ").Append(ISUFEmit).Append("\n");
+            sb.Append("  gIdentificacaoAdicional: ").Append(gIdentificacaoAdicional).Append("\n");
+            sb.Append("  gContranotaPR: ").Append(gContranotaPR).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -256,6 +274,16 @@ namespace ACBrAPI.Sdk.Model
                     this.ISUFEmit == input.ISUFEmit ||
                     (this.ISUFEmit != null &&
                     this.ISUFEmit.Equals(input.ISUFEmit))
+                ) && 
+                (
+                    this.gIdentificacaoAdicional == input.gIdentificacaoAdicional ||
+                    (this.gIdentificacaoAdicional != null &&
+                    this.gIdentificacaoAdicional.Equals(input.gIdentificacaoAdicional))
+                ) && 
+                (
+                    this.gContranotaPR == input.gContranotaPR ||
+                    (this.gContranotaPR != null &&
+                    this.gContranotaPR.Equals(input.gContranotaPR))
                 );
         }
 
@@ -315,6 +343,14 @@ namespace ACBrAPI.Sdk.Model
                 if (this.ISUFEmit != null)
                 {
                     hashCode = (hashCode * 59) + this.ISUFEmit.GetHashCode();
+                }
+                if (this.gIdentificacaoAdicional != null)
+                {
+                    hashCode = (hashCode * 59) + this.gIdentificacaoAdicional.GetHashCode();
+                }
+                if (this.gContranotaPR != null)
+                {
+                    hashCode = (hashCode * 59) + this.gContranotaPR.GetHashCode();
                 }
                 return hashCode;
             }

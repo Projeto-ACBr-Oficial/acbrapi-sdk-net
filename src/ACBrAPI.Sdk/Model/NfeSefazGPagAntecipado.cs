@@ -23,7 +23,7 @@ using OpenAPIDateConverter = ACBrAPI.Sdk.Client.OpenAPIDateConverter;
 namespace ACBrAPI.Sdk.Model
 {
     /// <summary>
-    /// Informado para abater as parcelas de antecipação de pagamento, conforme Art. 10. § 4º.
+    /// &#x60;Deprecated&#x60;    **Grupo depreciado** pela NT 2025.002 v1.60 (PL_010i).    *Utilize &#x60;det[].gPagAntecipado&#x60;*, informando as notas de antecipação de pagamento no item em que são abatidas.    O grupo ainda passa no schema, mas a SEFAZ vai rejeitá-lo:  * a partir de 22/03/2027, quando informado junto com o grupo do item (regra VD01-20, rejeição 1338);  * a partir de 26/04/2027, em qualquer caso (regra BC01-10, rejeição 1290).
     /// </summary>
     [DataContract(Name = "NfeSefazGPagAntecipado")]
     public partial class NfeSefazGPagAntecipado : IEquatable<NfeSefazGPagAntecipado>, IValidatableObject

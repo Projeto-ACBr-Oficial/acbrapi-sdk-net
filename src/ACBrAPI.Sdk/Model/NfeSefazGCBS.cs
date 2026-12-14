@@ -37,12 +37,13 @@ namespace ACBrAPI.Sdk.Model
         /// Initializes a new instance of the <see cref="NfeSefazGCBS" /> class.
         /// </summary>
         /// <param name="pCBS">Aliquota da CBS (em percentual). (required).</param>
+        /// <param name="indTransicao408">Indicador de que o fornecimento se enquadra na situação do Artigo 408 da LC 214/25 (fornecimento tributado pelo PIS e COFINS).    Informar 1 somente nesse caso; então o &#x60;pCBS&#x60; pode ser zero. Só na NF-e (modelo 55) com &#x60;finNFe&#x60; 1 (normal) ou 2 (complementar)..</param>
         /// <param name="gDif">gDif.</param>
         /// <param name="gDevTrib">gDevTrib.</param>
         /// <param name="gRed">gRed.</param>
         /// <param name="gALCZFMCBS">gALCZFMCBS.</param>
         /// <param name="vCBS">Valor da CBS. (required).</param>
-        public NfeSefazGCBS(decimal? pCBS = default(decimal?), NfeSefazDif gDif = default(NfeSefazDif), NfeSefazDevTrib gDevTrib = default(NfeSefazDevTrib), NfeSefazRed gRed = default(NfeSefazRed), NfeSefazALCZFMCBSNFe gALCZFMCBS = default(NfeSefazALCZFMCBSNFe), decimal? vCBS = default(decimal?))
+        public NfeSefazGCBS(decimal? pCBS = default(decimal?), int? indTransicao408 = default(int?), NfeSefazDif gDif = default(NfeSefazDif), NfeSefazDevTrib gDevTrib = default(NfeSefazDevTrib), NfeSefazRed gRed = default(NfeSefazRed), NfeSefazALCZFMCBSNFe gALCZFMCBS = default(NfeSefazALCZFMCBSNFe), decimal? vCBS = default(decimal?))
         {
             // to ensure "pCBS" is required (not null)
             if (pCBS == null)
@@ -56,6 +57,7 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("vCBS is a required property for NfeSefazGCBS and cannot be null");
             }
             this.vCBS = vCBS;
+            this.indTransicao408 = indTransicao408;
             this.gDif = gDif;
             this.gDevTrib = gDevTrib;
             this.gRed = gRed;
@@ -68,6 +70,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Aliquota da CBS (em percentual).</value>
         [DataMember(Name = "pCBS", IsRequired = true, EmitDefaultValue = true)]
         public decimal? pCBS { get; set; }
+
+        /// <summary>
+        /// Indicador de que o fornecimento se enquadra na situação do Artigo 408 da LC 214/25 (fornecimento tributado pelo PIS e COFINS).    Informar 1 somente nesse caso; então o &#x60;pCBS&#x60; pode ser zero. Só na NF-e (modelo 55) com &#x60;finNFe&#x60; 1 (normal) ou 2 (complementar).
+        /// </summary>
+        /// <value>Indicador de que o fornecimento se enquadra na situação do Artigo 408 da LC 214/25 (fornecimento tributado pelo PIS e COFINS).    Informar 1 somente nesse caso; então o &#x60;pCBS&#x60; pode ser zero. Só na NF-e (modelo 55) com &#x60;finNFe&#x60; 1 (normal) ou 2 (complementar).</value>
+        [DataMember(Name = "indTransicao408", EmitDefaultValue = true)]
+        public int? indTransicao408 { get; set; }
 
         /// <summary>
         /// Gets or Sets gDif
@@ -109,6 +118,7 @@ namespace ACBrAPI.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class NfeSefazGCBS {\n");
             sb.Append("  pCBS: ").Append(pCBS).Append("\n");
+            sb.Append("  indTransicao408: ").Append(indTransicao408).Append("\n");
             sb.Append("  gDif: ").Append(gDif).Append("\n");
             sb.Append("  gDevTrib: ").Append(gDevTrib).Append("\n");
             sb.Append("  gRed: ").Append(gRed).Append("\n");
@@ -155,6 +165,11 @@ namespace ACBrAPI.Sdk.Model
                     this.pCBS.Equals(input.pCBS))
                 ) && 
                 (
+                    this.indTransicao408 == input.indTransicao408 ||
+                    (this.indTransicao408 != null &&
+                    this.indTransicao408.Equals(input.indTransicao408))
+                ) && 
+                (
                     this.gDif == input.gDif ||
                     (this.gDif != null &&
                     this.gDif.Equals(input.gDif))
@@ -193,6 +208,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.pCBS != null)
                 {
                     hashCode = (hashCode * 59) + this.pCBS.GetHashCode();
+                }
+                if (this.indTransicao408 != null)
+                {
+                    hashCode = (hashCode * 59) + this.indTransicao408.GetHashCode();
                 }
                 if (this.gDif != null)
                 {

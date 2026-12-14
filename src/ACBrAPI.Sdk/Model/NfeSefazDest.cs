@@ -46,7 +46,9 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="iSUF">Inscrição na SUFRAMA (Obrigatório nas operações com as áreas com benefícios de incentivos fiscais sob controle da SUFRAMA) PL_005d - 11/08/09 - alterado para aceitar 8 ou 9 dígitos..</param>
         /// <param name="iM">Inscrição Municipal do tomador do serviço..</param>
         /// <param name="email">Informar o e-mail do destinatário. O campo pode ser utilizado para informar o e-mail  de recepção da NF-e indicada pelo destinatário..</param>
-        public NfeSefazDest(string cNPJ = default(string), string cPF = default(string), string idEstrangeiro = default(string), string xNome = default(string), NfeSefazEndereco enderDest = default(NfeSefazEndereco), int? indIEDest = default(int?), string iE = default(string), string iSUF = default(string), string iM = default(string), string email = default(string))
+        /// <param name="cCIBObra">Código do CIB-Obras (Cadastro Imobiliário Brasileiro para Obras, do Sinter) ou número do CNO (Cadastro Nacional de Obras), com 12 caracteres..</param>
+        /// <param name="gIdentificacaoAdicional">gIdentificacaoAdicional.</param>
+        public NfeSefazDest(string cNPJ = default(string), string cPF = default(string), string idEstrangeiro = default(string), string xNome = default(string), NfeSefazEndereco enderDest = default(NfeSefazEndereco), int? indIEDest = default(int?), string iE = default(string), string iSUF = default(string), string iM = default(string), string email = default(string), string cCIBObra = default(string), NfeSefazIdentificacaoAdicional gIdentificacaoAdicional = default(NfeSefazIdentificacaoAdicional))
         {
             // to ensure "indIEDest" is required (not null)
             if (indIEDest == null)
@@ -63,6 +65,8 @@ namespace ACBrAPI.Sdk.Model
             this.ISUF = iSUF;
             this.IM = iM;
             this.email = email;
+            this.cCIBObra = cCIBObra;
+            this.gIdentificacaoAdicional = gIdentificacaoAdicional;
         }
 
         /// <summary>
@@ -135,6 +139,19 @@ namespace ACBrAPI.Sdk.Model
         public string email { get; set; }
 
         /// <summary>
+        /// Código do CIB-Obras (Cadastro Imobiliário Brasileiro para Obras, do Sinter) ou número do CNO (Cadastro Nacional de Obras), com 12 caracteres.
+        /// </summary>
+        /// <value>Código do CIB-Obras (Cadastro Imobiliário Brasileiro para Obras, do Sinter) ou número do CNO (Cadastro Nacional de Obras), com 12 caracteres.</value>
+        [DataMember(Name = "cCIBObra", EmitDefaultValue = true)]
+        public string cCIBObra { get; set; }
+
+        /// <summary>
+        /// Gets or Sets gIdentificacaoAdicional
+        /// </summary>
+        [DataMember(Name = "gIdentificacaoAdicional", EmitDefaultValue = false)]
+        public NfeSefazIdentificacaoAdicional gIdentificacaoAdicional { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -152,6 +169,8 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  ISUF: ").Append(ISUF).Append("\n");
             sb.Append("  IM: ").Append(IM).Append("\n");
             sb.Append("  email: ").Append(email).Append("\n");
+            sb.Append("  cCIBObra: ").Append(cCIBObra).Append("\n");
+            sb.Append("  gIdentificacaoAdicional: ").Append(gIdentificacaoAdicional).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -236,6 +255,16 @@ namespace ACBrAPI.Sdk.Model
                     this.email == input.email ||
                     (this.email != null &&
                     this.email.Equals(input.email))
+                ) && 
+                (
+                    this.cCIBObra == input.cCIBObra ||
+                    (this.cCIBObra != null &&
+                    this.cCIBObra.Equals(input.cCIBObra))
+                ) && 
+                (
+                    this.gIdentificacaoAdicional == input.gIdentificacaoAdicional ||
+                    (this.gIdentificacaoAdicional != null &&
+                    this.gIdentificacaoAdicional.Equals(input.gIdentificacaoAdicional))
                 );
         }
 
@@ -287,6 +316,14 @@ namespace ACBrAPI.Sdk.Model
                 if (this.email != null)
                 {
                     hashCode = (hashCode * 59) + this.email.GetHashCode();
+                }
+                if (this.cCIBObra != null)
+                {
+                    hashCode = (hashCode * 59) + this.cCIBObra.GetHashCode();
+                }
+                if (this.gIdentificacaoAdicional != null)
+                {
+                    hashCode = (hashCode * 59) + this.gIdentificacaoAdicional.GetHashCode();
                 }
                 return hashCode;
             }
@@ -351,6 +388,12 @@ namespace ACBrAPI.Sdk.Model
             if (this.email != null && this.email.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for email, length must be greater than 1.", new [] { "email" });
+            }
+
+            // cCIBObra (string) maxLength
+            if (this.cCIBObra != null && this.cCIBObra.Length > 12)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for cCIBObra, length must be less than 12.", new [] { "cCIBObra" });
             }
 
             yield break;

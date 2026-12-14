@@ -38,7 +38,7 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         /// <param name="cST">Código Situação Tributária do IBS/CBS. (required).</param>
         /// <param name="cClassTrib">cClassTrib.</param>
-        /// <param name="indDoacao">Indica se a operação é de doação..</param>
+        /// <param name="indDoacao">Indica se a operação é de doação ou amostra grátis..</param>
         /// <param name="gIBSCBS">gIBSCBS.</param>
         /// <param name="gIBSCBSMono">gIBSCBSMono.</param>
         /// <param name="gTransfCred">gTransfCred.</param>
@@ -47,7 +47,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="gEstornoCred">gEstornoCred.</param>
         /// <param name="gCredPresOper">gCredPresOper.</param>
         /// <param name="gCredPresIBSZFM">gCredPresIBSZFM.</param>
-        public NfeSefazTribNFe(string cST = default(string), string cClassTrib = default(string), int? indDoacao = default(int?), NfeSefazCIBSNFe gIBSCBS = default(NfeSefazCIBSNFe), NfeSefazMonofasia gIBSCBSMono = default(NfeSefazMonofasia), NfeSefazTransfCred gTransfCred = default(NfeSefazTransfCred), NfeSefazAjusteCompet gAjusteCompet = default(NfeSefazAjusteCompet), NfeSefazTribSN gTribSN = default(NfeSefazTribSN), NfeSefazEstornoCred gEstornoCred = default(NfeSefazEstornoCred), NfeSefazCredPresOper gCredPresOper = default(NfeSefazCredPresOper), NfeSefazCredPresIBSZFM gCredPresIBSZFM = default(NfeSefazCredPresIBSZFM))
+        public NfeSefazTribNFe(string cST = default(string), string cClassTrib = default(string), int? indDoacao = default(int?), NfeSefazCIBSNFe gIBSCBS = default(NfeSefazCIBSNFe), NfeSefazMonofasia gIBSCBSMono = default(NfeSefazMonofasia), NfeSefazTransfCred gTransfCred = default(NfeSefazTransfCred), NfeSefazAjusteCompet gAjusteCompet = default(NfeSefazAjusteCompet), NfeSefazTribSN gTribSN = default(NfeSefazTribSN), NfeSefazEstornoCredNFe gEstornoCred = default(NfeSefazEstornoCredNFe), NfeSefazCredPresOper gCredPresOper = default(NfeSefazCredPresOper), NfeSefazCredPresIBSZFM gCredPresIBSZFM = default(NfeSefazCredPresIBSZFM))
         {
             // to ensure "cST" is required (not null)
             if (cST == null)
@@ -81,9 +81,9 @@ namespace ACBrAPI.Sdk.Model
         public string cClassTrib { get; set; }
 
         /// <summary>
-        /// Indica se a operação é de doação.
+        /// Indica se a operação é de doação ou amostra grátis.
         /// </summary>
-        /// <value>Indica se a operação é de doação.</value>
+        /// <value>Indica se a operação é de doação ou amostra grátis.</value>
         [DataMember(Name = "indDoacao", EmitDefaultValue = true)]
         public int? indDoacao { get; set; }
 
@@ -121,7 +121,7 @@ namespace ACBrAPI.Sdk.Model
         /// Gets or Sets gEstornoCred
         /// </summary>
         [DataMember(Name = "gEstornoCred", EmitDefaultValue = false)]
-        public NfeSefazEstornoCred gEstornoCred { get; set; }
+        public NfeSefazEstornoCredNFe gEstornoCred { get; set; }
 
         /// <summary>
         /// Gets or Sets gCredPresOper

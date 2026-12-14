@@ -7,7 +7,7 @@ Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
 **pCredPres** | **decimal?** | Percentual do Crédito Presumido. | 
 **vCredPres** | **decimal?** | Valor do Crédito Presumido. | [optional] 
-**vCredPresCondSus** | **decimal?** | Valor do Crédito Presumido Condição Suspensiva, preencher apenas para cCredPres que possui indicação de Condição Suspensiva. | [optional] 
+**vCredPresCondSus** | **decimal?** | Valor do Crédito Presumido Condição Suspensiva.  Preencher somente quando cCredPres&#x3D;04 e tpNF&#x3D;0-Entrada. | [optional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à lista de API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

@@ -44,7 +44,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="obsItem">obsItem.</param>
         /// <param name="vItem">Valor total do Item, correspondente à sua participação no total da nota. A soma dos itens deverá corresponder ao total da nota..</param>
         /// <param name="dFeReferenciado">dFeReferenciado.</param>
-        public NfeSefazDet(int? nItem = default(int?), NfeSefazProd prod = default(NfeSefazProd), NfeSefazImposto imposto = default(NfeSefazImposto), NfeSefazImpostoDevol impostoDevol = default(NfeSefazImpostoDevol), string infAdProd = default(string), NfeSefazObsItem obsItem = default(NfeSefazObsItem), decimal? vItem = default(decimal?), NfeSefazDFeReferenciado dFeReferenciado = default(NfeSefazDFeReferenciado))
+        /// <param name="gPagAntecipado">gPagAntecipado.</param>
+        public NfeSefazDet(int? nItem = default(int?), NfeSefazProd prod = default(NfeSefazProd), NfeSefazImposto imposto = default(NfeSefazImposto), NfeSefazImpostoDevol impostoDevol = default(NfeSefazImpostoDevol), string infAdProd = default(string), NfeSefazObsItem obsItem = default(NfeSefazObsItem), decimal? vItem = default(decimal?), List<NfeSefazDFeReferenciado> dFeReferenciado = default(List<NfeSefazDFeReferenciado>), NfeSefazDetGPagAntecipado gPagAntecipado = default(NfeSefazDetGPagAntecipado))
         {
             // to ensure "nItem" is required (not null)
             if (nItem == null)
@@ -69,6 +70,7 @@ namespace ACBrAPI.Sdk.Model
             this.obsItem = obsItem;
             this.vItem = vItem;
             this.DFeReferenciado = dFeReferenciado;
+            this.gPagAntecipado = gPagAntecipado;
         }
 
         /// <summary>
@@ -120,7 +122,13 @@ namespace ACBrAPI.Sdk.Model
         /// Gets or Sets DFeReferenciado
         /// </summary>
         [DataMember(Name = "DFeReferenciado", EmitDefaultValue = false)]
-        public NfeSefazDFeReferenciado DFeReferenciado { get; set; }
+        public List<NfeSefazDFeReferenciado> DFeReferenciado { get; set; }
+
+        /// <summary>
+        /// Gets or Sets gPagAntecipado
+        /// </summary>
+        [DataMember(Name = "gPagAntecipado", EmitDefaultValue = false)]
+        public NfeSefazDetGPagAntecipado gPagAntecipado { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -138,6 +146,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  obsItem: ").Append(obsItem).Append("\n");
             sb.Append("  vItem: ").Append(vItem).Append("\n");
             sb.Append("  DFeReferenciado: ").Append(DFeReferenciado).Append("\n");
+            sb.Append("  gPagAntecipado: ").Append(gPagAntecipado).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -210,8 +219,14 @@ namespace ACBrAPI.Sdk.Model
                 ) && 
                 (
                     this.DFeReferenciado == input.DFeReferenciado ||
-                    (this.DFeReferenciado != null &&
-                    this.DFeReferenciado.Equals(input.DFeReferenciado))
+                    this.DFeReferenciado != null &&
+                    input.DFeReferenciado != null &&
+                    this.DFeReferenciado.SequenceEqual(input.DFeReferenciado)
+                ) && 
+                (
+                    this.gPagAntecipado == input.gPagAntecipado ||
+                    (this.gPagAntecipado != null &&
+                    this.gPagAntecipado.Equals(input.gPagAntecipado))
                 );
         }
 
@@ -255,6 +270,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.DFeReferenciado != null)
                 {
                     hashCode = (hashCode * 59) + this.DFeReferenciado.GetHashCode();
+                }
+                if (this.gPagAntecipado != null)
+                {
+                    hashCode = (hashCode * 59) + this.gPagAntecipado.GetHashCode();
                 }
                 return hashCode;
             }

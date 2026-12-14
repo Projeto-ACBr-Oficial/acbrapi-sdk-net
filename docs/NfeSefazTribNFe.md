@@ -7,13 +7,13 @@ Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
 **CST** | **string** | Código Situação Tributária do IBS/CBS. | 
 **cClassTrib** | **string** |  | [optional] 
-**indDoacao** | **int?** | Indica se a operação é de doação. | [optional] 
+**indDoacao** | **int?** | Indica se a operação é de doação ou amostra grátis. | [optional] 
 **gIBSCBS** | [**NfeSefazCIBSNFe**](NfeSefazCIBSNFe.md) |  | [optional] 
 **gIBSCBSMono** | [**NfeSefazMonofasia**](NfeSefazMonofasia.md) |  | [optional] 
 **gTransfCred** | [**NfeSefazTransfCred**](NfeSefazTransfCred.md) |  | [optional] 
 **gAjusteCompet** | [**NfeSefazAjusteCompet**](NfeSefazAjusteCompet.md) |  | [optional] 
 **gTribSN** | [**NfeSefazTribSN**](NfeSefazTribSN.md) |  | [optional] 
-**gEstornoCred** | [**NfeSefazEstornoCred**](NfeSefazEstornoCred.md) |  | [optional] 
+**gEstornoCred** | [**NfeSefazEstornoCredNFe**](NfeSefazEstornoCredNFe.md) |  | [optional] 
 **gCredPresOper** | [**NfeSefazCredPresOper**](NfeSefazCredPresOper.md) |  | [optional] 
 **gCredPresIBSZFM** | [**NfeSefazCredPresIBSZFM**](NfeSefazCredPresIBSZFM.md) |  | [optional] 
 

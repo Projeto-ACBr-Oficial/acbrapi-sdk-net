@@ -37,13 +37,14 @@ namespace ACBrAPI.Sdk.Model
         /// Initializes a new instance of the <see cref="NfeSefazCIBSNFe" /> class.
         /// </summary>
         /// <param name="vBC">Valor do BC. (required).</param>
+        /// <param name="gRedBC">gRedBC.</param>
         /// <param name="gIBSUF">gIBSUF (required).</param>
         /// <param name="gIBSMun">gIBSMun (required).</param>
         /// <param name="vIBS">Valor do IBS. (required).</param>
         /// <param name="gCBS">gCBS (required).</param>
         /// <param name="gTribRegular">gTribRegular.</param>
         /// <param name="gTribCompraGov">gTribCompraGov.</param>
-        public NfeSefazCIBSNFe(decimal? vBC = default(decimal?), NfeSefazGIBSUF gIBSUF = default(NfeSefazGIBSUF), NfeSefazGIBSMun gIBSMun = default(NfeSefazGIBSMun), decimal? vIBS = default(decimal?), NfeSefazGCBS gCBS = default(NfeSefazGCBS), NfeSefazTribRegular gTribRegular = default(NfeSefazTribRegular), NfeSefazTribCompraGov gTribCompraGov = default(NfeSefazTribCompraGov))
+        public NfeSefazCIBSNFe(decimal? vBC = default(decimal?), NfeSefazGRedBC gRedBC = default(NfeSefazGRedBC), NfeSefazGIBSUF gIBSUF = default(NfeSefazGIBSUF), NfeSefazGIBSMun gIBSMun = default(NfeSefazGIBSMun), decimal? vIBS = default(decimal?), NfeSefazGCBS gCBS = default(NfeSefazGCBS), NfeSefazTribRegular gTribRegular = default(NfeSefazTribRegular), NfeSefazTribCompraGov gTribCompraGov = default(NfeSefazTribCompraGov))
         {
             // to ensure "vBC" is required (not null)
             if (vBC == null)
@@ -75,6 +76,7 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("gCBS is a required property for NfeSefazCIBSNFe and cannot be null");
             }
             this.gCBS = gCBS;
+            this.gRedBC = gRedBC;
             this.gTribRegular = gTribRegular;
             this.gTribCompraGov = gTribCompraGov;
         }
@@ -85,6 +87,12 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Valor do BC.</value>
         [DataMember(Name = "vBC", IsRequired = true, EmitDefaultValue = true)]
         public decimal? vBC { get; set; }
+
+        /// <summary>
+        /// Gets or Sets gRedBC
+        /// </summary>
+        [DataMember(Name = "gRedBC", EmitDefaultValue = false)]
+        public NfeSefazGRedBC gRedBC { get; set; }
 
         /// <summary>
         /// Gets or Sets gIBSUF
@@ -132,6 +140,7 @@ namespace ACBrAPI.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class NfeSefazCIBSNFe {\n");
             sb.Append("  vBC: ").Append(vBC).Append("\n");
+            sb.Append("  gRedBC: ").Append(gRedBC).Append("\n");
             sb.Append("  gIBSUF: ").Append(gIBSUF).Append("\n");
             sb.Append("  gIBSMun: ").Append(gIBSMun).Append("\n");
             sb.Append("  vIBS: ").Append(vIBS).Append("\n");
@@ -179,6 +188,11 @@ namespace ACBrAPI.Sdk.Model
                     this.vBC.Equals(input.vBC))
                 ) && 
                 (
+                    this.gRedBC == input.gRedBC ||
+                    (this.gRedBC != null &&
+                    this.gRedBC.Equals(input.gRedBC))
+                ) && 
+                (
                     this.gIBSUF == input.gIBSUF ||
                     (this.gIBSUF != null &&
                     this.gIBSUF.Equals(input.gIBSUF))
@@ -222,6 +236,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.vBC != null)
                 {
                     hashCode = (hashCode * 59) + this.vBC.GetHashCode();
+                }
+                if (this.gRedBC != null)
+                {
+                    hashCode = (hashCode * 59) + this.gRedBC.GetHashCode();
                 }
                 if (this.gIBSUF != null)
                 {

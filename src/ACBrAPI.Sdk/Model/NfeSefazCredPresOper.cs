@@ -38,9 +38,10 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         /// <param name="vBCCredPres">Valor da Base de Cálculo do Crédito Presumido da Operação. (required).</param>
         /// <param name="cCredPres">Código de Classificação do Crédito Presumido do IBS e da CBS. (required).</param>
+        /// <param name="xDecPag">Declaração de Pagamento ao Fornecedor. Preencher quando exigido pelo indicador &#x60;indDecPag&#x60; da tabela &#x60;cCredPres&#x60; (Anexo IV da NT 2025.002).    Só são aceitos os dois textos abaixo, exatamente como estão (com ou sem acentuação):  * \&quot;Declaro, para fins de apropriação do crédito presumido solicitado, relativo à operação registrada no documento fiscal eletrônico: I - já ter efetuado o pagamento integral do valor da operação ao fornecedor, nos termos do art. 126, § 5º, II, da Lei Complementar nº 214, de 16 de janeiro de 2025; II - estar ciente de que a prestação de declaração falsa sujeita-me às penalidades administrativas e sanções penais previstas na legislação, sem prejuízo do estorno do crédito indevidamente apropriado com os acréscimos legais.\&quot;  * \&quot;Declaro, para fins de apropriacao do credito presumido solicitado, relativo a operacao registrada no documento fiscal eletronico: I - ja ter efetuado o pagamento integral do valor da operacao ao fornecedor, nos termos do art. 126, paragrafo 5o, II, da Lei Complementar no 214, de 16 de janeiro de 2025; II - estar ciente de que a prestacao de declaracao falsa sujeita-me as penalidades administrativas e sancoes penais previstas na legislacao, sem prejuizo do estorno do credito indevidamente apropriado com os acrescimos legais.\&quot;.</param>
         /// <param name="gIBSCredPres">gIBSCredPres.</param>
         /// <param name="gCBSCredPres">gCBSCredPres.</param>
-        public NfeSefazCredPresOper(decimal? vBCCredPres = default(decimal?), string cCredPres = default(string), NfeSefazCredPres gIBSCredPres = default(NfeSefazCredPres), NfeSefazCredPres gCBSCredPres = default(NfeSefazCredPres))
+        public NfeSefazCredPresOper(decimal? vBCCredPres = default(decimal?), string cCredPres = default(string), string xDecPag = default(string), NfeSefazCredPres gIBSCredPres = default(NfeSefazCredPres), NfeSefazCredPres gCBSCredPres = default(NfeSefazCredPres))
         {
             // to ensure "vBCCredPres" is required (not null)
             if (vBCCredPres == null)
@@ -54,6 +55,7 @@ namespace ACBrAPI.Sdk.Model
                 throw new ArgumentNullException("cCredPres is a required property for NfeSefazCredPresOper and cannot be null");
             }
             this.cCredPres = cCredPres;
+            this.xDecPag = xDecPag;
             this.gIBSCredPres = gIBSCredPres;
             this.gCBSCredPres = gCBSCredPres;
         }
@@ -71,6 +73,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Código de Classificação do Crédito Presumido do IBS e da CBS.</value>
         [DataMember(Name = "cCredPres", IsRequired = true, EmitDefaultValue = true)]
         public string cCredPres { get; set; }
+
+        /// <summary>
+        /// Declaração de Pagamento ao Fornecedor. Preencher quando exigido pelo indicador &#x60;indDecPag&#x60; da tabela &#x60;cCredPres&#x60; (Anexo IV da NT 2025.002).    Só são aceitos os dois textos abaixo, exatamente como estão (com ou sem acentuação):  * \&quot;Declaro, para fins de apropriação do crédito presumido solicitado, relativo à operação registrada no documento fiscal eletrônico: I - já ter efetuado o pagamento integral do valor da operação ao fornecedor, nos termos do art. 126, § 5º, II, da Lei Complementar nº 214, de 16 de janeiro de 2025; II - estar ciente de que a prestação de declaração falsa sujeita-me às penalidades administrativas e sanções penais previstas na legislação, sem prejuízo do estorno do crédito indevidamente apropriado com os acréscimos legais.\&quot;  * \&quot;Declaro, para fins de apropriacao do credito presumido solicitado, relativo a operacao registrada no documento fiscal eletronico: I - ja ter efetuado o pagamento integral do valor da operacao ao fornecedor, nos termos do art. 126, paragrafo 5o, II, da Lei Complementar no 214, de 16 de janeiro de 2025; II - estar ciente de que a prestacao de declaracao falsa sujeita-me as penalidades administrativas e sancoes penais previstas na legislacao, sem prejuizo do estorno do credito indevidamente apropriado com os acrescimos legais.\&quot;
+        /// </summary>
+        /// <value>Declaração de Pagamento ao Fornecedor. Preencher quando exigido pelo indicador &#x60;indDecPag&#x60; da tabela &#x60;cCredPres&#x60; (Anexo IV da NT 2025.002).    Só são aceitos os dois textos abaixo, exatamente como estão (com ou sem acentuação):  * \&quot;Declaro, para fins de apropriação do crédito presumido solicitado, relativo à operação registrada no documento fiscal eletrônico: I - já ter efetuado o pagamento integral do valor da operação ao fornecedor, nos termos do art. 126, § 5º, II, da Lei Complementar nº 214, de 16 de janeiro de 2025; II - estar ciente de que a prestação de declaração falsa sujeita-me às penalidades administrativas e sanções penais previstas na legislação, sem prejuízo do estorno do crédito indevidamente apropriado com os acréscimos legais.\&quot;  * \&quot;Declaro, para fins de apropriacao do credito presumido solicitado, relativo a operacao registrada no documento fiscal eletronico: I - ja ter efetuado o pagamento integral do valor da operacao ao fornecedor, nos termos do art. 126, paragrafo 5o, II, da Lei Complementar no 214, de 16 de janeiro de 2025; II - estar ciente de que a prestacao de declaracao falsa sujeita-me as penalidades administrativas e sancoes penais previstas na legislacao, sem prejuizo do estorno do credito indevidamente apropriado com os acrescimos legais.\&quot;</value>
+        [DataMember(Name = "xDecPag", EmitDefaultValue = true)]
+        public string xDecPag { get; set; }
 
         /// <summary>
         /// Gets or Sets gIBSCredPres
@@ -94,6 +103,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("class NfeSefazCredPresOper {\n");
             sb.Append("  vBCCredPres: ").Append(vBCCredPres).Append("\n");
             sb.Append("  cCredPres: ").Append(cCredPres).Append("\n");
+            sb.Append("  xDecPag: ").Append(xDecPag).Append("\n");
             sb.Append("  gIBSCredPres: ").Append(gIBSCredPres).Append("\n");
             sb.Append("  gCBSCredPres: ").Append(gCBSCredPres).Append("\n");
             sb.Append("}\n");
@@ -142,6 +152,11 @@ namespace ACBrAPI.Sdk.Model
                     this.cCredPres.Equals(input.cCredPres))
                 ) && 
                 (
+                    this.xDecPag == input.xDecPag ||
+                    (this.xDecPag != null &&
+                    this.xDecPag.Equals(input.xDecPag))
+                ) && 
+                (
                     this.gIBSCredPres == input.gIBSCredPres ||
                     (this.gIBSCredPres != null &&
                     this.gIBSCredPres.Equals(input.gIBSCredPres))
@@ -169,6 +184,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.cCredPres != null)
                 {
                     hashCode = (hashCode * 59) + this.cCredPres.GetHashCode();
+                }
+                if (this.xDecPag != null)
+                {
+                    hashCode = (hashCode * 59) + this.xDecPag.GetHashCode();
                 }
                 if (this.gIBSCredPres != null)
                 {

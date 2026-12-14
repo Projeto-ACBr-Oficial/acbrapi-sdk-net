@@ -38,7 +38,7 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         /// <param name="pCredPres">Percentual do Crédito Presumido. (required).</param>
         /// <param name="vCredPres">Valor do Crédito Presumido..</param>
-        /// <param name="vCredPresCondSus">Valor do Crédito Presumido Condição Suspensiva, preencher apenas para cCredPres que possui indicação de Condição Suspensiva..</param>
+        /// <param name="vCredPresCondSus">Valor do Crédito Presumido Condição Suspensiva.  Preencher somente quando cCredPres&#x3D;04 e tpNF&#x3D;0-Entrada..</param>
         public NfeSefazCredPres(decimal? pCredPres = default(decimal?), decimal? vCredPres = default(decimal?), decimal? vCredPresCondSus = default(decimal?))
         {
             // to ensure "pCredPres" is required (not null)
@@ -66,9 +66,9 @@ namespace ACBrAPI.Sdk.Model
         public decimal? vCredPres { get; set; }
 
         /// <summary>
-        /// Valor do Crédito Presumido Condição Suspensiva, preencher apenas para cCredPres que possui indicação de Condição Suspensiva.
+        /// Valor do Crédito Presumido Condição Suspensiva.  Preencher somente quando cCredPres&#x3D;04 e tpNF&#x3D;0-Entrada.
         /// </summary>
-        /// <value>Valor do Crédito Presumido Condição Suspensiva, preencher apenas para cCredPres que possui indicação de Condição Suspensiva.</value>
+        /// <value>Valor do Crédito Presumido Condição Suspensiva.  Preencher somente quando cCredPres&#x3D;04 e tpNF&#x3D;0-Entrada.</value>
         [DataMember(Name = "vCredPresCondSus", EmitDefaultValue = true)]
         public decimal? vCredPresCondSus { get; set; }
 

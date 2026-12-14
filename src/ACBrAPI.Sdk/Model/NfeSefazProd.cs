@@ -49,6 +49,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="gCred">gCred.</param>
         /// <param name="tpCredPresIBSZFM">Classificação para subapuração do IBS na ZFM..</param>
         /// <param name="eXTIPI">Código EX TIPI (3 posições)..</param>
+        /// <param name="nDPI">Número do DPI - Demonstrativo de Produto Internado.    Formato &#x60;AAAANNNNNNNNNND&#x60;: ano de criação do demonstrativo, número sequencial e dígito verificador (módulo 11, como o da chave de acesso).    Somente NF-e (modelo 55); na NFC-e a SEFAZ rejeita. Exige o grupo do Imposto de Importação (&#x60;imposto.II&#x60;) no item..</param>
         /// <param name="cFOP">Cfop. (required).</param>
         /// <param name="uCom">Unidade comercial. (required).</param>
         /// <param name="qCom">Quantidade Comercial  do produto, alterado para aceitar de 0 a 4 casas decimais e 11 inteiros. (required).</param>
@@ -66,7 +67,7 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="vDesc">Valor do Desconto..</param>
         /// <param name="vOutro">Outras despesas acessórias..</param>
         /// <param name="indTot">Este campo deverá ser preenchido com:  * 0 - o valor do item (vProd) não compõe o valor total da NF-e (vProd)  * 1 - o valor do item (vProd) compõe o valor total da NF-e (vProd) (required).</param>
-        /// <param name="indBemMovelUsado">Indicador de fornecimento de bem móvel usado: 1-Bem Móvel Usado..</param>
+        /// <param name="indBemMovelUsado">Indicador de fornecimento de bem móvel usado:  * 1 - Aquisição ou revenda de Bem Móvel Usado: somente para aquisição ou fornecimento de bem móvel usado adquirido de pessoa física que não seja contribuinte ou que seja inscrita como MEI, nos termos do art. 171 da LC 214/25  * 2 - Venda de Bens de Capital Usados: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 406 da LC 214/25  * 3 - Revenda de Bens de Capital: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 407 da LC 214/25    A partir do PL_010i o valor 1 passou a cobrir aquisição **ou revenda** de bem móvel usado. Não permitido na NFC-e (modelo 65). Com 2 ou 3, informar o grupo &#x60;gRedBC&#x60; no &#x60;gIBSCBS&#x60; do item..</param>
         /// <param name="cAtivSN">Código de atividade do Simples Nacional:  * 01 - Revenda de mercadorias, venda de mercadorias industrializadas pelo contribuinte - Anexo I  * 02 - Operações com os demais bens materiais, sem incidência de ICMS - Anexo I  * 03 - Venda de mercadorias industrializadas pelo contribuinte, com industrialização incentivada na Zona Franca de Manaus - Anexo II  * 04 - Operações com os demais bens materiais, com industrialização incentivada na Zona Franca de Manaus, sem incidência de ICMS - Anexo II  * 90 - Operações não Tributáveis  Observação: informar somente quando o emitente for optante do Simples Nacional ou estiver com opção pendente..</param>
         /// <param name="dI">dI.</param>
         /// <param name="detExport">detExport.</param>
@@ -81,7 +82,8 @@ namespace ACBrAPI.Sdk.Model
         /// <param name="arma">arma.</param>
         /// <param name="comb">comb.</param>
         /// <param name="nRECOPI">Número do RECOPI..</param>
-        public NfeSefazProd(string cProd = default(string), string cEAN = default(string), string cBarra = default(string), string xProd = default(string), string nCM = default(string), List<string> nVE = default(List<string>), string cEST = default(string), string indEscala = default(string), string cNPJFab = default(string), string cBenef = default(string), List<NfeSefazGCred> gCred = default(List<NfeSefazGCred>), int? tpCredPresIBSZFM = default(int?), string eXTIPI = default(string), string cFOP = default(string), string uCom = default(string), decimal? qCom = default(decimal?), decimal? vUnCom = default(decimal?), decimal? vProd = default(decimal?), decimal? vUnComLiq = default(decimal?), decimal? vProdLiq = default(decimal?), string cEANTrib = default(string), string cBarraTrib = default(string), string uTrib = default(string), decimal? qTrib = default(decimal?), decimal? vUnTrib = default(decimal?), decimal? vFrete = default(decimal?), decimal? vSeg = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), int? indTot = default(int?), int? indBemMovelUsado = default(int?), string cAtivSN = default(string), List<NfeSefazDI> dI = default(List<NfeSefazDI>), List<NfeSefazDetExport> detExport = default(List<NfeSefazDetExport>), string xPed = default(string), int? nItemPed = default(int?), string nFCI = default(string), List<NfeSefazRastro> rastro = default(List<NfeSefazRastro>), NfeSefazInfProdNFF infProdNFF = default(NfeSefazInfProdNFF), NfeSefazInfProdEmb infProdEmb = default(NfeSefazInfProdEmb), NfeSefazVeicProd veicProd = default(NfeSefazVeicProd), NfeSefazMed med = default(NfeSefazMed), List<NfeSefazArma> arma = default(List<NfeSefazArma>), NfeSefazComb comb = default(NfeSefazComb), string nRECOPI = default(string))
+        /// <param name="identProd">identProd.</param>
+        public NfeSefazProd(string cProd = default(string), string cEAN = default(string), string cBarra = default(string), string xProd = default(string), string nCM = default(string), List<string> nVE = default(List<string>), string cEST = default(string), string indEscala = default(string), string cNPJFab = default(string), string cBenef = default(string), List<NfeSefazGCred> gCred = default(List<NfeSefazGCred>), int? tpCredPresIBSZFM = default(int?), string eXTIPI = default(string), string nDPI = default(string), string cFOP = default(string), string uCom = default(string), decimal? qCom = default(decimal?), decimal? vUnCom = default(decimal?), decimal? vProd = default(decimal?), decimal? vUnComLiq = default(decimal?), decimal? vProdLiq = default(decimal?), string cEANTrib = default(string), string cBarraTrib = default(string), string uTrib = default(string), decimal? qTrib = default(decimal?), decimal? vUnTrib = default(decimal?), decimal? vFrete = default(decimal?), decimal? vSeg = default(decimal?), decimal? vDesc = default(decimal?), decimal? vOutro = default(decimal?), int? indTot = default(int?), int? indBemMovelUsado = default(int?), string cAtivSN = default(string), List<NfeSefazDI> dI = default(List<NfeSefazDI>), List<NfeSefazDetExport> detExport = default(List<NfeSefazDetExport>), string xPed = default(string), int? nItemPed = default(int?), string nFCI = default(string), List<NfeSefazRastro> rastro = default(List<NfeSefazRastro>), NfeSefazInfProdNFF infProdNFF = default(NfeSefazInfProdNFF), NfeSefazInfProdEmb infProdEmb = default(NfeSefazInfProdEmb), NfeSefazVeicProd veicProd = default(NfeSefazVeicProd), NfeSefazMed med = default(NfeSefazMed), List<NfeSefazArma> arma = default(List<NfeSefazArma>), NfeSefazComb comb = default(NfeSefazComb), string nRECOPI = default(string), NfeSefazIdentProd identProd = default(NfeSefazIdentProd))
         {
             // to ensure "cProd" is required (not null)
             if (cProd == null)
@@ -176,6 +178,7 @@ namespace ACBrAPI.Sdk.Model
             this.gCred = gCred;
             this.tpCredPresIBSZFM = tpCredPresIBSZFM;
             this.EXTIPI = eXTIPI;
+            this.nDPI = nDPI;
             this.vUnComLiq = vUnComLiq;
             this.vProdLiq = vProdLiq;
             this.cBarraTrib = cBarraTrib;
@@ -198,6 +201,7 @@ namespace ACBrAPI.Sdk.Model
             this.arma = arma;
             this.comb = comb;
             this.nRECOPI = nRECOPI;
+            this.identProd = identProd;
         }
 
         /// <summary>
@@ -287,6 +291,13 @@ namespace ACBrAPI.Sdk.Model
         /// <value>Código EX TIPI (3 posições).</value>
         [DataMember(Name = "EXTIPI", EmitDefaultValue = true)]
         public string EXTIPI { get; set; }
+
+        /// <summary>
+        /// Número do DPI - Demonstrativo de Produto Internado.    Formato &#x60;AAAANNNNNNNNNND&#x60;: ano de criação do demonstrativo, número sequencial e dígito verificador (módulo 11, como o da chave de acesso).    Somente NF-e (modelo 55); na NFC-e a SEFAZ rejeita. Exige o grupo do Imposto de Importação (&#x60;imposto.II&#x60;) no item.
+        /// </summary>
+        /// <value>Número do DPI - Demonstrativo de Produto Internado.    Formato &#x60;AAAANNNNNNNNNND&#x60;: ano de criação do demonstrativo, número sequencial e dígito verificador (módulo 11, como o da chave de acesso).    Somente NF-e (modelo 55); na NFC-e a SEFAZ rejeita. Exige o grupo do Imposto de Importação (&#x60;imposto.II&#x60;) no item.</value>
+        [DataMember(Name = "nDPI", EmitDefaultValue = true)]
+        public string nDPI { get; set; }
 
         /// <summary>
         /// Cfop.
@@ -408,9 +419,9 @@ namespace ACBrAPI.Sdk.Model
         public int? indTot { get; set; }
 
         /// <summary>
-        /// Indicador de fornecimento de bem móvel usado: 1-Bem Móvel Usado.
+        /// Indicador de fornecimento de bem móvel usado:  * 1 - Aquisição ou revenda de Bem Móvel Usado: somente para aquisição ou fornecimento de bem móvel usado adquirido de pessoa física que não seja contribuinte ou que seja inscrita como MEI, nos termos do art. 171 da LC 214/25  * 2 - Venda de Bens de Capital Usados: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 406 da LC 214/25  * 3 - Revenda de Bens de Capital: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 407 da LC 214/25    A partir do PL_010i o valor 1 passou a cobrir aquisição **ou revenda** de bem móvel usado. Não permitido na NFC-e (modelo 65). Com 2 ou 3, informar o grupo &#x60;gRedBC&#x60; no &#x60;gIBSCBS&#x60; do item.
         /// </summary>
-        /// <value>Indicador de fornecimento de bem móvel usado: 1-Bem Móvel Usado.</value>
+        /// <value>Indicador de fornecimento de bem móvel usado:  * 1 - Aquisição ou revenda de Bem Móvel Usado: somente para aquisição ou fornecimento de bem móvel usado adquirido de pessoa física que não seja contribuinte ou que seja inscrita como MEI, nos termos do art. 171 da LC 214/25  * 2 - Venda de Bens de Capital Usados: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 406 da LC 214/25  * 3 - Revenda de Bens de Capital: máquinas, veículos e equipamentos usados adquiridos, nos termos do art. 407 da LC 214/25    A partir do PL_010i o valor 1 passou a cobrir aquisição **ou revenda** de bem móvel usado. Não permitido na NFC-e (modelo 65). Com 2 ou 3, informar o grupo &#x60;gRedBC&#x60; no &#x60;gIBSCBS&#x60; do item.</value>
         [DataMember(Name = "indBemMovelUsado", EmitDefaultValue = true)]
         public int? indBemMovelUsado { get; set; }
 
@@ -504,6 +515,12 @@ namespace ACBrAPI.Sdk.Model
         public string nRECOPI { get; set; }
 
         /// <summary>
+        /// Gets or Sets identProd
+        /// </summary>
+        [DataMember(Name = "identProd", EmitDefaultValue = false)]
+        public NfeSefazIdentProd identProd { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -524,6 +541,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  gCred: ").Append(gCred).Append("\n");
             sb.Append("  tpCredPresIBSZFM: ").Append(tpCredPresIBSZFM).Append("\n");
             sb.Append("  EXTIPI: ").Append(EXTIPI).Append("\n");
+            sb.Append("  nDPI: ").Append(nDPI).Append("\n");
             sb.Append("  CFOP: ").Append(CFOP).Append("\n");
             sb.Append("  uCom: ").Append(uCom).Append("\n");
             sb.Append("  qCom: ").Append(qCom).Append("\n");
@@ -556,6 +574,7 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  arma: ").Append(arma).Append("\n");
             sb.Append("  comb: ").Append(comb).Append("\n");
             sb.Append("  nRECOPI: ").Append(nRECOPI).Append("\n");
+            sb.Append("  identProd: ").Append(identProd).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -657,6 +676,11 @@ namespace ACBrAPI.Sdk.Model
                     this.EXTIPI == input.EXTIPI ||
                     (this.EXTIPI != null &&
                     this.EXTIPI.Equals(input.EXTIPI))
+                ) && 
+                (
+                    this.nDPI == input.nDPI ||
+                    (this.nDPI != null &&
+                    this.nDPI.Equals(input.nDPI))
                 ) && 
                 (
                     this.CFOP == input.CFOP ||
@@ -821,6 +845,11 @@ namespace ACBrAPI.Sdk.Model
                     this.nRECOPI == input.nRECOPI ||
                     (this.nRECOPI != null &&
                     this.nRECOPI.Equals(input.nRECOPI))
+                ) && 
+                (
+                    this.identProd == input.identProd ||
+                    (this.identProd != null &&
+                    this.identProd.Equals(input.identProd))
                 );
         }
 
@@ -884,6 +913,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.EXTIPI != null)
                 {
                     hashCode = (hashCode * 59) + this.EXTIPI.GetHashCode();
+                }
+                if (this.nDPI != null)
+                {
+                    hashCode = (hashCode * 59) + this.nDPI.GetHashCode();
                 }
                 if (this.CFOP != null)
                 {
@@ -1012,6 +1045,10 @@ namespace ACBrAPI.Sdk.Model
                 if (this.nRECOPI != null)
                 {
                     hashCode = (hashCode * 59) + this.nRECOPI.GetHashCode();
+                }
+                if (this.identProd != null)
+                {
+                    hashCode = (hashCode * 59) + this.identProd.GetHashCode();
                 }
                 return hashCode;
             }
