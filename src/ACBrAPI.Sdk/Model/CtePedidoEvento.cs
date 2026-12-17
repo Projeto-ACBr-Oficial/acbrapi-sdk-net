@@ -36,12 +36,14 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CtePedidoEvento" /> class.
         /// </summary>
-        /// <param name="tipoEvento">Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110160&#x60; - Registro Multimodal (grupo &#x60;registro_multimodal&#x60;)  * &#x60;110180&#x60; - Comprovante de Entrega do CT-e (grupo &#x60;comprovante_entrega&#x60;)  * &#x60;110181&#x60; - Cancelamento do Comprovante de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110190&#x60; - Insucesso na Entrega do CT-e (grupo &#x60;insucesso_entrega&#x60;)  * &#x60;110191&#x60; - Cancelamento do Insucesso de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;) (required).</param>
+        /// <param name="tipoEvento">Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110160&#x60; - Registro Multimodal (grupo &#x60;registro_multimodal&#x60;)  * &#x60;110180&#x60; - Comprovante de Entrega do CT-e (grupo &#x60;comprovante_entrega&#x60;)  * &#x60;110181&#x60; - Cancelamento do Comprovante de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110190&#x60; - Insucesso na Entrega do CT-e (grupo &#x60;insucesso_entrega&#x60;)  * &#x60;110191&#x60; - Cancelamento do Insucesso de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110300&#x60; - Vinculação de Pagamento (grupo &#x60;vinculacao_pagamento&#x60;)  * &#x60;110301&#x60; - Cancelamento da Vinculação de Pagamento (grupo &#x60;cancelamento_evento&#x60;) (required).</param>
         /// <param name="cancelamentoEvento">cancelamentoEvento.</param>
         /// <param name="insucessoEntrega">insucessoEntrega.</param>
         /// <param name="comprovanteEntrega">comprovanteEntrega.</param>
         /// <param name="registroMultimodal">registroMultimodal.</param>
-        public CtePedidoEvento(string tipoEvento = default(string), CteEventoCancelamento cancelamentoEvento = default(CteEventoCancelamento), CteEventoInsucessoEntrega insucessoEntrega = default(CteEventoInsucessoEntrega), CteEventoComprovanteEntrega comprovanteEntrega = default(CteEventoComprovanteEntrega), CteEventoRegistroMultimodal registroMultimodal = default(CteEventoRegistroMultimodal))
+        /// <param name="vinculacaoPagamento">vinculacaoPagamento.</param>
+        /// <param name="prestacaoDesacordo">prestacaoDesacordo.</param>
+        public CtePedidoEvento(string tipoEvento = default(string), CteEventoCancelamento cancelamentoEvento = default(CteEventoCancelamento), CteEventoInsucessoEntrega insucessoEntrega = default(CteEventoInsucessoEntrega), CteEventoComprovanteEntrega comprovanteEntrega = default(CteEventoComprovanteEntrega), CteEventoRegistroMultimodal registroMultimodal = default(CteEventoRegistroMultimodal), CteEventoVinculacaoPagamento vinculacaoPagamento = default(CteEventoVinculacaoPagamento), CteEventoPrestacaoDesacordo prestacaoDesacordo = default(CteEventoPrestacaoDesacordo))
         {
             // to ensure "tipoEvento" is required (not null)
             if (tipoEvento == null)
@@ -53,12 +55,14 @@ namespace ACBrAPI.Sdk.Model
             this.insucesso_entrega = insucessoEntrega;
             this.comprovante_entrega = comprovanteEntrega;
             this.registro_multimodal = registroMultimodal;
+            this.vinculacao_pagamento = vinculacaoPagamento;
+            this.prestacao_desacordo = prestacaoDesacordo;
         }
 
         /// <summary>
-        /// Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110160&#x60; - Registro Multimodal (grupo &#x60;registro_multimodal&#x60;)  * &#x60;110180&#x60; - Comprovante de Entrega do CT-e (grupo &#x60;comprovante_entrega&#x60;)  * &#x60;110181&#x60; - Cancelamento do Comprovante de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110190&#x60; - Insucesso na Entrega do CT-e (grupo &#x60;insucesso_entrega&#x60;)  * &#x60;110191&#x60; - Cancelamento do Insucesso de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)
+        /// Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110160&#x60; - Registro Multimodal (grupo &#x60;registro_multimodal&#x60;)  * &#x60;110180&#x60; - Comprovante de Entrega do CT-e (grupo &#x60;comprovante_entrega&#x60;)  * &#x60;110181&#x60; - Cancelamento do Comprovante de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110190&#x60; - Insucesso na Entrega do CT-e (grupo &#x60;insucesso_entrega&#x60;)  * &#x60;110191&#x60; - Cancelamento do Insucesso de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110300&#x60; - Vinculação de Pagamento (grupo &#x60;vinculacao_pagamento&#x60;)  * &#x60;110301&#x60; - Cancelamento da Vinculação de Pagamento (grupo &#x60;cancelamento_evento&#x60;)
         /// </summary>
-        /// <value>Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110160&#x60; - Registro Multimodal (grupo &#x60;registro_multimodal&#x60;)  * &#x60;110180&#x60; - Comprovante de Entrega do CT-e (grupo &#x60;comprovante_entrega&#x60;)  * &#x60;110181&#x60; - Cancelamento do Comprovante de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110190&#x60; - Insucesso na Entrega do CT-e (grupo &#x60;insucesso_entrega&#x60;)  * &#x60;110191&#x60; - Cancelamento do Insucesso de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)</value>
+        /// <value>Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110160&#x60; - Registro Multimodal (grupo &#x60;registro_multimodal&#x60;)  * &#x60;110180&#x60; - Comprovante de Entrega do CT-e (grupo &#x60;comprovante_entrega&#x60;)  * &#x60;110181&#x60; - Cancelamento do Comprovante de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110190&#x60; - Insucesso na Entrega do CT-e (grupo &#x60;insucesso_entrega&#x60;)  * &#x60;110191&#x60; - Cancelamento do Insucesso de Entrega do CT-e (grupo &#x60;cancelamento_evento&#x60;)  * &#x60;110300&#x60; - Vinculação de Pagamento (grupo &#x60;vinculacao_pagamento&#x60;)  * &#x60;110301&#x60; - Cancelamento da Vinculação de Pagamento (grupo &#x60;cancelamento_evento&#x60;)</value>
         [DataMember(Name = "tipo_evento", IsRequired = true, EmitDefaultValue = true)]
         public string tipo_evento { get; set; }
 
@@ -87,6 +91,18 @@ namespace ACBrAPI.Sdk.Model
         public CteEventoRegistroMultimodal registro_multimodal { get; set; }
 
         /// <summary>
+        /// Gets or Sets vinculacao_pagamento
+        /// </summary>
+        [DataMember(Name = "vinculacao_pagamento", EmitDefaultValue = false)]
+        public CteEventoVinculacaoPagamento vinculacao_pagamento { get; set; }
+
+        /// <summary>
+        /// Gets or Sets prestacao_desacordo
+        /// </summary>
+        [DataMember(Name = "prestacao_desacordo", EmitDefaultValue = false)]
+        public CteEventoPrestacaoDesacordo prestacao_desacordo { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -99,6 +115,8 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("  insucesso_entrega: ").Append(insucesso_entrega).Append("\n");
             sb.Append("  comprovante_entrega: ").Append(comprovante_entrega).Append("\n");
             sb.Append("  registro_multimodal: ").Append(registro_multimodal).Append("\n");
+            sb.Append("  vinculacao_pagamento: ").Append(vinculacao_pagamento).Append("\n");
+            sb.Append("  prestacao_desacordo: ").Append(prestacao_desacordo).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -158,6 +176,16 @@ namespace ACBrAPI.Sdk.Model
                     this.registro_multimodal == input.registro_multimodal ||
                     (this.registro_multimodal != null &&
                     this.registro_multimodal.Equals(input.registro_multimodal))
+                ) && 
+                (
+                    this.vinculacao_pagamento == input.vinculacao_pagamento ||
+                    (this.vinculacao_pagamento != null &&
+                    this.vinculacao_pagamento.Equals(input.vinculacao_pagamento))
+                ) && 
+                (
+                    this.prestacao_desacordo == input.prestacao_desacordo ||
+                    (this.prestacao_desacordo != null &&
+                    this.prestacao_desacordo.Equals(input.prestacao_desacordo))
                 );
         }
 
@@ -189,6 +217,14 @@ namespace ACBrAPI.Sdk.Model
                 if (this.registro_multimodal != null)
                 {
                     hashCode = (hashCode * 59) + this.registro_multimodal.GetHashCode();
+                }
+                if (this.vinculacao_pagamento != null)
+                {
+                    hashCode = (hashCode * 59) + this.vinculacao_pagamento.GetHashCode();
+                }
+                if (this.prestacao_desacordo != null)
+                {
+                    hashCode = (hashCode * 59) + this.prestacao_desacordo.GetHashCode();
                 }
                 return hashCode;
             }

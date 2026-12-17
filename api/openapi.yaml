@@ -11,7 +11,7 @@ info:
     \ de corpo**\r\n- `grant_type=client_credentials&client_id=SEU_CLIENT_ID&client_secret=SEU_CLIENT_SECRET&scope=empresa%20nfe`\r\
     \n\r\n**Uso do token nas requisições**\r\n- `Authorization: Bearer SEU_ACCESS_TOKEN`"
   title: ACBr API
-  version: 3.1.22
+  version: 3.1.23
 servers:
 - url: https://prod.acbr.api.br/
 security:
@@ -336,6 +336,40 @@ paths:
                 $ref: '#/components/schemas/Dfe'
           description: Successful response
       summary: Emitir CT-e
+      tags:
+      - Cte
+      x-codegen-request-body-name: body
+  /cte/eventos:
+    post:
+      description: "Registra na SEFAZ um evento do tomador do serviço em um CT-e emitido\
+        \ por terceiro, identificado pela chave de acesso (`chave_acesso`).\r\n\r\n\
+        O autor do evento é a empresa informada em `cpf_cnpj`, que precisa estar cadastrada\
+        \ com certificado digital. O ambiente é o da configuração de CT-e da empresa.\r\
+        \n\r\n**Eventos disponíveis**:\r\n\r\n| Código | Evento | Grupo |\r\n|--------|--------|-------|\r\
+        \n| `610110` | Prestação do Serviço em Desacordo | `prestacao_desacordo` |\r\
+        \n| `610111` | Cancelamento da Prestação do Serviço em Desacordo | `cancelamento_evento`\
+        \ |\r\n\r\nO cancelamento (`610111`) referencia o evento original pelo ID\
+        \ gerado pela API (`cancelamento_evento.evento_id`).\r\n\r\nApós o registro,\
+        \ o evento pode ser consultado em `GET /cte/eventos/{id}`, e o XML e o PDF\
+        \ baixados em `GET /cte/eventos/{id}/xml` e `GET /cte/eventos/{id}/pdf`.\r\
+        \n\r\n**Informações adicionais**:\r\n- Consumo: 1 unidade por requisição."
+      operationId: CriarEventoTomadorCte
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CtePedidoEventoTomador'
+        description: "Contém o tomador, a chave de acesso, o código e os dados do\
+          \ evento."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DfeEvento'
+          description: Successful response
+      summary: Registrar evento do tomador do CT-e
       tags:
       - Cte
       x-codegen-request-body-name: body
@@ -940,6 +974,40 @@ paths:
                 $ref: '#/components/schemas/Dfe'
           description: Successful response
       summary: Emitir CT-e OS
+      tags:
+      - CteOs
+      x-codegen-request-body-name: body
+  /cteos/eventos:
+    post:
+      description: "Registra na SEFAZ um evento do tomador do serviço em um CT-e OS\
+        \ emitido por terceiro, identificado pela chave de acesso (`chave_acesso`).\r\
+        \n\r\nO autor do evento é a empresa informada em `cpf_cnpj`, que precisa estar\
+        \ cadastrada com certificado digital. O ambiente é o da configuração de CT-e\
+        \ OS da empresa.\r\n\r\n**Eventos disponíveis**:\r\n\r\n| Código | Evento\
+        \ | Grupo |\r\n|--------|--------|-------|\r\n| `610110` | Prestação do Serviç\
+        o em Desacordo | `prestacao_desacordo` |\r\n| `610111` | Cancelamento da Prestaç\
+        ão do Serviço em Desacordo | `cancelamento_evento` |\r\n\r\nO cancelamento\
+        \ (`610111`) referencia o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`).\r\
+        \n\r\nApós o registro, o evento pode ser consultado em `GET /cteos/eventos/{id}`,\
+        \ e o XML e o PDF baixados em `GET /cteos/eventos/{id}/xml` e `GET /cteos/eventos/{id}/pdf`.\r\
+        \n\r\n**Informações adicionais**:\r\n- Consumo: 1 unidade por requisição."
+      operationId: CriarEventoTomadorCteOs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CteOsPedidoEventoTomador'
+        description: "Contém o tomador, a chave de acesso, o código e os dados do\
+          \ evento."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DfeEvento'
+          description: Successful response
+      summary: Registrar evento do tomador do CT-e OS
       tags:
       - CteOs
       x-codegen-request-body-name: body
@@ -11993,10 +12061,18 @@ components:
       properties:
         tipo_evento:
           description: "Código do evento (tag `tpEvento`):\r\n* `110170` - Informaç\
-            ões da GTV (grupo `gtv`)"
+            ões da GTV (grupo `gtv`)\r\n* `110300` - Vinculação de Pagamento (grupo\
+            \ `vinculacao_pagamento`)\r\n* `110301` - Cancelamento da Vinculação de\
+            \ Pagamento (grupo `cancelamento_evento`)"
           type: string
         gtv:
           $ref: '#/components/schemas/CteOsEventoGtv'
+        cancelamento_evento:
+          $ref: '#/components/schemas/CteOsEventoCancelamento'
+        vinculacao_pagamento:
+          $ref: '#/components/schemas/CteOsEventoVinculacaoPagamento'
+        prestacao_desacordo:
+          $ref: '#/components/schemas/CteOsEventoPrestacaoDesacordo'
       required:
       - tipo_evento
       type: object
@@ -12034,6 +12110,26 @@ components:
                 placa: ABC1D23
                 uf_veiculo: SP
                 rntrc: "12345678"
+        evento_110300:
+          summary: 110300 - Vinculação de Pagamento
+          description: "Autor: emitente. NT 2026.001 (Reforma Tributária).\r\n\r\n\
+            Vincula uma transação de pagamento ao CT-e OS já autorizado. Para desfazer\
+            \ a vinculação, use o evento `110301`."
+          value:
+            tipo_evento: "110300"
+            vinculacao_pagamento:
+              id_transacao: E1823612020261126153000000001
+              meio_pagamento: "17"
+              cnpj_recebedor: "11222333000181"
+              cnpj_base_psp: "18236120"
+        evento_110301:
+          summary: 110301 - Cancelamento da Vinculação de Pagamento
+          description: "Autor: emitente.\r\n\r\nCancela uma vinculação de pagamento\
+            \ (`110300`). Informe o ID do evento gerado pela API."
+          value:
+            tipo_evento: "110301"
+            cancelamento_evento:
+              evento_id: evt_5Kd7fH9jL1mP3qR5sT7uV9wX
     CteOsEventoGtv:
       properties:
         documentos:
@@ -12168,6 +12264,55 @@ components:
       - nome
       - uf
       type: object
+    CteOsEventoCancelamento:
+      properties:
+        evento_id:
+          description: "ID do evento a ser cancelado, gerado pela API."
+          type: string
+      required:
+      - evento_id
+      type: object
+    CteOsEventoVinculacaoPagamento:
+      properties:
+        id_transacao:
+          description: "Identificador da transação financeira, conforme a transaçã\
+            o de pagamento (atributo `idTransacao`)."
+          maxLength: 35
+          minLength: 2
+          nullable: true
+          type: string
+        meio_pagamento:
+          description: "Código do meio de pagamento, com 2 dígitos (tag `tpMeioPgto`),\
+            \ conforme a Tabela Nacional de Códigos de Meios de Pagamento (Informe\
+            \ Técnico 2026.001 dos DF-e)."
+          nullable: true
+          type: string
+        cnpj_recebedor:
+          description: CNPJ completo do recebedor do pagamento (tag `CNPJReceb`).
+          nullable: true
+          type: string
+        cnpj_base_psp:
+          description: CNPJ base (8 primeiras posições) da instituição financeira
+            ou de pagamento (tag `CNPJBasePSP`).
+          nullable: true
+          type: string
+      required:
+      - cnpj_base_psp
+      - cnpj_recebedor
+      - id_transacao
+      - meio_pagamento
+      type: object
+    CteOsEventoPrestacaoDesacordo:
+      properties:
+        observacao:
+          description: Observações do tomador sobre o desacordo (tag `xObs`).
+          maxLength: 255
+          minLength: 15
+          nullable: true
+          type: string
+      required:
+      - observacao
+      type: object
     DfeEvento:
       example:
         ambiente: homologacao
@@ -12240,6 +12385,60 @@ components:
         tipo_evento:
           type: string
       type: object
+    CteOsPedidoEventoTomador:
+      description: "Pedido de registro de evento do tomador do CT-e OS.\r\n\r\nInforme\
+        \ o código do evento em `tipo_evento` e preencha **somente** o grupo correspondente\
+        \ a ele."
+      example:
+        cpf_cnpj: "99888777000166"
+        chave_acesso: "35261211222333000181670010000001231123456780"
+        tipo_evento: "610110"
+        prestacao_desacordo:
+          observacao: Valor do frete cobrado em desacordo com o contratado.
+      properties:
+        cpf_cnpj:
+          description: "CPF ou CNPJ do tomador do serviço, autor do evento. A empresa\
+            \ precisa estar cadastrada, com certificado digital."
+          type: string
+        chave_acesso:
+          description: Chave de acesso do CT-e OS em que o tomador registra o evento.
+          type: string
+        tipo_evento:
+          description: "Código do evento (tag `tpEvento`):\r\n* `610110` - Prestaç\
+            ão do Serviço em Desacordo (grupo `prestacao_desacordo`)\r\n* `610111`\
+            \ - Cancelamento da Prestação do Serviço em Desacordo (grupo `cancelamento_evento`)"
+          type: string
+        prestacao_desacordo:
+          $ref: '#/components/schemas/CteOsEventoPrestacaoDesacordo'
+        cancelamento_evento:
+          $ref: '#/components/schemas/CteOsEventoCancelamento'
+      required:
+      - chave_acesso
+      - cpf_cnpj
+      - tipo_evento
+      type: object
+      x-examples:
+        evento_610110:
+          summary: 610110 - Prestação do Serviço em Desacordo
+          description: "Autor: tomador do serviço.\r\n\r\nRegistra o desacordo do\
+            \ tomador com o serviço prestado. A observação deve ter de 15 a 255 caracteres."
+          value:
+            cpf_cnpj: "99888777000166"
+            chave_acesso: "35261211222333000181670010000001231123456780"
+            tipo_evento: "610110"
+            prestacao_desacordo:
+              observacao: Valor do frete cobrado em desacordo com o contratado.
+        evento_610111:
+          summary: 610111 - Cancelamento da Prestação do Serviço em Desacordo
+          description: "Autor: tomador do serviço.\r\n\r\nCancela uma prestação do\
+            \ serviço em desacordo (`610110`). Informe o ID do evento gerado pela\
+            \ API."
+          value:
+            cpf_cnpj: "99888777000166"
+            chave_acesso: "35261211222333000181670010000001231123456780"
+            tipo_evento: "610111"
+            cancelamento_evento:
+              evento_id: evt_7Mf2gK4nP6qS8tV1wY3zA5bC
     DfeSincronizacao:
       example:
         codigo_status: 0
@@ -52616,7 +52815,9 @@ components:
             \ de Entrega do CT-e (grupo `comprovante_entrega`)\r\n* `110181` - Cancelamento\
             \ do Comprovante de Entrega do CT-e (grupo `cancelamento_evento`)\r\n\
             * `110190` - Insucesso na Entrega do CT-e (grupo `insucesso_entrega`)\r\
-            \n* `110191` - Cancelamento do Insucesso de Entrega do CT-e (grupo `cancelamento_evento`)"
+            \n* `110191` - Cancelamento do Insucesso de Entrega do CT-e (grupo `cancelamento_evento`)\r\
+            \n* `110300` - Vinculação de Pagamento (grupo `vinculacao_pagamento`)\r\
+            \n* `110301` - Cancelamento da Vinculação de Pagamento (grupo `cancelamento_evento`)"
           type: string
         cancelamento_evento:
           $ref: '#/components/schemas/CteEventoCancelamento'
@@ -52626,6 +52827,10 @@ components:
           $ref: '#/components/schemas/CteEventoComprovanteEntrega'
         registro_multimodal:
           $ref: '#/components/schemas/CteEventoRegistroMultimodal'
+        vinculacao_pagamento:
+          $ref: '#/components/schemas/CteEventoVinculacaoPagamento'
+        prestacao_desacordo:
+          $ref: '#/components/schemas/CteEventoPrestacaoDesacordo'
       required:
       - tipo_evento
       type: object
@@ -52688,6 +52893,26 @@ components:
             registro_multimodal:
               registro: Transbordo realizado no porto de Santos para o modal rodoviario
               numero_documento: "123456"
+        evento_110300:
+          summary: 110300 - Vinculação de Pagamento
+          description: "Autor: emitente. NT 2026.001 (Reforma Tributária). CT-e e\
+            \ CT-e Simplificado.\r\n\r\nVincula uma transação de pagamento ao CT-e\
+            \ já autorizado. Para desfazer a vinculação, use o evento `110301`."
+          value:
+            tipo_evento: "110300"
+            vinculacao_pagamento:
+              id_transacao: E1823612020261126153000000001
+              meio_pagamento: "17"
+              cnpj_recebedor: "11222333000181"
+              cnpj_base_psp: "18236120"
+        evento_110301:
+          summary: 110301 - Cancelamento da Vinculação de Pagamento
+          description: "Autor: emitente.\r\n\r\nCancela uma vinculação de pagamento\
+            \ (`110300`). Informe o ID do evento gerado pela API."
+          value:
+            tipo_evento: "110301"
+            cancelamento_evento:
+              evento_id: evt_5Kd7fH9jL1mP3qR5sT7uV9wX
     CteEventoCancelamento:
       properties:
         evento_id:
@@ -52835,6 +53060,101 @@ components:
       required:
       - registro
       type: object
+    CteEventoVinculacaoPagamento:
+      properties:
+        id_transacao:
+          description: "Identificador de transação financeira, conforme a transaçã\
+            o de pagamento (atributo `idTransacao`)."
+          maxLength: 35
+          minLength: 2
+          nullable: true
+          type: string
+        meio_pagamento:
+          description: "Código do meio de pagamento, com 2 dígitos (tag `tpMeioPgto`),\
+            \ conforme a\r\nTabela Nacional de Códigos de Meios de Pagamento (Informe\
+            \ Técnico 2026.001 dos DF-e)"
+          nullable: true
+          type: string
+        cnpj_recebedor:
+          description: CNPJ completo do recebedor do pagamento (tag `CNPJReceb`).
+          nullable: true
+          type: string
+        cnpj_base_psp:
+          description: CNPJ base (8 primeiras posições) da instituição financeira
+            ou de pagamento (tag `CNPJBasePSP`).
+          nullable: true
+          type: string
+      required:
+      - cnpj_base_psp
+      - cnpj_recebedor
+      - id_transacao
+      - meio_pagamento
+      type: object
+    CteEventoPrestacaoDesacordo:
+      properties:
+        observacao:
+          description: Observações do tomador sobre o desacordo (tag `xObs`).
+          maxLength: 255
+          minLength: 15
+          nullable: true
+          type: string
+      required:
+      - observacao
+      type: object
+    CtePedidoEventoTomador:
+      description: "Pedido de registro de evento do tomador do CT-e.\r\n\r\nInforme\
+        \ o código do evento em `tipo_evento` e preencha **somente** o grupo correspondente\
+        \ a ele."
+      example:
+        cpf_cnpj: "99888777000166"
+        chave_acesso: "35261211222333000181570010000001231123456788"
+        tipo_evento: "610110"
+        prestacao_desacordo:
+          observacao: Valor do frete cobrado em desacordo com o contratado.
+      properties:
+        cpf_cnpj:
+          description: "CPF ou CNPJ do tomador do serviço, autor do evento. A empresa\
+            \ precisa estar cadastrada, com certificado digital."
+          type: string
+        chave_acesso:
+          description: Chave de acesso do CT-e em que o tomador registra o evento.
+          type: string
+        tipo_evento:
+          description: "Código do evento (tag `tpEvento`):\r\n* `610110` - Prestaç\
+            ão do Serviço em Desacordo (grupo `prestacao_desacordo`)\r\n* `610111`\
+            \ - Cancelamento da Prestação do Serviço em Desacordo (grupo `cancelamento_evento`)"
+          type: string
+        prestacao_desacordo:
+          $ref: '#/components/schemas/CteEventoPrestacaoDesacordo'
+        cancelamento_evento:
+          $ref: '#/components/schemas/CteEventoCancelamento'
+      required:
+      - chave_acesso
+      - cpf_cnpj
+      - tipo_evento
+      type: object
+      x-examples:
+        evento_610110:
+          summary: 610110 - Prestação do Serviço em Desacordo
+          description: "Autor: tomador do serviço.\r\n\r\nRegistra o desacordo do\
+            \ tomador com o serviço prestado. A observação deve ter de 15 a 255 caracteres."
+          value:
+            cpf_cnpj: "99888777000166"
+            chave_acesso: "35261211222333000181570010000001231123456788"
+            tipo_evento: "610110"
+            prestacao_desacordo:
+              observacao: Valor do frete cobrado em desacordo com o contratado.
+        evento_610111:
+          summary: 610111 - Cancelamento da Prestação do Serviço em Desacordo
+          description: "Autor: tomador do serviço.\r\n\r\nCancela uma prestação do\
+            \ serviço em desacordo (`610110`). Informe o ID do evento gerado pela\
+            \ API."
+          value:
+            cpf_cnpj: "99888777000166"
+            chave_acesso: "35261211222333000181570010000001231123456788"
+            tipo_evento: "610111"
+            cancelamento_evento:
+              evento_id: evt_7Mf2gK4nP6qS8tV1wY3zA5bC
     MdfeNaoEncerrados:
       example:
         infMDFe:

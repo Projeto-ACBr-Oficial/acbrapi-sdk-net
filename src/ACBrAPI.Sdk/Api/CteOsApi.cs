@@ -403,6 +403,27 @@ namespace ACBrAPI.Sdk.Api
         /// <returns>ApiResponse of DfeEvento</returns>
         ApiResponse<DfeEvento> CriarEventoCteOsWithHttpInfo(string id, CteOsPedidoEvento body);
         /// <summary>
+        /// Registrar evento do tomador do CT-e OS
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        DfeEvento CriarEventoTomadorCteOs(CteOsPedidoEventoTomador body);
+
+        /// <summary>
+        /// Registrar evento do tomador do CT-e OS
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        ApiResponse<DfeEvento> CriarEventoTomadorCteOsWithHttpInfo(CteOsPedidoEventoTomador body);
+        /// <summary>
         /// Emitir CT-e OS
         /// </summary>
         /// <remarks>
@@ -912,6 +933,29 @@ namespace ACBrAPI.Sdk.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DfeEvento)</returns>
         System.Threading.Tasks.Task<ApiResponse<DfeEvento>> CriarEventoCteOsWithHttpInfoAsync(string id, CteOsPedidoEvento body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+        /// <summary>
+        /// Registrar evento do tomador do CT-e OS
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        System.Threading.Tasks.Task<DfeEvento> CriarEventoTomadorCteOsAsync(CteOsPedidoEventoTomador body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Registrar evento do tomador do CT-e OS
+        /// </summary>
+        /// <remarks>
+        /// Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </remarks>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        System.Threading.Tasks.Task<ApiResponse<DfeEvento>> CriarEventoTomadorCteOsWithHttpInfoAsync(CteOsPedidoEventoTomador body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         /// <summary>
         /// Emitir CT-e OS
         /// </summary>
@@ -3552,6 +3596,135 @@ namespace ACBrAPI.Sdk.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CriarEventoCteOs", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento do tomador do CT-e OS Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <returns>DfeEvento</returns>
+        public DfeEvento CriarEventoTomadorCteOs(CteOsPedidoEventoTomador body)
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = CriarEventoTomadorCteOsWithHttpInfo(body);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento do tomador do CT-e OS Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <returns>ApiResponse of DfeEvento</returns>
+        public ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> CriarEventoTomadorCteOsWithHttpInfo(CteOsPedidoEventoTomador body)
+        {
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling CteOsApi->CriarEventoTomadorCteOs");
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<DfeEvento>("/cteos/eventos", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoTomadorCteOs", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Registrar evento do tomador do CT-e OS Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of DfeEvento</returns>
+        public async System.Threading.Tasks.Task<DfeEvento> CriarEventoTomadorCteOsAsync(CteOsPedidoEventoTomador body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            ACBrAPI.Sdk.Client.ApiResponse<DfeEvento> localVarResponse = await CriarEventoTomadorCteOsWithHttpInfoAsync(body, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Registrar evento do tomador do CT-e OS Registra na SEFAZ um evento do tomador do serviço em um CT-e OS emitido por terceiro, identificado pela chave de acesso (&#x60;chave_acesso&#x60;).    O autor do evento é a empresa informada em &#x60;cpf_cnpj&#x60;, que precisa estar cadastrada com certificado digital. O ambiente é o da configuração de CT-e OS da empresa.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |- -- -- -- -|- -- -- -- -|- -- -- --|  | &#x60;610110&#x60; | Prestação do Serviço em Desacordo | &#x60;prestacao_desacordo&#x60; |  | &#x60;610111&#x60; | Cancelamento da Prestação do Serviço em Desacordo | &#x60;cancelamento_evento&#x60; |    O cancelamento (&#x60;610111&#x60;) referencia o evento original pelo ID gerado pela API (&#x60;cancelamento_evento.evento_id&#x60;).    Após o registro, o evento pode ser consultado em &#x60;GET /cteos/eventos/{id}&#x60;, e o XML e o PDF baixados em &#x60;GET /cteos/eventos/{id}/xml&#x60; e &#x60;GET /cteos/eventos/{id}/pdf&#x60;.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+        /// </summary>
+        /// <exception cref="ACBrAPI.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Contém o tomador, a chave de acesso, o código e os dados do evento.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (DfeEvento)</returns>
+        public async System.Threading.Tasks.Task<ACBrAPI.Sdk.Client.ApiResponse<DfeEvento>> CriarEventoTomadorCteOsWithHttpInfoAsync(CteOsPedidoEventoTomador body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ACBrAPI.Sdk.Client.ApiException(400, "Missing required parameter 'body' when calling CteOsApi->CriarEventoTomadorCteOs");
+
+
+            ACBrAPI.Sdk.Client.RequestOptions localVarRequestOptions = new ACBrAPI.Sdk.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ACBrAPI.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = body;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<DfeEvento>("/cteos/eventos", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CriarEventoTomadorCteOs", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

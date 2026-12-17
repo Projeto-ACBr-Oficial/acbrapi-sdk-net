@@ -3,8 +3,8 @@
 Biblioteca para uso da [ACBr API](https://www.acbr.api.br) com Microsoft .NET.
 Consultar também a [documentação oficial da ACBr API](https://dev.acbr.api.br/docs).
 
-- Versão da API: 3.1.22
-- Versão do SDK: 3.1.22
+- Versão da API: 3.1.23
+- Versão do SDK: 3.1.23
 
 <a name="frameworks-supported"></a>
 ## Frameworks suportadas
@@ -166,6 +166,7 @@ Classe | Método | Endpoint | Descrição
 *CteApi* | [**ConsultarStatusSefazCte**](docs/CteApi.md#consultarstatussefazcte) | **GET** /cte/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 *CteApi* | [**CriarCartaCorrecaoCte**](docs/CteApi.md#criarcartacorrecaocte) | **POST** /cte/{id}/carta-correcao | Solicitar correção do CT-e
 *CteApi* | [**CriarEventoCte**](docs/CteApi.md#criareventocte) | **POST** /cte/{id}/eventos | Registrar evento do CT-e
+*CteApi* | [**CriarEventoTomadorCte**](docs/CteApi.md#criareventotomadorcte) | **POST** /cte/eventos | Registrar evento do tomador do CT-e
 *CteApi* | [**EmitirCte**](docs/CteApi.md#emitircte) | **POST** /cte | Emitir CT-e
 *CteApi* | [**EmitirCteSimp**](docs/CteApi.md#emitirctesimp) | **POST** /cte/simp | Emitir CT-e Simplificado
 *CteApi* | [**ListarCte**](docs/CteApi.md#listarcte) | **GET** /cte | Listar CT-e
@@ -188,6 +189,7 @@ Classe | Método | Endpoint | Descrição
 *CteOsApi* | [**ConsultarStatusSefazCteOs**](docs/CteOsApi.md#consultarstatussefazcteos) | **GET** /cteos/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 *CteOsApi* | [**CriarCartaCorrecaoCteOs**](docs/CteOsApi.md#criarcartacorrecaocteos) | **POST** /cteos/{id}/carta-correcao | Solicitar correção do CT-e OS
 *CteOsApi* | [**CriarEventoCteOs**](docs/CteOsApi.md#criareventocteos) | **POST** /cteos/{id}/eventos | Registrar evento do CT-e OS
+*CteOsApi* | [**CriarEventoTomadorCteOs**](docs/CteOsApi.md#criareventotomadorcteos) | **POST** /cteos/eventos | Registrar evento do tomador do CT-e OS
 *CteOsApi* | [**EmitirCteOs**](docs/CteOsApi.md#emitircteos) | **POST** /cteos | Emitir CT-e OS
 *CteOsApi* | [**ListarCteOs**](docs/CteOsApi.md#listarcteos) | **GET** /cteos | Listar CT-e OS
 *CteOsApi* | [**SincronizarCteOs**](docs/CteOsApi.md#sincronizarcteos) | **POST** /cteos/{id}/sincronizar | Sincroniza dados no CT-e OS a partir da SEFAZ
@@ -411,18 +413,24 @@ Classe | Método | Endpoint | Descrição
  - [Model.CteEventoCancelamento](docs/CteEventoCancelamento.md)
  - [Model.CteEventoComprovanteEntrega](docs/CteEventoComprovanteEntrega.md)
  - [Model.CteEventoInsucessoEntrega](docs/CteEventoInsucessoEntrega.md)
+ - [Model.CteEventoPrestacaoDesacordo](docs/CteEventoPrestacaoDesacordo.md)
  - [Model.CteEventoRegistroMultimodal](docs/CteEventoRegistroMultimodal.md)
+ - [Model.CteEventoVinculacaoPagamento](docs/CteEventoVinculacaoPagamento.md)
  - [Model.CteInfCorrecao](docs/CteInfCorrecao.md)
  - [Model.CteOsCartaCorrecao](docs/CteOsCartaCorrecao.md)
+ - [Model.CteOsEventoCancelamento](docs/CteOsEventoCancelamento.md)
  - [Model.CteOsEventoGtv](docs/CteOsEventoGtv.md)
  - [Model.CteOsEventoGtvDocumento](docs/CteOsEventoGtvDocumento.md)
  - [Model.CteOsEventoGtvEspecie](docs/CteOsEventoGtvEspecie.md)
  - [Model.CteOsEventoGtvParticipante](docs/CteOsEventoGtvParticipante.md)
+ - [Model.CteOsEventoPrestacaoDesacordo](docs/CteOsEventoPrestacaoDesacordo.md)
+ - [Model.CteOsEventoVinculacaoPagamento](docs/CteOsEventoVinculacaoPagamento.md)
  - [Model.CteOsInfCorrecao](docs/CteOsInfCorrecao.md)
  - [Model.CteOsPedidoCancelamento](docs/CteOsPedidoCancelamento.md)
  - [Model.CteOsPedidoCartaCorrecao](docs/CteOsPedidoCartaCorrecao.md)
  - [Model.CteOsPedidoEmissao](docs/CteOsPedidoEmissao.md)
  - [Model.CteOsPedidoEvento](docs/CteOsPedidoEvento.md)
+ - [Model.CteOsPedidoEventoTomador](docs/CteOsPedidoEventoTomador.md)
  - [Model.CteOsSefazALCZFMCBSOS](docs/CteOsSefazALCZFMCBSOS.md)
  - [Model.CteOsSefazAutXMLOS](docs/CteOsSefazAutXMLOS.md)
  - [Model.CteOsSefazCIBSOS](docs/CteOsSefazCIBSOS.md)
@@ -490,6 +498,7 @@ Classe | Método | Endpoint | Descrição
  - [Model.CtePedidoCartaCorrecao](docs/CtePedidoCartaCorrecao.md)
  - [Model.CtePedidoEmissao](docs/CtePedidoEmissao.md)
  - [Model.CtePedidoEvento](docs/CtePedidoEvento.md)
+ - [Model.CtePedidoEventoTomador](docs/CtePedidoEventoTomador.md)
  - [Model.CteSefazALCZFMCBS](docs/CteSefazALCZFMCBS.md)
  - [Model.CteSefazAereo](docs/CteSefazAereo.md)
  - [Model.CteSefazAquav](docs/CteSefazAquav.md)

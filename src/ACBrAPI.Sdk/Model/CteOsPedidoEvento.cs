@@ -36,9 +36,12 @@ namespace ACBrAPI.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CteOsPedidoEvento" /> class.
         /// </summary>
-        /// <param name="tipoEvento">Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110170&#x60; - Informações da GTV (grupo &#x60;gtv&#x60;) (required).</param>
+        /// <param name="tipoEvento">Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110170&#x60; - Informações da GTV (grupo &#x60;gtv&#x60;)  * &#x60;110300&#x60; - Vinculação de Pagamento (grupo &#x60;vinculacao_pagamento&#x60;)  * &#x60;110301&#x60; - Cancelamento da Vinculação de Pagamento (grupo &#x60;cancelamento_evento&#x60;) (required).</param>
         /// <param name="gtv">gtv.</param>
-        public CteOsPedidoEvento(string tipoEvento = default(string), CteOsEventoGtv gtv = default(CteOsEventoGtv))
+        /// <param name="cancelamentoEvento">cancelamentoEvento.</param>
+        /// <param name="vinculacaoPagamento">vinculacaoPagamento.</param>
+        /// <param name="prestacaoDesacordo">prestacaoDesacordo.</param>
+        public CteOsPedidoEvento(string tipoEvento = default(string), CteOsEventoGtv gtv = default(CteOsEventoGtv), CteOsEventoCancelamento cancelamentoEvento = default(CteOsEventoCancelamento), CteOsEventoVinculacaoPagamento vinculacaoPagamento = default(CteOsEventoVinculacaoPagamento), CteOsEventoPrestacaoDesacordo prestacaoDesacordo = default(CteOsEventoPrestacaoDesacordo))
         {
             // to ensure "tipoEvento" is required (not null)
             if (tipoEvento == null)
@@ -47,12 +50,15 @@ namespace ACBrAPI.Sdk.Model
             }
             this.tipo_evento = tipoEvento;
             this.gtv = gtv;
+            this.cancelamento_evento = cancelamentoEvento;
+            this.vinculacao_pagamento = vinculacaoPagamento;
+            this.prestacao_desacordo = prestacaoDesacordo;
         }
 
         /// <summary>
-        /// Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110170&#x60; - Informações da GTV (grupo &#x60;gtv&#x60;)
+        /// Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110170&#x60; - Informações da GTV (grupo &#x60;gtv&#x60;)  * &#x60;110300&#x60; - Vinculação de Pagamento (grupo &#x60;vinculacao_pagamento&#x60;)  * &#x60;110301&#x60; - Cancelamento da Vinculação de Pagamento (grupo &#x60;cancelamento_evento&#x60;)
         /// </summary>
-        /// <value>Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110170&#x60; - Informações da GTV (grupo &#x60;gtv&#x60;)</value>
+        /// <value>Código do evento (tag &#x60;tpEvento&#x60;):  * &#x60;110170&#x60; - Informações da GTV (grupo &#x60;gtv&#x60;)  * &#x60;110300&#x60; - Vinculação de Pagamento (grupo &#x60;vinculacao_pagamento&#x60;)  * &#x60;110301&#x60; - Cancelamento da Vinculação de Pagamento (grupo &#x60;cancelamento_evento&#x60;)</value>
         [DataMember(Name = "tipo_evento", IsRequired = true, EmitDefaultValue = true)]
         public string tipo_evento { get; set; }
 
@@ -61,6 +67,24 @@ namespace ACBrAPI.Sdk.Model
         /// </summary>
         [DataMember(Name = "gtv", EmitDefaultValue = false)]
         public CteOsEventoGtv gtv { get; set; }
+
+        /// <summary>
+        /// Gets or Sets cancelamento_evento
+        /// </summary>
+        [DataMember(Name = "cancelamento_evento", EmitDefaultValue = false)]
+        public CteOsEventoCancelamento cancelamento_evento { get; set; }
+
+        /// <summary>
+        /// Gets or Sets vinculacao_pagamento
+        /// </summary>
+        [DataMember(Name = "vinculacao_pagamento", EmitDefaultValue = false)]
+        public CteOsEventoVinculacaoPagamento vinculacao_pagamento { get; set; }
+
+        /// <summary>
+        /// Gets or Sets prestacao_desacordo
+        /// </summary>
+        [DataMember(Name = "prestacao_desacordo", EmitDefaultValue = false)]
+        public CteOsEventoPrestacaoDesacordo prestacao_desacordo { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -72,6 +96,9 @@ namespace ACBrAPI.Sdk.Model
             sb.Append("class CteOsPedidoEvento {\n");
             sb.Append("  tipo_evento: ").Append(tipo_evento).Append("\n");
             sb.Append("  gtv: ").Append(gtv).Append("\n");
+            sb.Append("  cancelamento_evento: ").Append(cancelamento_evento).Append("\n");
+            sb.Append("  vinculacao_pagamento: ").Append(vinculacao_pagamento).Append("\n");
+            sb.Append("  prestacao_desacordo: ").Append(prestacao_desacordo).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -116,6 +143,21 @@ namespace ACBrAPI.Sdk.Model
                     this.gtv == input.gtv ||
                     (this.gtv != null &&
                     this.gtv.Equals(input.gtv))
+                ) && 
+                (
+                    this.cancelamento_evento == input.cancelamento_evento ||
+                    (this.cancelamento_evento != null &&
+                    this.cancelamento_evento.Equals(input.cancelamento_evento))
+                ) && 
+                (
+                    this.vinculacao_pagamento == input.vinculacao_pagamento ||
+                    (this.vinculacao_pagamento != null &&
+                    this.vinculacao_pagamento.Equals(input.vinculacao_pagamento))
+                ) && 
+                (
+                    this.prestacao_desacordo == input.prestacao_desacordo ||
+                    (this.prestacao_desacordo != null &&
+                    this.prestacao_desacordo.Equals(input.prestacao_desacordo))
                 );
         }
 
@@ -135,6 +177,18 @@ namespace ACBrAPI.Sdk.Model
                 if (this.gtv != null)
                 {
                     hashCode = (hashCode * 59) + this.gtv.GetHashCode();
+                }
+                if (this.cancelamento_evento != null)
+                {
+                    hashCode = (hashCode * 59) + this.cancelamento_evento.GetHashCode();
+                }
+                if (this.vinculacao_pagamento != null)
+                {
+                    hashCode = (hashCode * 59) + this.vinculacao_pagamento.GetHashCode();
+                }
+                if (this.prestacao_desacordo != null)
+                {
+                    hashCode = (hashCode * 59) + this.prestacao_desacordo.GetHashCode();
                 }
                 return hashCode;
             }
